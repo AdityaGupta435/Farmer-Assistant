@@ -1,0 +1,2138 @@
+/* =========================================================
+   IRRIGATION ADVICE
+   Offline Farmer Assistant
+   ========================================================= */
+
+.irrigation-section {
+  width: 100%;
+  position: relative;
+}
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.irrigation-section .section-title {
+  margin-bottom: 22px;
+}
+
+.irrigation-section .section-title h2 {
+  margin: 0;
+  color: #17351f;
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.irrigation-section .section-title p {
+  margin: 7px 0 0;
+  color: #62748a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   STATUS / ERROR
+   ========================================================= */
+
+.irrigation-section .recommendation-status,
+.irrigation-section .recommendation-error {
+  width: 100%;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 20px;
+
+  border: 1px solid #dce7df;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #536579;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.irrigation-section .recommendation-error {
+  border-color: #f1cccc;
+  background: #fff8f8;
+  color: #bd3d3d;
+}
+
+/* =========================================================
+   RECOMMENDATION GRID
+   ========================================================= */
+
+/* .irrigation-slider {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  align-items: stretch;
+} */
+
+/* =========================================================
+   IRRIGATION CARD
+   ========================================================= */
+
+.irrigation-card {
+  min-width: 0;
+  min-height: 365px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7df;
+  border-radius: 15px;
+
+  box-shadow:
+    0 2px 7px rgba(20, 55, 32, 0.04),
+    0 8px 22px rgba(20, 55, 32, 0.035);
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.irrigation-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #bdd9c3;
+
+  box-shadow:
+    0 5px 14px rgba(20, 55, 32, 0.07),
+    0 14px 28px rgba(20, 55, 32, 0.05);
+}
+
+/* =========================================================
+   CARD HEADER
+   ========================================================= */
+
+.irrigation-card-header {
+  width: 100%;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.irrigation-crop {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.irrigation-icon {
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: #eef8f1;
+
+  font-size: 24px;
+  line-height: 1;
+}
+
+.irrigation-crop > div:last-child {
+  min-width: 0;
+}
+
+.irrigation-crop h3 {
+  margin: 0;
+
+  color: #17351f;
+
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 750;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.irrigation-crop p {
+  margin: 3px 0 5px;
+
+  color: #69798b;
+
+  font-size: 10px;
+  line-height: 1.25;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.irrigation-category {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 17px;
+
+  padding: 2px 7px;
+
+  border-radius: 20px;
+
+  background: #f0f5f1;
+
+  color: #52705b;
+
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 600;
+
+  text-transform: capitalize;
+}
+
+/* =========================================================
+   SCORE
+   ========================================================= */
+
+.irrigation-score {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+
+  flex: 0 0 48px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #aee0bc;
+  border-radius: 10px;
+
+  background: #f5fff7;
+
+  box-sizing: border-box;
+}
+
+.irrigation-score strong {
+  display: block;
+
+  color: #16823a;
+
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.irrigation-score span {
+  margin-top: 3px;
+
+  color: #6d8073;
+
+  font-size: 8px;
+  line-height: 1;
+}
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+/* .irrigation-summary {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 6px;
+
+  margin-bottom: 13px;
+} */
+
+.irrigation-summary > div {
+  min-width: 0;
+  min-height: 49px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 6px;
+
+  border: 1px solid #edf1ee;
+  border-radius: 9px;
+
+  background: #f8faf8;
+
+  box-sizing: border-box;
+}
+
+.irrigation-summary > div > span {
+  flex: 0 0 auto;
+
+  font-size: 16px;
+  line-height: 1;
+}
+
+.irrigation-summary > div > div {
+  min-width: 0;
+}
+
+.irrigation-summary small {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #748496;
+
+  font-size: 8px;
+  line-height: 1.15;
+}
+
+.irrigation-summary strong {
+  display: block;
+
+  color: #17351f;
+
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 750;
+
+  word-break: break-word;
+}
+
+/* =========================================================
+   WHY RECOMMENDED
+   ========================================================= */
+
+.irrigation-reasons {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.irrigation-reasons h4 {
+  margin: 0 0 7px;
+
+  color: #263d2c;
+
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 750;
+}
+
+.irrigation-reason {
+  width: 100%;
+  min-height: 29px;
+
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 5px 7px;
+
+  border: 1px solid #edf1ee;
+  border-bottom: none;
+
+  background: #f8faf8;
+
+  box-sizing: border-box;
+}
+
+.irrigation-reason:first-of-type {
+  border-radius: 7px 7px 0 0;
+}
+
+.irrigation-reason:last-of-type {
+  border-bottom: 1px solid #edf1ee;
+  border-radius: 0 0 7px 7px;
+}
+
+.irrigation-reason > span {
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ddf5e4;
+
+  color: #20a04b;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.irrigation-reason p {
+  min-width: 0;
+
+  margin: 0;
+
+  color: #536579;
+
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.irrigation-reason strong {
+  color: #19883d;
+
+  font-size: 9px;
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BEST TIME
+   ========================================================= */
+
+.irrigation-best-time {
+  width: 100%;
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: auto;
+  margin-bottom: 10px;
+
+  padding: 7px 9px;
+
+  border-left: 2px solid #66af78;
+  border-radius: 8px;
+
+  background: #f3f8f4;
+
+  box-sizing: border-box;
+}
+
+.irrigation-best-time > span {
+  width: 24px;
+  height: 24px;
+
+  flex: 0 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #e8eee9;
+
+  font-size: 12px;
+}
+
+.irrigation-best-time > div {
+  min-width: 0;
+}
+
+.irrigation-best-time small {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #758594;
+
+  font-size: 8px;
+  line-height: 1;
+}
+
+.irrigation-best-time p {
+  margin: 0;
+
+  color: #3e5746;
+
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   VIEW FULL ADVICE BUTTON
+   ========================================================= */
+
+.irrigation-details-button {
+  width: 100%;
+  min-height: 33px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border: 1px solid #9fd2ab;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #137531;
+
+  font-family: inherit;
+
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.irrigation-details-button:hover {
+  background: #f2fbf4;
+  border-color: #62b875;
+}
+
+.irrigation-details-button:active {
+  transform: translateY(1px);
+}
+
+.irrigation-details-button:focus-visible {
+  outline: 3px solid rgba(42, 139, 66, 0.18);
+  outline-offset: 2px;
+}
+
+.irrigation-details-button span {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* =========================================================
+   FULL ADVICE MODAL OVERLAY
+   ========================================================= */
+
+.irrigation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(12, 28, 18, 0.56);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  box-sizing: border-box;
+
+  animation: irrigationOverlayIn 0.18s ease;
+}
+
+@keyframes irrigationOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.irrigation-modal {
+  width: min(760px, 100%);
+  max-height: min(88vh, 820px);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid #d8e4db;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.18),
+    0 5px 20px rgba(20, 55, 32, 0.1);
+
+  animation: irrigationModalIn 0.2s ease;
+}
+
+@keyframes irrigationModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.irrigation-modal-header {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 17px 20px;
+
+  border-bottom: 1px solid #e8eee9;
+
+  background: #fbfdfb;
+}
+
+.irrigation-modal-title {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.irrigation-modal-icon {
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #edf8f0;
+
+  font-size: 23px;
+}
+
+.irrigation-modal-title > div:last-child {
+  min-width: 0;
+}
+
+.irrigation-modal-title h2 {
+  margin: 0;
+
+  color: #17351f;
+
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.irrigation-modal-title p {
+  margin: 3px 0 0;
+
+  color: #68798b;
+
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.irrigation-modal-close {
+  width: 35px;
+  height: 35px;
+
+  flex: 0 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e0e7e2;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #56675b;
+
+  font-family: inherit;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.irrigation-modal-close:hover {
+  background: #fff4f4;
+  border-color: #edcaca;
+  color: #bd3d3d;
+}
+
+.irrigation-modal-close:focus-visible {
+  outline: 3px solid rgba(42, 139, 66, 0.18);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   MODAL CONTENT
+   ========================================================= */
+
+.irrigation-modal-content {
+  flex: 1 1 auto;
+
+  overflow-y: auto;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c8d6cc transparent;
+}
+
+.irrigation-modal-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.irrigation-modal-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.irrigation-modal-content::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #c8d6cc;
+}
+
+/* =========================================================
+   MODAL SCORE
+   ========================================================= */
+
+.irrigation-modal-score {
+  width: 100%;
+
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-bottom: 17px;
+  padding: 13px;
+
+  border: 1px solid #cce7d2;
+  border-radius: 11px;
+
+  background: #f4fbf5;
+
+  box-sizing: border-box;
+}
+
+.irrigation-modal-score span {
+  color: #607467;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.irrigation-modal-score strong {
+  color: #148038;
+
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 850;
+}
+
+.irrigation-modal-score small {
+  color: #6d8073;
+
+  font-size: 11px;
+}
+
+/* =========================================================
+   DETAIL BOX
+   ========================================================= */
+
+.irrigation-detail-box {
+  width: 100%;
+
+  margin-bottom: 15px;
+  padding: 14px;
+
+  border: 1px solid #e1e9e3;
+  border-radius: 12px;
+
+  background: #fbfdfb;
+
+  box-sizing: border-box;
+}
+
+.irrigation-detail-box h3 {
+  margin: 0 0 8px;
+
+  color: #263d2c;
+
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 750;
+}
+
+.irrigation-detail-box p {
+  margin: 0;
+
+  color: #586a60;
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   DETAIL GRID
+   ========================================================= */
+
+.irrigation-detail-grid {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 9px;
+
+  margin-bottom: 15px;
+}
+
+.irrigation-detail-item {
+  min-width: 0;
+  min-height: 70px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px;
+
+  border: 1px solid #e4ebe6;
+  border-radius: 10px;
+
+  background: #f8faf8;
+
+  box-sizing: border-box;
+}
+
+.irrigation-detail-item > span {
+  width: 29px;
+  height: 29px;
+
+  flex: 0 0 29px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #eef6f0;
+
+  font-size: 15px;
+}
+
+.irrigation-detail-item > div {
+  min-width: 0;
+}
+
+.irrigation-detail-item small {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #738378;
+
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+.irrigation-detail-item strong {
+  display: block;
+
+  color: #20372a;
+
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 750;
+
+  word-break: break-word;
+}
+
+/* =========================================================
+   GROWTH STAGES
+   ========================================================= */
+
+.irrigation-stage-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+.irrigation-stage {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+
+  gap: 9px;
+
+  padding: 10px;
+
+  border: 1px solid #e3ebe5;
+  border-radius: 10px;
+
+  background: #ffffff;
+}
+
+.irrigation-stage-number {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eaf6ed;
+
+  color: #228340;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.irrigation-stage-content {
+  min-width: 0;
+}
+
+.irrigation-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 5px;
+}
+
+.irrigation-stage-header h4 {
+  min-width: 0;
+
+  margin: 0;
+
+  color: #263d2c;
+
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.irrigation-stage-header span {
+  flex: 0 0 auto;
+
+  padding: 4px 7px;
+
+  border-radius: 20px;
+
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.irrigation-stage-content p {
+  margin: 0;
+
+  color: #637267;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   PRIORITY LABELS
+   ========================================================= */
+
+.priority-low {
+  background: #edf6ef;
+  color: #3f7650;
+}
+
+.priority-medium {
+  background: #fff7df;
+  color: #9a7519;
+}
+
+.priority-high {
+  background: #fff0df;
+  color: #b56b16;
+}
+
+.priority-critical {
+  background: #fff0f0;
+  color: #b43c3c;
+}
+
+/* =========================================================
+   METHOD TAGS
+   ========================================================= */
+
+.irrigation-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.irrigation-tag-list span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 9px;
+
+  border: 1px solid #cfe5d4;
+  border-radius: 20px;
+
+  background: #f2faf4;
+
+  color: #2f6540;
+
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+/* =========================================================
+   PRECAUTIONS
+   ========================================================= */
+
+.irrigation-precautions {
+  border-color: #f0dfc5;
+  background: #fffaf3;
+}
+
+.irrigation-precautions h3 {
+  color: #8c5d1d;
+}
+
+.irrigation-precautions ul {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.irrigation-precautions li {
+  margin: 5px 0;
+
+  color: #695b49;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.irrigation-modal-footer {
+  flex: 0 0 auto;
+
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 13px 20px;
+
+  border-top: 1px solid #e8eee9;
+
+  background: #fbfdfb;
+}
+
+.irrigation-modal-footer button {
+  min-width: 90px;
+  min-height: 34px;
+
+  padding: 7px 15px;
+
+  border: 1px solid #b8d9c0;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #23743a;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.irrigation-modal-footer button:hover {
+  background: #f0faf2;
+  border-color: #77bd88;
+}
+
+.irrigation-modal-footer button:focus-visible {
+  outline: 3px solid rgba(42, 139, 66, 0.18);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+  /* .irrigation-slider {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  } */
+
+  /* .irrigation-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  } */
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .irrigation-section .section-title h2 {
+    font-size: 21px;
+  }
+
+  .irrigation-slider {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .irrigation-card {
+    min-height: auto;
+    padding: 14px;
+  }
+
+  .irrigation-summary {
+    gap: 5px;
+  }
+
+  .irrigation-summary > div {
+    padding: 7px 5px;
+  }
+
+  .irrigation-summary > div > span {
+    font-size: 14px;
+  }
+
+  .irrigation-summary small {
+    font-size: 7px;
+  }
+
+  .irrigation-summary strong {
+    font-size: 9px;
+  }
+
+  .irrigation-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .irrigation-modal {
+    width: 100%;
+    max-height: 94vh;
+
+    border-radius: 18px 18px 0 0;
+  }
+
+  .irrigation-modal-header {
+    padding: 14px 15px;
+  }
+
+  .irrigation-modal-content {
+    padding: 15px;
+  }
+
+  .irrigation-modal-footer {
+    padding: 11px 15px;
+  }
+
+  /* .irrigation-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  } */
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 430px) {
+  .irrigation-section .section-title h2 {
+    font-size: 19px;
+  }
+
+  .irrigation-section .section-title p {
+    font-size: 12px;
+  }
+
+  .irrigation-card-header {
+    gap: 7px;
+  }
+
+  .irrigation-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .irrigation-score {
+    width: 45px;
+    min-width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+  }
+
+  .irrigation-score strong {
+    font-size: 15px;
+  }
+
+  .irrigation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .irrigation-summary > div {
+    min-height: 43px;
+  }
+
+  .irrigation-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .irrigation-modal-title h2 {
+    font-size: 18px;
+  }
+
+  .irrigation-modal-score strong {
+    font-size: 22px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .irrigation-card,
+  .irrigation-details-button,
+  .irrigation-modal-close,
+  .irrigation-modal-footer button {
+    transition: none;
+  }
+
+  .irrigation-modal-overlay,
+  .irrigation-modal {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   IRRIGATION ADVICE SECTION
+========================================================= */
+
+.irrigation-section {
+  width: 100%;
+  margin-top: 32px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.irrigation-section .section-title {
+  margin-bottom: 18px;
+}
+
+.irrigation-section .section-title h2 {
+  margin: 0 0 5px;
+
+  font-size: 22px;
+  line-height: 1.25;
+
+  font-weight: 750;
+
+  color: #172b1b;
+}
+
+.irrigation-section .section-title p {
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #667085;
+}
+
+
+/* =========================================================
+   CAROUSEL
+========================================================= */
+
+.irrigation-carousel {
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 0 54px;
+}
+
+
+/* =========================================================
+   SLIDE VIEWPORT
+========================================================= */
+
+.irrigation-slide-viewport {
+  width: 100%;
+  max-width: 760px;
+
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  border-radius: 18px;
+}
+
+
+/* =========================================================
+   SINGLE IRRIGATION CARD
+========================================================= */
+
+.irrigation-card {
+  width: 100%;
+  max-width: 760px;
+
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe7df;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow:
+    0 5px 18px rgba(23, 43, 27, 0.06);
+
+  animation: irrigationSlideIn 0.28s ease;
+}
+
+@keyframes irrigationSlideIn {
+
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.irrigation-card-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 17px;
+}
+
+.irrigation-crop {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.irrigation-icon {
+  width: 48px;
+  height: 48px;
+
+  flex: 0 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eef8f0;
+
+  border: 1px solid #e0eee2;
+
+  border-radius: 13px;
+
+  font-size: 25px;
+}
+
+.irrigation-crop > div:last-child {
+  min-width: 0;
+}
+
+.irrigation-crop h3 {
+  margin: 0 0 3px;
+
+  color: #172b1b;
+
+  font-size: 18px;
+  line-height: 1.25;
+
+  font-weight: 750;
+}
+
+.irrigation-crop p {
+  margin: 0 0 5px;
+
+  color: #667085;
+
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.irrigation-category {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 3px 8px;
+
+  background: #f2f7f2;
+
+  border-radius: 999px;
+
+  color: #477052;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  text-transform: capitalize;
+}
+
+
+/* =========================================================
+   SCORE
+========================================================= */
+
+.irrigation-score {
+  min-width: 64px;
+
+  padding: 9px 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #b8dfbf;
+
+  background: #f7fff8;
+
+  border-radius: 11px;
+
+  box-sizing: border-box;
+}
+
+.irrigation-score strong {
+  color: #08752d;
+
+  font-size: 21px;
+  line-height: 1;
+
+  font-weight: 800;
+}
+
+.irrigation-score span {
+  margin-top: 4px;
+
+  color: #667085;
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.irrigation-summary {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+
+  margin-bottom: 16px;
+}
+
+.irrigation-summary > div {
+  min-width: 0;
+  min-height: 66px;
+
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  background: #f7faf7;
+
+  border: 1px solid #e6ece6;
+
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+.irrigation-summary > div > span {
+  flex: 0 0 auto;
+
+  font-size: 18px;
+}
+
+.irrigation-summary > div > div {
+  min-width: 0;
+}
+
+.irrigation-summary small {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #667085;
+
+  font-size: 9px;
+
+  line-height: 1.2;
+}
+
+.irrigation-summary strong {
+  display: block;
+
+  color: #172b1b;
+
+  font-size: 12px;
+
+  line-height: 1.25;
+
+  font-weight: 750;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   WHY RECOMMENDED
+========================================================= */
+
+.irrigation-reasons {
+  width: 100%;
+
+  margin-bottom: 15px;
+
+  box-sizing: border-box;
+}
+
+.irrigation-reasons h4 {
+  margin: 0 0 8px;
+
+  color: #344054;
+
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.irrigation-reason {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    22px minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 35px;
+
+  padding: 6px 8px;
+
+  background: #f7faf7;
+
+  border: 1px solid #e6ece6;
+
+  box-sizing: border-box;
+}
+
+.irrigation-reason:first-of-type {
+  border-radius: 9px 9px 0 0;
+}
+
+.irrigation-reason:last-of-type {
+  border-radius: 0 0 9px 9px;
+}
+
+.irrigation-reason + .irrigation-reason {
+  border-top: 0;
+}
+
+.irrigation-reason > span {
+  width: 19px;
+  height: 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e0f5e5;
+
+  border-radius: 50%;
+
+  color: #16803b;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.irrigation-reason p {
+  min-width: 0;
+
+  margin: 0;
+
+  color: #475467;
+
+  font-size: 10px;
+
+  line-height: 1.35;
+}
+
+.irrigation-reason strong {
+  color: #08752d;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   BEST TIME
+========================================================= */
+
+.irrigation-best-time {
+  min-width: 0;
+
+  min-height: 55px;
+
+  margin-top: auto;
+  margin-bottom: 12px;
+
+  padding: 9px 10px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  background: #f3f8f4;
+
+  border-left: 2px solid #6ca878;
+
+  border-radius: 9px;
+
+  box-sizing: border-box;
+}
+
+.irrigation-best-time > span {
+  width: 26px;
+  height: 26px;
+
+  flex: 0 0 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e8eee8;
+
+  border-radius: 50%;
+
+  font-size: 12px;
+}
+
+.irrigation-best-time > div {
+  min-width: 0;
+}
+
+.irrigation-best-time small {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #667085;
+
+  font-size: 9px;
+}
+
+.irrigation-best-time p {
+  margin: 0;
+
+  color: #344054;
+
+  font-size: 10.5px;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   FULL ADVICE BUTTON
+========================================================= */
+
+.irrigation-details-button {
+  width: 100%;
+
+  min-height: 40px;
+
+  padding: 8px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  background: #ffffff;
+
+  border: 1px solid #9bc9a2;
+
+  border-radius: 9px;
+
+  color: #176b2d;
+
+  font-size: 12px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.irrigation-details-button:hover {
+  background: #f1f8f2;
+
+  border-color: #70a979;
+}
+
+.irrigation-details-button:active {
+  transform: scale(0.98);
+}
+
+.irrigation-details-button span {
+  font-size: 15px;
+  line-height: 1;
+}
+
+
+/* =========================================================
+   CAROUSEL ARROWS
+========================================================= */
+
+.irrigation-carousel-arrow {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  z-index: 5;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border: 1px solid #d4e1d5;
+
+  border-radius: 50%;
+
+  color: #176b2d;
+
+  font-size: 29px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 14px rgba(23, 43, 27, 0.09);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.irrigation-carousel-arrow:hover {
+  background: #f1f8f2;
+
+  border-color: #8fba95;
+
+  box-shadow:
+    0 6px 18px rgba(23, 43, 27, 0.13);
+}
+
+.irrigation-carousel-arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.irrigation-carousel-prev {
+  left: 4px;
+}
+
+.irrigation-carousel-next {
+  right: 8px;
+}
+
+
+/* =========================================================
+   PAGINATION DOTS
+========================================================= */
+
+.irrigation-carousel-dots {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 13px;
+}
+
+.irrigation-carousel-dot {
+  width: 8px;
+  height: 8px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: #cbd7cc;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    width 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.irrigation-carousel-dot:hover {
+  transform: scale(1.15);
+}
+
+.irrigation-carousel-dot.active {
+  width: 22px;
+
+  border-radius: 999px;
+
+  background: #2f7d43;
+}
+
+
+/* =========================================================
+   LOADING / EMPTY / ERROR
+========================================================= */
+
+.recommendation-status {
+  width: 100%;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  background: #f7f9f7;
+
+  border: 1px solid #e1e8e1;
+
+  border-radius: 12px;
+
+  color: #475467;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+.recommendation-error {
+  width: 100%;
+
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  background: #fff5f5;
+
+  border: 1px solid #f0caca;
+
+  border-radius: 10px;
+
+  color: #b42318;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .irrigation-carousel {
+    padding: 0 45px;
+  }
+
+  .irrigation-slide-viewport {
+    max-width: 650px;
+  }
+
+  .irrigation-card {
+    padding: 17px;
+  }
+
+  .irrigation-summary {
+    gap: 8px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .irrigation-section {
+    margin-top: 26px;
+  }
+
+  .irrigation-section .section-title {
+    margin-bottom: 14px;
+  }
+
+  .irrigation-section .section-title h2 {
+    font-size: 19px;
+  }
+
+  .irrigation-section .section-title p {
+    font-size: 12px;
+  }
+
+  .irrigation-carousel {
+    padding: 0 35px;
+  }
+
+  .irrigation-slide-viewport {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .irrigation-card {
+    padding: 14px;
+
+    border-radius: 14px;
+  }
+
+  .irrigation-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-basis: 42px;
+
+    font-size: 22px;
+  }
+
+  .irrigation-crop h3 {
+    font-size: 16px;
+  }
+
+  .irrigation-score {
+    min-width: 56px;
+
+    padding: 8px;
+  }
+
+  .irrigation-score strong {
+    font-size: 18px;
+  }
+
+  .irrigation-summary {
+    grid-template-columns: 1fr;
+
+    gap: 7px;
+  }
+
+  .irrigation-summary > div {
+    min-height: 50px;
+
+    padding: 8px 9px;
+  }
+
+  .irrigation-carousel-arrow {
+    width: 34px;
+    height: 34px;
+
+    font-size: 24px;
+  }
+
+  .irrigation-carousel-prev {
+    left: 0;
+  }
+
+  .irrigation-carousel-next {
+    right: 0;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .irrigation-carousel {
+    padding: 0 31px;
+  }
+
+  .irrigation-card {
+    padding: 12px;
+  }
+
+  .irrigation-card-header {
+    gap: 8px;
+  }
+
+  .irrigation-crop {
+    gap: 8px;
+  }
+
+  .irrigation-icon {
+    width: 39px;
+    height: 39px;
+
+    flex-basis: 39px;
+  }
+
+  .irrigation-crop h3 {
+    font-size: 15px;
+  }
+
+  .irrigation-score {
+    min-width: 52px;
+  }
+
+}

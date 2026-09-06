@@ -1,0 +1,558 @@
+.services-section {
+  position: relative;
+}
+
+
+/* =========================================
+   SERVICES GRID
+========================================= */
+
+.services-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+
+/* =========================================
+   SERVICE CARD
+========================================= */
+
+.service-card {
+  position: relative;
+
+  min-width: 0;
+  min-height: 155px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  text-align: left;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e7e1;
+
+  border-radius: 17px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: #c5d9c8;
+
+  background: #fcfffc;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 27px rgba(23, 43, 27, 0.08);
+}
+
+.service-card:focus-visible {
+  outline: 3px solid rgba(31, 122, 63, 0.18);
+
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   ICON
+========================================= */
+
+.service-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
+
+  border-radius: 13px;
+
+  background: #edf7ee;
+
+  font-size: 26px;
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.service-card strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  padding-right: 28px;
+
+  color: #172b1b;
+
+  font-size: 15px;
+
+  line-height: 1.35;
+}
+
+.service-card small {
+  display: block;
+
+  max-width: 100%;
+
+  color: #667085;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   ARROW
+========================================= */
+
+.service-arrow {
+  position: absolute;
+
+  top: 20px;
+  right: 18px;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f2f8f3;
+
+  color: #24713b;
+
+  font-size: 17px;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.service-card:hover .service-arrow {
+  background: #e5f4e8;
+
+  transform: translateX(2px);
+}
+
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.service-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  background:
+    rgba(15, 23, 18, 0.55);
+
+  backdrop-filter: blur(3px);
+
+  animation:
+    serviceOverlayIn 0.18s ease-out;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.service-modal {
+  width: min(500px, 100%);
+
+  max-height: 90vh;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #dce6de;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.22);
+
+  animation:
+    serviceModalIn 0.2s ease-out;
+}
+
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.service-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 18px 20px;
+
+  border-bottom: 1px solid #e5ebe6;
+}
+
+.service-modal-title {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.service-modal-icon {
+  width: 45px;
+  height: 45px;
+
+  flex: 0 0 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #edf7ee;
+
+  font-size: 23px;
+}
+
+.service-modal-title h2 {
+  margin: 0 0 4px;
+
+  color: #172b1b;
+
+  font-size: 18px;
+
+  line-height: 1.3;
+}
+
+.service-modal-title p {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 11px;
+
+  line-height: 1.45;
+}
+
+.service-modal-close {
+  width: 35px;
+  height: 35px;
+
+  flex: 0 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #dfe6e0;
+
+  border-radius: 50%;
+
+  background: #f8faf8;
+
+  color: #475467;
+
+  font-size: 22px;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.service-modal-close:hover {
+  background: #eef4ee;
+
+  color: #172b1b;
+}
+
+
+/* =========================================
+   MODAL CONTENT
+========================================= */
+
+.service-modal-content {
+  padding: 28px 24px 25px;
+
+  text-align: center;
+}
+
+.service-coming-icon {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 15px;
+
+  border-radius: 20px;
+
+  background: #edf7ee;
+
+  font-size: 36px;
+}
+
+.service-modal-content h3 {
+  margin: 0 0 7px;
+
+  color: #172b1b;
+
+  font-size: 20px;
+}
+
+.service-modal-content > p {
+  max-width: 390px;
+
+  margin: 0 auto 20px;
+
+  color: #667085;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.service-modal-status {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin-bottom: 20px;
+
+  padding: 13px;
+
+  border: 1px solid #e4e9e5;
+
+  border-radius: 12px;
+
+  background: #fafcfb;
+
+  text-align: left;
+}
+
+.service-modal-status > span {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #fff6df;
+
+  font-size: 17px;
+}
+
+.service-modal-status strong {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #344054;
+
+  font-size: 12px;
+}
+
+.service-modal-status small {
+  display: block;
+
+  color: #667085;
+
+  font-size: 10px;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.service-dashboard-button {
+  width: 100%;
+
+  min-height: 42px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #1f7a3f;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.service-dashboard-button:hover {
+  background: #196834;
+
+  transform: translateY(-1px);
+}
+
+.service-dashboard-button:focus-visible {
+  outline: 3px solid rgba(31, 122, 63, 0.2);
+
+  outline-offset: 2px;
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes serviceOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes serviceModalIn {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(12px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .service-card {
+    min-height: 135px;
+
+    padding: 17px;
+  }
+
+  .service-icon {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 10px;
+
+    font-size: 23px;
+  }
+
+  .service-modal-overlay {
+    align-items: flex-end;
+
+    padding: 0;
+  }
+
+  .service-modal {
+    width: 100%;
+
+    max-height: 92vh;
+
+    border-radius:
+      20px 20px 0 0;
+  }
+
+  .service-modal-header {
+    padding: 15px 16px;
+  }
+
+  .service-modal-content {
+    padding: 24px 17px;
+  }
+}

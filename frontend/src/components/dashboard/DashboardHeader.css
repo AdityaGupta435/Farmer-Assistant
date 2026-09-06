@@ -1,0 +1,387 @@
+.dashboard-header {
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 20px 22px;
+
+  margin-bottom: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e7e1;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 6px 24px rgba(23, 43, 27, 0.045);
+}
+
+/* =========================================
+   FARMER INFORMATION
+========================================= */
+
+.dashboard-header-user {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+}
+
+.dashboard-user-avatar {
+  width: 54px;
+  height: 54px;
+
+  flex: 0 0 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background: #edf7ee;
+
+  border: 1px solid #d7e9d9;
+
+  font-size: 27px;
+}
+
+.dashboard-header-user > div:last-child {
+  min-width: 0;
+}
+
+.welcome-text {
+  margin: 0 0 2px;
+
+  color: #667085;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 3px;
+
+  color: #172b1b;
+
+  font-size: 25px;
+
+  line-height: 1.2;
+
+  font-weight: 750;
+
+  overflow-wrap: anywhere;
+}
+
+.header-subtitle {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.dashboard-header-actions {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 8px;
+}
+
+/* =========================================
+   CONNECTION STATUS
+========================================= */
+
+.connection-status {
+  min-height: 39px;
+
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 11px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.connection-online {
+  color: #276738;
+
+  background: #eef8ef;
+
+  border: 1px solid #d4ead7;
+}
+
+.connection-offline {
+  color: #8a5a00;
+
+  background: #fff8e8;
+
+  border: 1px solid #f0dfb5;
+}
+
+.connection-dot {
+  font-size: 13px;
+
+  line-height: 1;
+}
+
+/* =========================================
+   LANGUAGE
+========================================= */
+
+.language-box {
+  min-height: 39px;
+
+  box-sizing: border-box;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border-radius: 10px;
+
+  background: #f5f7f2;
+
+  border: 1px solid #e0e6df;
+
+  cursor: pointer;
+}
+
+.language-icon {
+  font-size: 14px;
+
+  line-height: 1;
+}
+
+.language-box select {
+  min-width: 78px;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #344054;
+
+  font-size: 12px;
+
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   PROFILE BUTTON
+========================================= */
+
+.dashboard-profile-button {
+  min-height: 39px;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #d4e4d6;
+
+  border-radius: 10px;
+
+  background: #f3f8f3;
+
+  color: #286438;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dashboard-profile-button:hover {
+  background: #e9f4ea;
+
+  border-color: #bfd7c2;
+
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.dashboard-logout-button {
+  min-height: 39px;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #ead7d5;
+
+  border-radius: 10px;
+
+  background: #fff8f7;
+
+  color: #a33a31;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dashboard-logout-button:hover {
+  background: #fff0ee;
+
+  border-color: #e6c4c0;
+
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+.dashboard-profile-button:focus-visible,
+.dashboard-logout-button:focus-visible,
+.language-box:focus-within {
+  outline: 3px solid rgba(47, 107, 63, 0.18);
+
+  outline-offset: 2px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .dashboard-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .dashboard-header-actions {
+    width: 100%;
+
+    justify-content: flex-start;
+
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding: 17px;
+
+    border-radius: 16px;
+
+    gap: 16px;
+  }
+
+  .dashboard-user-avatar {
+    width: 48px;
+    height: 48px;
+
+    flex-basis: 48px;
+
+    border-radius: 14px;
+
+    font-size: 24px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard-header-actions {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 8px;
+  }
+
+  .connection-status,
+  .language-box,
+  .dashboard-profile-button,
+  .dashboard-logout-button {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+  .language-box select {
+    flex: 0 1 auto;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+  .dashboard-header-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header-user {
+    align-items: flex-start;
+  }
+}

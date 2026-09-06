@@ -1,0 +1,418 @@
+/* =========================================
+   FARM CROPS
+========================================= */
+
+.farm-crops {
+  margin-top: 16px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid #e5ebe6;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.farm-crops-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 10px;
+}
+
+.farm-crops h4 {
+  margin: 0;
+
+  color: #344054;
+
+  font-size: 12px;
+
+  line-height: 1.35;
+}
+
+.farm-crop-count {
+  min-width: 22px;
+  height: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 0 6px;
+
+  border: 1px solid #cfe3d1;
+
+  border-radius: 999px;
+
+  background: #f1f8f2;
+
+  color: #28733c;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   CROP LIST
+========================================= */
+
+.crop-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+}
+
+
+/* =========================================
+   CROP ITEM
+========================================= */
+
+.crop-item {
+  padding: 12px;
+
+  border: 1px solid #e0e7e1;
+
+  border-radius: 11px;
+
+  background: #fbfdfb;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.crop-item:hover {
+  border-color: #cbdccc;
+
+  background: #ffffff;
+}
+
+
+/* =========================================
+   TOP
+========================================= */
+
+.crop-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.crop-item-main {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.crop-item-icon {
+  width: 32px;
+  height: 32px;
+
+  flex: 0 0 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #edf7ee;
+
+  font-size: 16px;
+}
+
+.crop-item-main strong {
+  display: block;
+
+  color: #172b1b;
+
+  font-size: 11px;
+
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.crop-item-main small {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #667085;
+
+  font-size: 9px;
+
+  text-transform: capitalize;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.crop-status {
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.crop-status-growing {
+  border: 1px solid #bde2c5;
+
+  background: #eefbf1;
+
+  color: #16703a;
+}
+
+.crop-status-planned {
+  border: 1px solid #d7e1ee;
+
+  background: #f4f7fb;
+
+  color: #475f7b;
+}
+
+.crop-status-harvested {
+  border: 1px solid #d8d5b8;
+
+  background: #faf9ed;
+
+  color: #756c24;
+}
+
+.crop-status-failed {
+  border: 1px solid #f0d0cd;
+
+  background: #fff6f5;
+
+  color: #b42318;
+}
+
+
+/* =========================================
+   META
+========================================= */
+
+.crop-meta {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 7px;
+
+  margin-top: 10px;
+}
+
+.crop-meta-item {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px;
+
+  border: 1px solid #e5ebe6;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+}
+
+.crop-meta-item > span {
+  font-size: 12px;
+}
+
+.crop-meta-item div {
+  min-width: 0;
+}
+
+.crop-meta-item small {
+  display: block;
+
+  color: #98a2b3;
+
+  font-size: 7px;
+
+  line-height: 1.2;
+}
+
+.crop-meta-item strong {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #344054;
+
+  font-size: 8px;
+
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   AREA
+========================================= */
+
+.crop-area {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 8px;
+
+  padding: 7px 9px;
+
+  border-radius: 8px;
+
+  background: #f4f8f4;
+
+  color: #667085;
+
+  font-size: 8px;
+}
+
+.crop-area > span:first-child {
+  font-size: 12px;
+}
+
+.crop-area strong {
+  margin-left: auto;
+
+  color: #344054;
+
+  font-size: 8px;
+}
+
+
+/* =========================================
+   NOTES
+========================================= */
+
+.crop-notes {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 6px;
+
+  margin-top: 8px;
+
+  padding: 8px 9px;
+
+  border-left: 3px solid #b8d7bd;
+
+  border-radius: 0 7px 7px 0;
+
+  background: #f8fbf8;
+}
+
+.crop-notes > span {
+  font-size: 11px;
+}
+
+.crop-notes p {
+  margin: 0;
+
+  color: #667085;
+
+  font-size: 8px;
+
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.no-crop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 18px 12px;
+
+  border: 1px dashed #cbd8cc;
+
+  border-radius: 10px;
+
+  background: #fafcf9;
+
+  text-align: center;
+}
+
+.no-crop-icon {
+  margin-bottom: 6px;
+
+  font-size: 24px;
+}
+
+.no-crop strong {
+  color: #475467;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+.no-crop small {
+  margin-top: 4px;
+
+  color: #98a2b3;
+
+  font-size: 8px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .crop-meta {
+    grid-template-columns:
+      1fr;
+  }
+
+  .crop-meta-item {
+    padding: 8px;
+  }
+
+  .crop-item-top {
+    align-items: flex-start;
+  }
+
+  .crop-status {
+    font-size: 8px;
+  }
+}

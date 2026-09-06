@@ -1,0 +1,35 @@
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.summary-icon {
+    font-size: 35px;
+}
+
+.summary-card p {
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.summary-card strong {
+    font-size: 28px;
+}
+
+.summary-card span {
+    font-size: 17px;
+    color: #4b5563;
+}

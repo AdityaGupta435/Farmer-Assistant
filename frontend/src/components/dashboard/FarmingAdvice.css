@@ -1,0 +1,160 @@
+/* =================================
+   FARMING ADVISORY
+================================= */
+
+.advisory-section {
+  margin-bottom: 28px;
+}
+
+.advisory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.advisory-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.advisory-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #f0fdf4;
+
+  font-size: 25px;
+}
+
+.advisory-content {
+  flex: 1;
+}
+
+.advisory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 6px;
+}
+
+.advisory-header h3 {
+  margin: 0;
+
+  font-size: 16px;
+
+  color: #0f172a;
+}
+
+.advisory-content p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.advisory-priority {
+  flex-shrink: 0;
+
+  padding: 4px 9px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  background: #f1f5f9;
+  color: #475569;
+}
+
+
+/* High Priority */
+
+.advisory-high {
+  border-left: 4px solid #dc2626;
+}
+
+.advisory-high .advisory-icon {
+  background: #fef2f2;
+}
+
+.advisory-high .advisory-priority {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+
+/* Medium Priority */
+
+.advisory-medium {
+  border-left: 4px solid #d97706;
+}
+
+.advisory-medium .advisory-icon {
+  background: #fffbeb;
+}
+
+.advisory-medium .advisory-priority {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+
+/* Low Priority */
+
+.advisory-low {
+  border-left: 4px solid #16a34a;
+}
+
+.advisory-low .advisory-icon {
+  background: #f0fdf4;
+}
+
+.advisory-low .advisory-priority {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  .advisory-card {
+    padding: 14px;
+  }
+
+  .advisory-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .advisory-priority {
+    font-size: 10px;
+  }
+
+}

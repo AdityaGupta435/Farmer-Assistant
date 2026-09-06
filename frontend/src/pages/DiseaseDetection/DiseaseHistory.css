@@ -1,0 +1,609 @@
+.disease-history-page {
+  min-height: 100vh;
+  padding: 32px 20px 60px;
+  background:
+    linear-gradient(
+      180deg,
+      #f4f8f3 0%,
+      #ffffff 55%,
+      #f7faf7 100%
+    );
+}
+
+.disease-history-container {
+  width: min(950px, 100%);
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.disease-history-header {
+  margin-bottom: 28px;
+}
+
+.disease-history-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 20px;
+  padding: 6px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: #3f6047;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.disease-history-back:hover {
+  text-decoration: underline;
+}
+
+.disease-history-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.disease-history-icon {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  background: #e8f4e9;
+
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.disease-history-title-row h1 {
+  margin: 0;
+  color: #193c24;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.disease-history-title-row p {
+  margin: 7px 0 0;
+  color: #66736a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.disease-history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.disease-history-toolbar strong {
+  color: #2d5034;
+  font-size: 20px;
+}
+
+.disease-history-toolbar span {
+  color: #6d786f;
+  font-size: 13px;
+}
+
+.disease-history-clear-button {
+  min-height: 40px;
+  padding: 0 14px;
+
+  border: 1px solid #ead4d4;
+  border-radius: 10px;
+
+  background: #fffafa;
+  color: #9a4b4b;
+
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.disease-history-clear-button:hover {
+  background: #fff3f3;
+}
+
+/* =========================
+   HISTORY LIST
+========================= */
+
+.disease-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* =========================
+   HISTORY CARD
+========================= */
+
+.disease-history-card {
+  padding: 21px 22px 18px;
+
+  border: 1px solid #dfe8e1;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 24px rgba(35, 67, 43, 0.06);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.disease-history-card:hover {
+  border-color: #cfded2;
+  box-shadow:
+    0 12px 30px rgba(35, 67, 43, 0.09);
+  transform: translateY(-1px);
+}
+
+.disease-history-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.disease-history-date {
+  display: block;
+  color: #7a857d;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.disease-history-card-header h2 {
+  margin: 5px 0 2px;
+  color: #27472e;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.disease-history-card-header p {
+  margin: 0;
+  color: #718078;
+  font-size: 13px;
+}
+
+.disease-history-delete {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #eadede;
+  border-radius: 10px;
+
+  background: #fffafa;
+  color: #8f5a5a;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.disease-history-delete:hover {
+  background: #fff2f2;
+  border-color: #e4caca;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.disease-history-status {
+  display: grid;
+  grid-template-columns: minmax(150px, 180px) minmax(150px, 180px);
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+.disease-history-confidence,
+.disease-history-severity {
+  min-height: 70px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #edf1ed;
+  border-radius: 12px;
+  background: #f7faf7;
+}
+
+.disease-history-confidence span,
+.disease-history-severity span {
+  color: #7a857d;
+  font-size: 11px;
+}
+
+.disease-history-confidence strong {
+  color: #35633d;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.disease-history-confidence small {
+  color: #65806b;
+  font-size: 11px;
+}
+
+/* =========================
+   SEVERITY BADGES
+========================= */
+
+.disease-history-severity-badge {
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.disease-history-severity-low {
+  background: #edf4ee;
+  color: #4d6d53;
+}
+
+.disease-history-severity-medium {
+  background: #fff6df;
+  color: #896b29;
+}
+
+.disease-history-severity-high {
+  background: #fff0e6;
+  color: #a65a31;
+}
+
+.disease-history-severity-critical {
+  background: #ffe8e8;
+  color: #a33f3f;
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.disease-history-description {
+  margin: 17px 0 0;
+
+  color: #5d6960;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================
+   QUICK INFO
+========================= */
+
+.disease-history-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.disease-history-info-grid > div {
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 9px 11px;
+
+  border: 1px solid #e5ece6;
+  border-radius: 11px;
+
+  background: #fafcfa;
+}
+
+.disease-history-info-grid strong {
+  color: #526158;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.disease-history-info-grid span {
+  min-width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #e9f2ea;
+
+  color: #416348;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================
+   SOURCE + ACTION
+========================= */
+
+.disease-history-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 14px;
+
+  color: #7b857d;
+  font-size: 11px;
+}
+
+.disease-history-card-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 12px;
+  padding-top: 12px;
+
+  border-top: 1px solid #edf1ed;
+}
+
+.disease-history-view-button {
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 14px;
+
+  border: 1px solid #cbdccf;
+  border-radius: 10px;
+
+  background: #f7fbf8;
+  color: #315c3b;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.disease-history-view-button:hover {
+  background: #edf7ef;
+  border-color: #aec8b3;
+  transform: translateY(-1px);
+}
+
+.disease-history-view-button:focus-visible,
+.disease-history-delete:focus-visible,
+.disease-history-clear-button:focus-visible,
+.disease-history-back:focus-visible {
+  outline: 3px solid rgba(63, 96, 71, 0.18);
+  outline-offset: 2px;
+}
+
+.disease-history-view-arrow {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.disease-history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 55px 25px;
+
+  border: 1px solid #e1e9e2;
+  border-radius: 20px;
+
+  background: #ffffff;
+  text-align: center;
+
+  box-shadow:
+    0 8px 25px rgba(35, 67, 43, 0.05);
+}
+
+.disease-history-empty-icon {
+  width: 72px;
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #edf6ee;
+
+  font-size: 31px;
+}
+
+.disease-history-empty h2 {
+  margin: 18px 0 7px;
+  color: #294d31;
+  font-size: 21px;
+}
+
+.disease-history-empty p {
+  max-width: 500px;
+  margin: 0;
+
+  color: #6d786f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.disease-history-primary-button {
+  min-height: 44px;
+
+  margin-top: 20px;
+  padding: 0 18px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #3e7047;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.disease-history-primary-button:hover {
+  background: #345f3c;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.disease-history-loading {
+  min-height: 350px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #66736a;
+}
+
+.disease-history-spinner {
+  width: 32px;
+  height: 32px;
+
+  margin-bottom: 12px;
+
+  border: 3px solid #dce8de;
+  border-top-color: #4d8056;
+  border-radius: 50%;
+
+  animation: diseaseHistorySpin 0.8s linear infinite;
+}
+
+@keyframes diseaseHistorySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.disease-history-error {
+  margin-bottom: 15px;
+  padding: 13px 15px;
+
+  border: 1px solid #efd0d0;
+  border-radius: 11px;
+
+  background: #fff7f7;
+  color: #914848;
+
+  font-size: 13px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .disease-history-page {
+    padding: 20px 14px 40px;
+  }
+
+  .disease-history-title-row {
+    align-items: flex-start;
+  }
+
+  .disease-history-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    font-size: 24px;
+  }
+
+  .disease-history-title-row h1 {
+    font-size: 24px;
+  }
+
+  .disease-history-title-row p {
+    font-size: 12px;
+  }
+
+  .disease-history-toolbar {
+    align-items: flex-start;
+  }
+
+  .disease-history-card {
+    padding: 17px;
+  }
+
+  .disease-history-card-header h2 {
+    font-size: 19px;
+  }
+
+  .disease-history-status {
+    grid-template-columns: 1fr;
+  }
+
+  .disease-history-confidence,
+  .disease-history-severity {
+    width: 100%;
+  }
+
+  .disease-history-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .disease-history-card-actions {
+    justify-content: stretch;
+  }
+
+  .disease-history-view-button {
+    width: 100%;
+  }
+}

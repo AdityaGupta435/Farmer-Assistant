@@ -1,0 +1,87 @@
+import { Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home/Home";
+import Login from "./pages/Login/Login";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import Profile from "./pages/Profile/Profile";
+import NotFound from "./pages/NotFound/NotFound";
+import WeatherTest from "./pages/WeatherTest/WeatherTest";
+
+import DiseaseDetection from "./pages/DiseaseDetection/DiseaseDetection";
+import DiseaseHistory from "./pages/DiseaseDetection/DiseaseHistory";
+import DiseaseHistoryDetail from "./pages/DiseaseDetection/DiseaseHistoryDetail";
+
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+
+function App() {
+  return (
+    <Routes>
+      {/* =========================
+          PUBLIC ROUTES
+      ========================= */}
+
+      <Route
+        path="/"
+        element={<Home />}
+      />
+
+      <Route
+        path="/login"
+        element={<Login />}
+      />
+
+      {/* =========================
+          PROTECTED ROUTES
+      ========================= */}
+
+      <Route element={<ProtectedRoute />}>
+
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        />
+
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
+
+        <Route
+          path="/disease-detection"
+          element={<DiseaseDetection />}
+        />
+
+        <Route
+          path="/disease-history"
+          element={<DiseaseHistory />}
+        />
+
+        <Route
+          path="/disease-history/detail"
+          element={<DiseaseHistoryDetail />}
+        />
+
+      </Route>
+
+      {/* =========================
+          OTHER ROUTES
+      ========================= */}
+
+      <Route
+        path="/weather-test"
+        element={<WeatherTest />}
+      />
+
+      {/* =========================
+          NOT FOUND
+      ========================= */}
+
+      <Route
+        path="*"
+        element={<NotFound />}
+      />
+    </Routes>
+  );
+}
+
+export default App;
