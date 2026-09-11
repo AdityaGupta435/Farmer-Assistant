@@ -30,6 +30,41 @@ const userSchema = new mongoose.Schema(
             default: "hi"
         },
 
+        // Farmer category used for
+        // government scheme eligibility
+        farmerType: {
+    type: String,
+    enum: [
+        "landholding_farmer_family",
+        "farmer",
+        "sharecropper",
+        "tenant_farmer",
+        "loanee_farmer",
+        "non_loanee_farmer",
+        "small_farmer",
+        "marginal_farmer",
+        "farmer_group",
+        "fpo",
+        "cooperative",
+        "entrepreneur",
+        "startup",
+        "other"
+    ],
+    default: "farmer"
+},
+
+    socialCategory: {
+  type: String,
+  enum: [
+    "general",
+    "sc",
+    "st",
+    "obc",
+    "other",
+  ],
+  default: "general",
+},
+
         role: {
             type: String,
             enum: ["farmer", "admin"],
@@ -43,7 +78,10 @@ const userSchema = new mongoose.Schema(
 );
 
 
-// Password hash hone se pehle
+// =====================================================
+// PASSWORD HASH
+// =====================================================
+
 userSchema.pre(
     "save",
     async function () {
@@ -52,21 +90,22 @@ userSchema.pre(
             return;
         }
 
-
         const salt =
             await bcrypt.genSalt(10);
-
 
         this.password =
             await bcrypt.hash(
                 this.password,
                 salt
             );
-
     }
 );
 
-// Login ke time password verify karne ke liye
+
+// =====================================================
+// PASSWORD VERIFY
+// =====================================================
+
 userSchema.methods.comparePassword =
     async function (candidatePassword) {
 

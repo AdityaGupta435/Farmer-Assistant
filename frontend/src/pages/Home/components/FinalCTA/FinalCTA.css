@@ -1,0 +1,467 @@
+.final-cta-section {
+  position: relative;
+  overflow: hidden;
+
+  padding: 150px 6vw;
+
+  background: #dce8c4;
+  color: #193221;
+}
+
+.final-cta-container {
+  position: relative;
+  z-index: 2;
+
+  width: min(1380px, 100%);
+  min-height: 570px;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+
+  align-items: center;
+
+  gap: 80px;
+
+  padding: 70px 80px;
+
+  overflow: hidden;
+
+  border-radius: 36px;
+
+  background: #d5e59f;
+}
+
+/* =================================
+   CONTENT
+================================= */
+
+.final-cta-content {
+  position: relative;
+  z-index: 4;
+
+  max-width: 650px;
+}
+
+.final-cta-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 25px;
+
+  color: #607b32;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.final-cta-eyebrow span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #6e8f34;
+}
+
+.final-cta-content h2 {
+  margin: 0;
+
+  font-size: clamp(55px, 6vw, 88px);
+
+  line-height: 0.94;
+
+  letter-spacing: -0.065em;
+
+  font-weight: 800;
+}
+
+.final-cta-content h2 em {
+  display: block;
+
+  color: #385e2d;
+
+  font-style: normal;
+}
+
+.final-cta-content > p {
+  max-width: 500px;
+
+  margin: 28px 0;
+
+  color: #506143;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+/* =================================
+   POINTS
+================================= */
+
+.final-cta-points {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 34px;
+}
+
+.final-cta-points > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #405436;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.final-cta-points span {
+  width: 22px;
+  height: 22px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  color: #5c7c2c;
+}
+
+/* =================================
+   ACTIONS
+================================= */
+
+.final-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.final-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 15px 21px 15px 24px;
+
+  border-radius: 100px;
+
+  background: #25492d;
+
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  box-shadow: 0 12px 25px rgba(37, 73, 45, 0.15);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.final-cta-primary:hover {
+  transform: translateY(-2px);
+
+  background: #173c22;
+}
+
+.final-cta-login {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #68755e;
+
+  font-size: 9px;
+}
+
+.final-cta-login a {
+  color: #31562f;
+
+  font-weight: 800;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =================================
+   VISUAL
+================================= */
+
+.final-cta-visual {
+  position: relative;
+
+  min-height: 430px;
+
+  display: grid;
+  place-items: center;
+}
+
+.final-cta-circle {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(46, 87, 42, 0.13);
+}
+
+.final-circle-one {
+  width: 410px;
+  height: 410px;
+}
+
+.final-circle-two {
+  width: 285px;
+  height: 285px;
+}
+
+.final-cta-main-icon {
+  position: relative;
+  z-index: 3;
+
+  width: 145px;
+  height: 145px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 42px;
+
+  background: #284e30;
+
+  color: #d5e78d;
+
+  box-shadow:
+    0 30px 60px rgba(39, 77, 43, 0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.final-cta-leaf {
+  position: absolute;
+  z-index: 4;
+
+  display: grid;
+  place-items: center;
+
+  color: #426c30;
+}
+
+.final-leaf-one {
+  top: 65px;
+  right: 90px;
+
+  transform: rotate(25deg);
+}
+
+.final-leaf-two {
+  bottom: 70px;
+  left: 80px;
+
+  transform: rotate(-25deg);
+}
+
+.final-cta-floating {
+  position: absolute;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 13px;
+
+  border: 1px solid rgba(45, 75, 42, 0.08);
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.68);
+
+  backdrop-filter: blur(10px);
+
+  color: #4c6043;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  box-shadow: 0 12px 25px rgba(54, 78, 48, 0.08);
+}
+
+.final-cta-floating svg {
+  color: #648531;
+}
+
+.final-floating-one {
+  top: 120px;
+  left: 20px;
+}
+
+.final-floating-two {
+  right: 5px;
+  bottom: 125px;
+}
+
+.final-cta-badge {
+  position: absolute;
+
+  bottom: 20px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #5a713f;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+}
+
+.final-cta-badge span {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #6d9038;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1000px) {
+  .final-cta-section {
+    padding: 110px 5vw;
+  }
+
+  .final-cta-container {
+    grid-template-columns: 1fr;
+
+    padding: 65px;
+
+    gap: 40px;
+  }
+
+  .final-cta-visual {
+    min-height: 390px;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 650px) {
+  .final-cta-section {
+    padding: 75px 16px;
+  }
+
+  .final-cta-container {
+    min-height: auto;
+
+    padding: 50px 25px;
+
+    border-radius: 27px;
+  }
+
+  .final-cta-content h2 {
+    font-size: 47px;
+  }
+
+  .final-cta-content > p {
+    font-size: 13px;
+  }
+
+  .final-cta-points {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .final-cta-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .final-cta-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .final-cta-login {
+    margin-left: 5px;
+  }
+
+  .final-cta-visual {
+    min-height: 330px;
+  }
+
+  .final-circle-one {
+    width: 300px;
+    height: 300px;
+  }
+
+  .final-circle-two {
+    width: 210px;
+    height: 210px;
+  }
+
+  .final-cta-main-icon {
+    width: 110px;
+    height: 110px;
+
+    border-radius: 32px;
+  }
+
+  .final-floating-one {
+    left: 0;
+    top: 70px;
+  }
+
+  .final-floating-two {
+    right: 0;
+    bottom: 70px;
+  }
+
+  .final-leaf-one {
+    right: 25px;
+  }
+
+  .final-leaf-two {
+    left: 25px;
+  }
+}
+
+@media (max-width: 420px) {
+  .final-cta-container {
+    padding: 42px 20px;
+  }
+
+  .final-cta-content h2 {
+    font-size: 41px;
+  }
+
+  .final-cta-visual {
+    min-height: 290px;
+  }
+
+  .final-cta-floating {
+    font-size: 8px;
+  }
+}

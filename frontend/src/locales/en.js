@@ -86,6 +86,27 @@ helpDescription: "Choose an option below",
 greetingWithFarmer: "Hello",
 onlineMode: "Online",
 offlineMode: "Offline",
+
+searchPlaceholder:
+  "Search schemes...",
+
+allCategories:
+  "All Categories",
+
+allLevels:
+  "All Schemes",
+
+centralLevel:
+  "Central Government",
+
+stateLevel:
+  "State Government",
+
+noFilterResult:
+  "No scheme matches your search.",
+
+clearFilters:
+  "Clear Filters",
 };
 
 export default en;

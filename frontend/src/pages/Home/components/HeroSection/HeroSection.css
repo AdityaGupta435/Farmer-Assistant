@@ -1,0 +1,907 @@
+.home-hero {
+  position: relative;
+  min-height: 100vh;
+  height: 900px;
+  max-height: 980px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #163b28;
+}
+
+/* =========================================================
+   BACKGROUND IMAGE
+   ========================================================= */
+
+.home-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+}
+
+.home-hero-media img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center center;
+
+  animation: heroImageLoad 1.2s ease-out both;
+}
+
+@keyframes heroImageLoad {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   IMAGE OVERLAY
+   Left side dark for typography.
+   Right side remains natural/brighter.
+   ========================================================= */
+
+.home-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 40, 23, 0.94) 0%,
+      rgba(8, 40, 23, 0.88) 20%,
+      rgba(10, 45, 26, 0.68) 39%,
+      rgba(12, 48, 27, 0.28) 61%,
+      rgba(12, 45, 25, 0.08) 82%,
+      rgba(12, 45, 25, 0.03) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 27, 16, 0.14) 0%,
+      rgba(5, 27, 16, 0.02) 45%,
+      rgba(5, 27, 16, 0.38) 100%
+    );
+}
+
+/* Extra soft bottom shade */
+
+.home-hero-bottom-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 230px;
+
+  z-index: -3;
+
+  background: linear-gradient(
+    0deg,
+    rgba(5, 28, 16, 0.7),
+    rgba(5, 28, 16, 0)
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.home-hero-inner {
+  width: min(1320px, calc(100% - 64px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 445px;
+
+  align-items: center;
+
+  gap: 70px;
+
+  padding-top: 82px;
+}
+
+/* =========================================================
+   LEFT CONTENT
+   ========================================================= */
+
+.home-hero-content {
+  width: 100%;
+  max-width: 735px;
+
+  color: #ffffff;
+}
+
+/* Eyebrow */
+
+.home-hero-eyebrow {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 25px;
+  padding: 9px 14px 9px 10px;
+
+  border: 1px solid rgba(190, 222, 111, 0.45);
+  border-radius: 999px;
+
+  background: rgba(88, 118, 48, 0.32);
+
+  color: #e7efc8;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.home-hero-eyebrow-icon {
+  width: 25px;
+  height: 25px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(195, 222, 119, 0.15);
+  color: #c8e878;
+}
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.home-hero-content h1 {
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  font-size: clamp(56px, 6.3vw, 91px);
+  line-height: 0.94;
+
+  font-weight: 700;
+
+  letter-spacing: -0.068em;
+}
+
+.home-hero-content h1 span {
+  color: #ffffff;
+}
+
+.home-hero-content h1 em {
+  max-width: 730px;
+
+  color: #c5e476;
+
+  font-style: normal;
+}
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.home-hero-description {
+  max-width: 590px;
+
+  margin: 29px 0 0;
+
+  color: rgba(255, 255, 255, 0.79);
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  font-weight: 500;
+
+  letter-spacing: -0.01em;
+}
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.home-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-top: 31px;
+}
+
+.home-hero-primary {
+  min-height: 55px;
+
+  padding: 0 21px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  border: 1px solid #c5e476;
+  border-radius: 13px;
+
+  background: #c5e476;
+  color: #193524;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.home-hero-primary:hover {
+  transform: translateY(-2px);
+
+  background: #d2ed8b;
+  border-color: #d2ed8b;
+
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2);
+}
+
+.home-hero-secondary {
+  min-height: 48px;
+
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 0;
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: transform 180ms ease;
+}
+
+.home-hero-secondary:hover {
+  transform: translateX(3px);
+}
+
+.home-play-icon {
+  width: 38px;
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  color: #ffffff;
+}
+
+/* =========================================================
+   TRUST POINTS
+   ========================================================= */
+
+.home-hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 31px;
+
+  margin-top: 35px;
+}
+
+.home-hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.87);
+
+  font-size: 11px;
+  line-height: 1.35;
+
+  font-weight: 700;
+}
+
+.home-hero-trust-icon {
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(211, 230, 178, 0.38);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  color: #e1edbd;
+}
+
+/* =========================================================
+   ASSISTANT WINDOW
+   ========================================================= */
+
+.home-hero-assistant {
+  width: 100%;
+
+  display: flex;
+  justify-content: flex-end;
+
+  transform: translateY(25px);
+}
+
+.home-assistant-window {
+  width: 100%;
+  max-width: 445px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 22px;
+
+  background: #f7f8f3;
+
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.28),
+    0 12px 30px rgba(0, 0, 0, 0.13);
+
+  transform: rotate(0.8deg);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.home-assistant-window:hover {
+  transform: rotate(0deg) translateY(-5px);
+
+  box-shadow:
+    0 42px 100px rgba(0, 0, 0, 0.32),
+    0 14px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+
+.home-assistant-header {
+  min-height: 76px;
+
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #e1e6dc;
+
+  background: rgba(255, 255, 255, 0.97);
+}
+
+.home-assistant-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.home-assistant-icon {
+  width: 37px;
+  height: 37px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: #eaf2d8;
+  color: #426e3c;
+}
+
+.home-assistant-brand div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-assistant-brand strong {
+  color: #203a29;
+
+  font-size: 13px;
+  line-height: 1;
+
+  font-weight: 800;
+}
+
+.home-assistant-brand span {
+  color: #8a958d;
+
+  font-size: 9px;
+  line-height: 1;
+
+  font-weight: 600;
+}
+
+.home-assistant-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #68776c;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.home-assistant-ai span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #76ad5a;
+}
+
+/* =========================================================
+   CHAT BODY
+   ========================================================= */
+
+.home-assistant-body {
+  min-height: 355px;
+
+  padding: 27px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  gap: 16px;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(198, 222, 137, 0.18),
+      transparent 30%
+    ),
+    #f5f7f1;
+}
+
+.home-assistant-message {
+  max-width: 84%;
+
+  padding: 13px 15px;
+
+  border-radius: 14px;
+
+  font-size: 11px;
+  line-height: 1.55;
+
+  font-weight: 600;
+}
+
+.home-assistant-message.user {
+  align-self: flex-end;
+
+  border-bottom-right-radius: 5px;
+
+  background: #175035;
+  color: #ffffff;
+
+  box-shadow: 0 5px 15px rgba(23, 80, 53, 0.12);
+}
+
+.home-assistant-message.assistant {
+  align-self: flex-start;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  border: 1px solid #e1e6dc;
+  border-bottom-left-radius: 5px;
+
+  background: #ffffff;
+  color: #4e5e52;
+
+  box-shadow: 0 5px 17px rgba(26, 49, 32, 0.04);
+}
+
+.home-assistant-message-icon {
+  width: 23px;
+  height: 23px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 7px;
+
+  background: #e9f1d7;
+  color: #48743b;
+}
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.home-assistant-input {
+  min-height: 58px;
+
+  margin: 0 12px 11px;
+  padding: 0 9px 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 1px solid #dfe5db;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  color: #9ba49d;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.home-assistant-input button {
+  width: 37px;
+  height: 37px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #e8f1d5;
+  color: #3d6d37;
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.home-assistant-input button:hover {
+  transform: scale(1.05);
+  background: #dcecc1;
+}
+
+/* =========================================================
+   ASSISTANT FOOTER
+   ========================================================= */
+
+.home-assistant-footer {
+  min-height: 48px;
+
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #eaf2d9;
+
+  color: #577052;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.home-assistant-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.home-assistant-footer svg {
+  color: #64944e;
+}
+
+/* =========================================================
+   SCROLL INDICATOR
+   ========================================================= */
+
+.home-hero-scroll {
+  position: absolute;
+
+  left: max(32px, calc((100% - 1320px) / 2));
+  bottom: 27px;
+
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 0;
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.home-hero-scroll-circle {
+  width: 33px;
+  height: 33px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.home-hero-scroll:hover .home-hero-scroll-circle {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(2px);
+}
+
+/* =========================================================
+   1100px
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 40px;
+  }
+
+  .home-hero-content h1 {
+    font-size: clamp(51px, 6.2vw, 74px);
+  }
+
+  .home-hero-trust {
+    gap: 18px;
+  }
+
+  .home-hero-trust-item {
+    font-size: 10px;
+  }
+
+  .home-hero-trust-icon {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* =========================================================
+   900px
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .home-hero {
+    height: auto;
+    min-height: 920px;
+    max-height: none;
+
+    padding: 150px 0 100px;
+  }
+
+  .home-hero-inner {
+    width: min(720px, calc(100% - 44px));
+
+    grid-template-columns: 1fr;
+
+    gap: 48px;
+
+    padding-top: 0;
+  }
+
+  .home-hero-content {
+    max-width: 680px;
+  }
+
+  .home-hero-content h1 {
+    font-size: clamp(53px, 9vw, 76px);
+  }
+
+  .home-hero-description {
+    max-width: 590px;
+  }
+
+  .home-hero-assistant {
+    width: min(410px, 100%);
+    margin-left: auto;
+
+    transform: none;
+  }
+
+  .home-hero-scroll {
+    left: 22px;
+  }
+}
+
+/* =========================================================
+   650px
+   ========================================================= */
+
+@media (max-width: 650px) {
+  .home-hero {
+    min-height: 900px;
+    padding-top: 120px;
+  }
+
+  .home-hero-inner {
+    width: calc(100% - 32px);
+
+    gap: 37px;
+  }
+
+  .home-hero-eyebrow {
+    margin-bottom: 19px;
+
+    padding: 8px 12px 8px 9px;
+
+    font-size: 10px;
+  }
+
+  .home-hero-eyebrow-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .home-hero-content h1 {
+    font-size: clamp(45px, 13vw, 64px);
+    line-height: 0.96;
+    letter-spacing: -0.065em;
+  }
+
+  .home-hero-description {
+    margin-top: 21px;
+
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .home-hero-actions {
+    margin-top: 25px;
+
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 11px;
+  }
+
+  .home-hero-primary {
+    min-height: 51px;
+    padding: 0 18px;
+  }
+
+  .home-hero-secondary {
+    min-height: 42px;
+  }
+
+  .home-hero-trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px 10px;
+
+    margin-top: 25px;
+  }
+
+  .home-hero-trust-item {
+    font-size: 9px;
+  }
+
+  .home-hero-trust-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .home-assistant-window {
+    border-radius: 17px;
+  }
+
+  .home-assistant-header {
+    min-height: 64px;
+    padding: 0 15px;
+  }
+
+  .home-assistant-body {
+    min-height: 235px;
+    padding: 19px 14px;
+  }
+
+  .home-assistant-message {
+    max-width: 88%;
+    font-size: 9px;
+  }
+
+  .home-assistant-input {
+    min-height: 51px;
+    margin: 0 9px 9px;
+  }
+
+  .home-assistant-footer {
+    min-height: 43px;
+    padding: 0 13px;
+  }
+
+  .home-hero-scroll {
+    display: none;
+  }
+}
+
+/* =========================================================
+   430px
+   ========================================================= */
+
+@media (max-width: 430px) {
+  .home-hero {
+    padding-top: 110px;
+  }
+
+  .home-hero-inner {
+    width: calc(100% - 24px);
+  }
+
+  .home-hero-content h1 {
+    font-size: 43px;
+  }
+
+  .home-hero-description {
+    font-size: 11px;
+  }
+
+  .home-hero-trust {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero-trust-item {
+    font-size: 10px;
+  }
+
+  .home-assistant-footer {
+    font-size: 8px;
+  }
+}

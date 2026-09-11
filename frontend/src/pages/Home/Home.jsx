@@ -1,26 +1,35 @@
-import { useLanguage } from "../../context/LanguageContext";
-import { useNavigate } from "react-router-dom";
+import HomeNavbar from "./components/HomeNavbar/HomeNavbar";
+import HeroSection from "./components/HeroSection/HeroSection";
+import TrustSection from "./components/TrustSection/TrustSection";
+import ProductShowcase from "./components/ProductShowcase/ProductShowcase";
+import FeatureSection from "./components/FeatureSection/FeatureSection";
+import AssistantSection from "./components/AssistantSection/AssistantSection";
+import HowItWorks from "./components/HowItWorks/HowItWorks";
+import OfflineSection from "./components/OfflineSection/OfflineSection";
+import FinalCTA from "./components/FinalCTA/FinalCTA";
+import HomeFooter from "./components/HomeFooter/HomeFooter";
 
-function Home() {
-  const navigate = useNavigate();
+import "./Home.css";
 
-  const { language, setLanguage, t } = useLanguage();
-
+const Home = () => {
   return (
-    <div>
-      <h1>🌾 {t("appName")}</h1>
+    <main className="home-page">
+      <HomeNavbar />
 
-      <p>{t("appTagline")}</p>
+      <HeroSection />
 
-      <button onClick={() => setLanguage("hi")}>हिंदी</button>
+      <TrustSection />
 
-      <button onClick={() => setLanguage("en")}>English</button>
+      <ProductShowcase />
 
-      <button onClick={() => navigate("/login")}>
-        {language === "hi" ? "किसान लॉगिन" : "Farmer Login"}
-      </button>
-    </div>
+      <FeatureSection />
+      <AssistantSection/>
+      <HowItWorks/>
+      <OfflineSection/>
+      <FinalCTA/>
+      <HomeFooter/>
+    </main>
   );
-}
+};
 
 export default Home;

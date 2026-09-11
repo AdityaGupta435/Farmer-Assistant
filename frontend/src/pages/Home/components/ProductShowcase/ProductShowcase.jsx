@@ -1,0 +1,249 @@
+import {
+  ArrowUpRight,
+  CloudSun,
+  Droplets,
+  Leaf,
+  ScanSearch,
+  Sprout,
+} from "lucide-react";
+
+import { useLanguage } from "../../../../context/LanguageContext";
+
+import "./ProductShowcase.css";
+
+const ProductShowcase = () => {
+  const { language } = useLanguage();
+
+  const text =
+    language === "hi"
+      ? {
+          tag: "एक जगह, पूरी खेती",
+          title: "आपकी खेती के लिए",
+          accent: "एक समझदार साथी।",
+          description:
+            "किसान सहायक आपके खेत से जुड़े जरूरी सवालों को समझकर सही समय पर सही जानकारी तक पहुँचने में मदद करता है.",
+
+          crop: "फसल सलाह",
+          cropText: "आपकी मिट्टी और फसल के अनुसार बेहतर विकल्प।",
+
+          weather: "मौसम",
+          weatherText: "मौसम की जानकारी के आधार पर खेती की सलाह।",
+
+          disease: "रोग पहचान",
+          diseaseText: "पत्तियों की तस्वीर से संभावित बीमारी की पहचान।",
+
+          irrigation: "सिंचाई",
+          irrigationText: "फसल और मौसम के अनुसार सिंचाई की सलाह।",
+
+          open: "शुरू करें",
+
+          preview: "आज की खेती की सलाह",
+          cropName: "सोयाबीन",
+          season: "खरीफ सीजन",
+          advice: "आज खेत की नमी जाँचें",
+          adviceText:
+            "मौसम और फसल की स्थिति को देखते हुए सिंचाई का निर्णय लें।",
+        }
+      : {
+          tag: "ONE PLACE FOR YOUR FARM",
+          title: "One assistant for",
+          accent: "everyday farming.",
+          description:
+            "Kisan Sahayak helps farmers find useful information and make better decisions around their crops, weather, soil and farm activities.",
+
+          crop: "Crop advice",
+          cropText: "Better crop choices based on your soil and farm.",
+
+          weather: "Weather",
+          weatherText: "Farming guidance based on current conditions.",
+
+          disease: "Disease detection",
+          diseaseText: "Identify possible crop diseases from leaf images.",
+
+          irrigation: "Irrigation",
+          irrigationText: "Irrigation guidance based on crop and conditions.",
+
+          open: "Get started",
+
+          preview: "Today's farm advice",
+          cropName: "Soybean",
+          season: "Kharif season",
+          advice: "Check field moisture today",
+          adviceText:
+            "Consider crop and weather conditions before deciding irrigation.",
+        };
+
+  const features = [
+    {
+      icon: Sprout,
+      title: text.crop,
+      description: text.cropText,
+    },
+    {
+      icon: CloudSun,
+      title: text.weather,
+      description: text.weatherText,
+    },
+    {
+      icon: ScanSearch,
+      title: text.disease,
+      description: text.diseaseText,
+    },
+    {
+      icon: Droplets,
+      title: text.irrigation,
+      description: text.irrigationText,
+    },
+  ];
+
+  return (
+    <section className="home-product-section" id="home-product">
+      <div className="home-product-inner">
+        {/* Heading */}
+        <div className="home-product-heading">
+          <div className="home-product-copy">
+            <span className="home-product-tag">
+              <Leaf size={13} />
+              {text.tag}
+            </span>
+
+            <h2>
+              {text.title}
+              <em>{text.accent}</em>
+            </h2>
+
+            <p>{text.description}</p>
+          </div>
+
+          <button type="button" className="home-product-link">
+            <span>{text.open}</span>
+            <ArrowUpRight size={17} />
+          </button>
+        </div>
+
+        {/* Showcase */}
+        <div className="home-product-showcase">
+          {/* Product visual */}
+          <div className="home-product-visual">
+            <div className="home-product-background-glow" />
+
+            <div className="home-product-phone">
+              <div className="home-product-phone-top">
+                <span />
+                <span />
+              </div>
+
+              <div className="home-product-phone-header">
+                <div>
+                  <small>
+                    {language === "hi" ? "नमस्ते किसान" : "Hello farmer"}
+                  </small>
+
+                  <strong>{text.preview}</strong>
+                </div>
+
+                <div className="home-product-profile">
+                  <Leaf size={15} />
+                </div>
+              </div>
+
+              <div className="home-product-weather-card">
+                <div>
+                  <span>
+                    <CloudSun size={17} />
+                    {language === "hi" ? "आज का मौसम" : "Today's weather"}
+                  </span>
+
+                  <strong>28°</strong>
+                </div>
+
+                <small>
+                  {language === "hi"
+                    ? "आंशिक बादल"
+                    : "Partly cloudy"}
+                </small>
+              </div>
+
+              <div className="home-product-advice-card">
+                <div className="home-product-advice-title">
+                  <span className="home-product-advice-icon">
+                    <Sprout size={15} />
+                  </span>
+
+                  <div>
+                    <strong>{text.advice}</strong>
+                    <small>{text.cropName} · {text.season}</small>
+                  </div>
+                </div>
+
+                <p>{text.adviceText}</p>
+              </div>
+
+              <div className="home-product-mini-grid">
+                <div>
+                  <Droplets size={15} />
+                  <span>{text.irrigation}</span>
+                </div>
+
+                <div>
+                  <ScanSearch size={15} />
+                  <span>{text.disease}</span>
+                </div>
+              </div>
+
+              <div className="home-product-phone-nav">
+                <span className="active">
+                  <Sprout size={14} />
+                </span>
+
+                <span>
+                  <CloudSun size={14} />
+                </span>
+
+                <span>
+                  <ScanSearch size={14} />
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Feature list */}
+          <div className="home-product-features">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+
+              return (
+                <div
+                  className={`home-product-feature ${
+                    index === 0 ? "featured" : ""
+                  }`}
+                  key={feature.title}
+                >
+                  <span className="home-product-feature-number">
+                    0{index + 1}
+                  </span>
+
+                  <div className="home-product-feature-icon">
+                    <Icon size={21} strokeWidth={1.8} />
+                  </div>
+
+                  <div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </div>
+
+                  <ArrowUpRight
+                    className="home-product-feature-arrow"
+                    size={18}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProductShowcase;

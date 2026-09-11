@@ -82,6 +82,27 @@ helpDescription: "नीचे दिए गए विकल्प में स
 greetingWithFarmer: "नमस्ते",
 onlineMode: "ऑनलाइन",
 offlineMode: "ऑफलाइन",
+
+searchPlaceholder:
+  "योजना खोजें...",
+
+allCategories:
+  "सभी श्रेणियाँ",
+
+allLevels:
+  "सभी योजनाएँ",
+
+centralLevel:
+  "केंद्र सरकार",
+
+stateLevel:
+  "राज्य सरकार",
+
+noFilterResult:
+  "आपकी खोज के अनुसार कोई योजना नहीं मिली।",
+
+clearFilters:
+  "फ़िल्टर हटाएँ",
 };
 
 export default hi;

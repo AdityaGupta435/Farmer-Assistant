@@ -11,11 +11,16 @@ import DiseaseDetection from "./pages/DiseaseDetection/DiseaseDetection";
 import DiseaseHistory from "./pages/DiseaseDetection/DiseaseHistory";
 import DiseaseHistoryDetail from "./pages/DiseaseDetection/DiseaseHistoryDetail";
 
+import GovernmentSchemes from "./pages/GovernmentSchemes/GovernmentSchemes";
+import GovernmentSchemeDetails from "./pages/GovernmentSchemes/GovernmentSchemeDetails";
+
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+
 
 function App() {
   return (
     <Routes>
+
       {/* =========================
           PUBLIC ROUTES
       ========================= */}
@@ -29,6 +34,7 @@ function App() {
         path="/login"
         element={<Login />}
       />
+
 
       {/* =========================
           PROTECTED ROUTES
@@ -46,6 +52,11 @@ function App() {
           element={<Profile />}
         />
 
+
+        {/* =========================
+            DISEASE DETECTION
+        ========================= */}
+
         <Route
           path="/disease-detection"
           element={<DiseaseDetection />}
@@ -61,7 +72,23 @@ function App() {
           element={<DiseaseHistoryDetail />}
         />
 
+
+        {/* =========================
+            GOVERNMENT SCHEMES
+        ========================= */}
+
+        <Route
+          path="/government-schemes"
+          element={<GovernmentSchemes />}
+        />
+
+        <Route
+          path="/government-schemes/:id"
+          element={<GovernmentSchemeDetails />}
+        />
+
       </Route>
+
 
       {/* =========================
           OTHER ROUTES
@@ -72,6 +99,7 @@ function App() {
         element={<WeatherTest />}
       />
 
+
       {/* =========================
           NOT FOUND
       ========================= */}
@@ -80,8 +108,10 @@ function App() {
         path="*"
         element={<NotFound />}
       />
+
     </Routes>
   );
 }
+
 
 export default App;

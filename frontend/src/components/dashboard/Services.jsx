@@ -60,6 +60,11 @@ const Services = ({ t }) => {
     return;
   }
 
+  if (service.action === "schemes") {
+  navigate("/government-schemes");
+  return;
+}
+
   setSelectedService(service);
 };
 

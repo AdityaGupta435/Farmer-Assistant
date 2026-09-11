@@ -1,0 +1,1293 @@
+/* =========================================================
+   GOVERNMENT SCHEMES PAGE
+========================================================= */
+
+.government-schemes-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 28px 20px 60px;
+  background: #f5f7f5;
+  box-sizing: border-box;
+}
+
+.government-schemes-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.government-schemes-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 0;
+  background: transparent;
+
+  padding: 8px 2px;
+  margin-bottom: 20px;
+
+  color: #356b3f;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.government-schemes-back:hover {
+  color: #24562f;
+  transform: translateX(-2px);
+}
+
+.government-schemes-back:focus-visible {
+  outline: 3px solid rgba(53, 107, 63, 0.2);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.government-schemes-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 26px 28px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8e2;
+  border-radius: 18px;
+
+  box-shadow: 0 4px 18px rgba(25, 55, 30, 0.06);
+}
+
+.government-schemes-header-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 16px;
+  background: #edf6ee;
+
+  font-size: 30px;
+}
+
+.government-schemes-header h1 {
+  margin: 0 0 6px;
+
+  color: #1f3323;
+
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.government-schemes-header p {
+  margin: 0;
+
+  color: #667368;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.government-schemes-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 14px;
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.government-schemes-status.is-online {
+  color: #286238;
+  background: #eaf6ed;
+}
+
+.government-schemes-status.is-offline {
+  color: #8a6418;
+  background: #fff7df;
+}
+
+.government-schemes-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.government-schemes-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+
+  margin-top: 20px;
+}
+
+.government-schemes-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 17px 18px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8e2;
+  border-radius: 14px;
+
+  box-shadow: 0 3px 12px rgba(25, 55, 30, 0.04);
+}
+
+.government-schemes-summary-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  background: #f0f6f0;
+
+  font-size: 20px;
+}
+
+.government-schemes-summary-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.government-schemes-summary-card strong {
+  color: #1f3323;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.government-schemes-summary-card span:last-child {
+  color: #718075;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   NOTICE
+========================================================= */
+
+.government-schemes-notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 20px;
+  padding: 17px 19px;
+
+  background: #fffaf0;
+  border: 1px solid #f0dfb5;
+  border-radius: 14px;
+}
+
+.government-schemes-notice-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+  background: #fff1ce;
+
+  font-size: 21px;
+}
+
+.government-schemes-notice strong {
+  display: block;
+  margin-bottom: 3px;
+
+  color: #5f4b20;
+  font-size: 14px;
+}
+
+.government-schemes-notice p {
+  margin: 0;
+
+  color: #806f49;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   FILTER AREA
+========================================================= */
+
+.government-schemes-filters {
+  margin-top: 24px;
+  padding: 20px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8e2;
+  border-radius: 16px;
+
+  box-shadow: 0 3px 14px rgba(25, 55, 30, 0.04);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.government-schemes-search {
+  position: relative;
+  width: 100%;
+}
+
+.government-schemes-search input {
+  width: 100%;
+  height: 48px;
+
+  box-sizing: border-box;
+
+  padding: 0 44px 0 43px;
+
+  border: 1px solid #d8e0d8;
+  border-radius: 12px;
+
+  background: #fbfcfb;
+
+  color: #253128;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.government-schemes-search input::placeholder {
+  color: #8b958d;
+}
+
+.government-schemes-search input:focus {
+  background: #ffffff;
+  border-color: #4c8558;
+  box-shadow: 0 0 0 3px rgba(76, 133, 88, 0.12);
+}
+
+.government-schemes-search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.government-schemes-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+
+  width: 26px;
+  height: 26px;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #e9eee9;
+  color: #526056;
+
+  font-size: 18px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.government-schemes-search-clear:hover {
+  background: #dce5dc;
+}
+
+
+/* =========================================================
+   FILTER ROW
+========================================================= */
+
+.government-schemes-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+
+  margin-top: 15px;
+}
+
+.government-schemes-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.government-schemes-filter-field label {
+  color: #58645b;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.government-schemes-filter-field select {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 36px 0 13px;
+
+  border: 1px solid #d8e0d8;
+  border-radius: 10px;
+
+  background: #fbfcfb;
+  color: #2b372e;
+
+  font-size: 13px;
+
+  outline: none;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.government-schemes-filter-field select:focus {
+  border-color: #4c8558;
+  box-shadow: 0 0 0 3px rgba(76, 133, 88, 0.1);
+}
+
+.government-schemes-clear {
+  height: 44px;
+
+  padding: 0 15px;
+
+  border: 1px solid #d5dfd5;
+  border-radius: 10px;
+
+  background: #f4f7f4;
+  color: #3e6545;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.government-schemes-clear:hover {
+  background: #eaf2ea;
+  border-color: #bfcfc0;
+}
+
+
+/* =========================================================
+   RESULT HEADER
+========================================================= */
+
+.government-schemes-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 26px 2px 14px;
+}
+
+.government-schemes-result-header strong {
+  color: #213426;
+  font-size: 20px;
+}
+
+.government-schemes-result-header span {
+  color: #748077;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   SCHEME LIST
+========================================================= */
+
+.government-schemes-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+
+/* =========================================================
+   SCHEME CARD
+========================================================= */
+
+.government-scheme-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 21px;
+
+  background: #ffffff;
+  border: 1px solid #e1e8e1;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 16px rgba(25, 55, 30, 0.05);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.government-scheme-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #cbd9cc;
+
+  box-shadow: 0 8px 24px rgba(25, 55, 30, 0.08);
+}
+
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.government-scheme-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.government-scheme-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.government-scheme-card-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+  background: #f0f6f1;
+
+  font-size: 19px;
+}
+
+.government-scheme-card-title > div:last-child {
+  min-width: 0;
+}
+
+.government-scheme-card-title h2 {
+  margin: 4px 0 3px;
+
+  color: #233528;
+
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.government-scheme-level {
+  display: inline-block;
+
+  color: #55705b;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+}
+
+.government-scheme-short-name {
+  display: block;
+
+  color: #7b877e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.government-scheme-eligible-badge {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  background: #eaf6ed;
+  color: #2f6a3b;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+.government-scheme-category {
+  display: inline-flex;
+  align-self: flex-start;
+
+  margin-top: 14px;
+  padding: 5px 9px;
+
+  border-radius: 7px;
+
+  background: #f2f5f2;
+  color: #526056;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.government-scheme-description {
+  margin: 13px 0 0;
+
+  color: #667269;
+
+  font-size: 13px;
+  line-height: 1.65;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.government-scheme-section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 7px;
+
+  color: #334838;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   BENEFITS
+========================================================= */
+
+.government-scheme-benefits {
+  margin-top: 17px;
+  padding: 13px;
+
+  border: 1px solid #e4ebe4;
+  border-radius: 11px;
+
+  background: #fafcfa;
+}
+
+.government-scheme-benefits p {
+  margin: 0;
+
+  color: #657167;
+
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.government-scheme-benefit-amount {
+  display: block;
+
+  margin-top: 8px;
+
+  color: #2d6a3a;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   ELIGIBILITY
+========================================================= */
+
+.government-scheme-eligibility {
+  margin-top: 14px;
+}
+
+.government-scheme-eligibility-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.government-scheme-eligibility-grid span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 8px;
+
+  border-radius: 7px;
+
+  background: #f5f7f5;
+  color: #68736b;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   DOCUMENTS
+========================================================= */
+
+.government-scheme-documents {
+  margin-top: 14px;
+}
+
+.government-scheme-document-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.government-scheme-document {
+  display: inline-flex;
+
+  padding: 5px 7px;
+
+  border-radius: 6px;
+
+  background: #f7f8f7;
+  color: #737d75;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   CARD ACTIONS
+========================================================= */
+
+.government-scheme-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 19px;
+  padding-top: 15px;
+
+  border-top: 1px solid #edf0ed;
+}
+
+.government-scheme-details,
+.government-scheme-apply {
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 0 13px;
+
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.government-scheme-details {
+  flex: 1;
+
+  border: 1px solid #3f7549;
+
+  background: #3f7549;
+  color: #ffffff;
+}
+
+.government-scheme-details:hover {
+  background: #32623b;
+  border-color: #32623b;
+}
+
+.government-scheme-apply {
+  border: 1px solid #d5dfd5;
+
+  background: #f7faf7;
+  color: #376442;
+}
+
+.government-scheme-apply:hover {
+  background: #edf5ee;
+  border-color: #c3d3c5;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.government-schemes-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 260px;
+
+  padding: 35px 20px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8e2;
+  border-radius: 16px;
+
+  text-align: center;
+}
+
+.government-schemes-empty-icon {
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 15px;
+
+  border-radius: 18px;
+  background: #f1f5f1;
+
+  font-size: 26px;
+}
+
+.government-schemes-empty h2 {
+  margin: 0;
+
+  color: #344338;
+
+  font-size: 17px;
+}
+
+.government-schemes-empty p {
+  max-width: 480px;
+
+  margin: 8px 0 17px;
+
+  color: #778178;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   RETRY BUTTON
+========================================================= */
+
+.government-schemes-retry {
+  min-height: 40px;
+
+  padding: 0 16px;
+
+  border: 1px solid #3f7549;
+  border-radius: 9px;
+
+  background: #3f7549;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.government-schemes-retry:hover {
+  background: #32623b;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.government-schemes-loading {
+  min-height: 420px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1px solid #e2e8e2;
+  border-radius: 16px;
+}
+
+.government-schemes-spinner {
+  width: 38px;
+  height: 38px;
+
+  border: 3px solid #dce7dd;
+  border-top-color: #3f7549;
+
+  border-radius: 50%;
+
+  animation:
+    government-schemes-spin 0.8s linear infinite;
+}
+
+.government-schemes-loading p {
+  margin: 14px 0 0;
+
+  color: #667269;
+
+  font-size: 13px;
+}
+
+@keyframes government-schemes-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.government-schemes-error {
+  min-height: 350px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 20px;
+
+  background: #ffffff;
+  border: 1px solid #eadede;
+  border-radius: 16px;
+
+  text-align: center;
+}
+
+.government-schemes-error-icon {
+  width: 54px;
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+
+  border-radius: 50%;
+
+  background: #fbeeee;
+  color: #a54848;
+
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.government-schemes-error h2 {
+  margin: 0;
+
+  color: #493737;
+  font-size: 17px;
+}
+
+.government-schemes-error p {
+  max-width: 520px;
+
+  margin: 8px 0 17px;
+
+  color: #796c6c;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   FARM INFORMATION
+========================================================= */
+
+.government-schemes-farm-info {
+  margin-top: 26px;
+  padding: 20px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8e2;
+  border-radius: 16px;
+}
+
+.government-schemes-farm-info-header {
+  margin-bottom: 14px;
+}
+
+.government-schemes-farm-info-header h2 {
+  margin: 0 0 4px;
+
+  color: #2c3e31;
+
+  font-size: 17px;
+}
+
+.government-schemes-farm-info-header p {
+  margin: 0;
+
+  color: #78827b;
+
+  font-size: 12px;
+}
+
+.government-scheme-farm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 14px 0;
+
+  border-top: 1px solid #edf0ed;
+}
+
+.government-scheme-farm-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 150px;
+}
+
+.government-scheme-farm-main strong {
+  color: #334438;
+  font-size: 13px;
+}
+
+.government-scheme-farm-main span {
+  color: #7a847c;
+  font-size: 11px;
+}
+
+.government-scheme-farm-crops {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.government-scheme-crop-pill {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 9px;
+
+  border-radius: 8px;
+
+  background: #f1f6f1;
+  color: #4d6852;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .government-schemes-page {
+    padding: 22px 16px 45px;
+  }
+
+  .government-schemes-list {
+    grid-template-columns: 1fr;
+  }
+
+  .government-schemes-filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .government-schemes-clear {
+    grid-column: 1 / -1;
+    width: fit-content;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .government-schemes-page {
+    padding: 15px 12px 35px;
+  }
+
+  .government-schemes-back {
+    margin-bottom: 13px;
+    font-size: 13px;
+  }
+
+  .government-schemes-header {
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 18px 16px;
+
+    border-radius: 14px;
+  }
+
+  .government-schemes-header-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+  }
+
+  .government-schemes-header h1 {
+    font-size: 23px;
+  }
+
+  .government-schemes-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .government-schemes-summary {
+    grid-template-columns: 1fr;
+
+    gap: 9px;
+  }
+
+  .government-schemes-summary-card {
+    padding: 13px 14px;
+  }
+
+  .government-schemes-filters {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .government-schemes-filter-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .government-schemes-clear {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .government-schemes-result-header {
+    margin-top: 20px;
+  }
+
+  .government-scheme-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .government-scheme-card-header {
+    flex-direction: column;
+  }
+
+  .government-scheme-eligible-badge {
+    align-self: flex-start;
+  }
+
+  .government-scheme-card-title h2 {
+    font-size: 16px;
+  }
+
+  .government-scheme-card-actions {
+    flex-direction: column;
+  }
+
+  .government-scheme-details,
+  .government-scheme-apply {
+    width: 100%;
+  }
+
+  .government-scheme-farm-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .government-scheme-farm-crops {
+    justify-content: flex-start;
+  }
+
+  .government-schemes-notice {
+    align-items: flex-start;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .government-schemes-page {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .government-schemes-header {
+    padding: 15px;
+  }
+
+  .government-scheme-card {
+    padding: 14px;
+  }
+
+  .government-scheme-card-title {
+    gap: 9px;
+  }
+
+  .government-scheme-card-icon {
+    width: 39px;
+    height: 39px;
+
+    font-size: 17px;
+  }
+
+  .government-scheme-card-title h2 {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.government-schemes-page button:focus-visible,
+.government-schemes-page input:focus-visible,
+.government-schemes-page select:focus-visible,
+.government-schemes-page a:focus-visible {
+  outline: 3px solid rgba(63, 117, 73, 0.22);
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .government-schemes-page *,
+  .government-schemes-page *::before,
+  .government-schemes-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

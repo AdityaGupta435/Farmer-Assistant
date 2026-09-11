@@ -1,17 +1,22 @@
 const DB_NAME = "OfflineFarmerAssistant";
-const DB_VERSION = 6;
+const DB_VERSION = 9;
 
 const WEATHER_STORE = "weather";
 const DASHBOARD_STORE = "dashboard";
 const FARM_CROPS_STORE = "farmCrops";
-const CROP_RECOMMENDATION_STORE = "cropRecommendations";
+const CROP_RECOMMENDATION_STORE =
+  "cropRecommendations";
 const FERTILIZER_RECOMMENDATION_STORE =
   "fertilizerRecommendations";
 const IRRIGATION_RECOMMENDATION_STORE =
   "irrigationRecommendations";
-
 const DISEASE_HISTORY_STORE =
   "diseaseHistory";
+const GOVERNMENT_SCHEMES_STORE =
+  "governmentSchemes";
+const FARMS_STORE = "farms";
+const FARMER_PROFILE_STORE = "farmerProfile";
+
 
 /* =========================================================
    DATABASE
@@ -24,29 +29,169 @@ const openDatabase = () => {
       DB_VERSION
     );
 
-    request.onupgradeneeded = (event) => {
-      const db = event.target.result;
+   request.onupgradeneeded = (event) => {
+  const db = event.target.result;
+  const transaction = event.target.transaction;
 
-      const stores = [
-        DASHBOARD_STORE,
-        WEATHER_STORE,
-        FARM_CROPS_STORE,
-        CROP_RECOMMENDATION_STORE,
-        FERTILIZER_RECOMMENDATION_STORE,
-        IRRIGATION_RECOMMENDATION_STORE,
-        DISEASE_HISTORY_STORE,
-      ];
+  const stores = [
+    DASHBOARD_STORE,
+    WEATHER_STORE,
+    FARM_CROPS_STORE,
+    CROP_RECOMMENDATION_STORE,
+    FERTILIZER_RECOMMENDATION_STORE,
+    IRRIGATION_RECOMMENDATION_STORE,
+    DISEASE_HISTORY_STORE,
+    FARMS_STORE,
+    FARMER_PROFILE_STORE,
+  ];
 
-      stores.forEach((storeName) => {
+
+  /* =====================================================
+     CREATE NORMAL STORES
+  ===================================================== */
+
+  stores.forEach((storeName) => {
+    if (
+      !db.objectStoreNames.contains(
+        storeName
+      )
+    ) {
+      db.createObjectStore(storeName);
+    }
+  });
+
+
+  /* =====================================================
+     GOVERNMENT SCHEMES STORE MIGRATION
+  ===================================================== */
+
+  if (
+    db.objectStoreNames.contains(
+      GOVERNMENT_SCHEMES_STORE
+    )
+  ) {
+    /*
+     * The old Government Schemes store was created
+     * with keyPath: "id".
+     *
+     * Our generic cache system uses out-of-line keys:
+     *
+     * store.put(data, key)
+     *
+     * Therefore the old store must be recreated.
+     */
+
+    const oldStore =
+      transaction.objectStore(
+        GOVERNMENT_SCHEMES_STORE
+      );
+
+    const oldDataRequest =
+      oldStore.getAll();
+
+
+    oldDataRequest.onsuccess = () => {
+      const oldData =
+        Array.isArray(
+          oldDataRequest.result
+        )
+          ? oldDataRequest.result
+          : [];
+
+
+      /*
+       * Remove the incorrectly structured store.
+       */
+
+      db.deleteObjectStore(
+        GOVERNMENT_SCHEMES_STORE
+      );
+
+
+      /*
+       * Create the correct store.
+       *
+       * IMPORTANT:
+       * No keyPath here.
+       *
+       * This matches saveToStore().
+       */
+
+      const newStore =
+        db.createObjectStore(
+          GOVERNMENT_SCHEMES_STORE
+        );
+
+
+      /*
+       * Try to preserve the old cache.
+       */
+
+      oldData.forEach((record) => {
+        if (!record) {
+          return;
+        }
+
+
+        /*
+         * Old structure:
+         *
+         * {
+         *   id: "eligible",
+         *   farms: [...],
+         *   savedAt: "..."
+         * }
+         */
+
         if (
-          !db.objectStoreNames.contains(
-            storeName
+          record.id === "eligible" &&
+          Array.isArray(record.farms)
+        ) {
+          newStore.put(
+            {
+              data: record.farms,
+
+              cachedAt:
+                record.savedAt ||
+                new Date().toISOString(),
+
+              source: "legacy",
+            },
+            "eligible"
+          );
+
+          return;
+        }
+
+
+        /*
+         * If an older generic cache entry already
+         * has data/cachedAt, preserve it.
+         */
+
+        if (
+          Object.prototype.hasOwnProperty.call(
+            record,
+            "data"
           )
         ) {
-          db.createObjectStore(storeName);
+          newStore.put(
+            record,
+            record.id || "eligible"
+          );
         }
       });
     };
+  } else {
+    /*
+     * First-time creation.
+     */
+
+    db.createObjectStore(
+      GOVERNMENT_SCHEMES_STORE
+    );
+  }
+};
 
     request.onsuccess = () => {
       const db = request.result;
@@ -586,6 +731,7 @@ export const getDiseaseHistory =
         Use a cursor so we can preserve the IndexedDB key
         as the history item's id.
       */
+
       const request = store.openCursor();
 
       request.onsuccess = () => {
@@ -719,7 +865,121 @@ export const getCacheInfo = async (
   key
 ) => {
   return getCacheMetadata(
-    storeName,  
+    storeName,
     key
   );
 };
+
+/* =========================================================
+   FARMER PROFILE CACHE
+========================================================= */
+
+export const saveFarmerProfileOffline = async (
+  farmerId,
+  data
+) => {
+  if (!farmerId || !data) {
+    return false;
+  }
+
+  return saveToStore(
+    FARMER_PROFILE_STORE,
+    farmerId,
+    data,
+    "online"
+  );
+};
+
+export const getFarmerProfileOffline = async (
+  farmerId
+) => {
+  return getCachedData(
+    FARMER_PROFILE_STORE,
+    farmerId
+  );
+};
+
+export const getFarmerProfileCacheMetadata = async (
+  farmerId
+) => {
+  return getCacheMetadata(
+    FARMER_PROFILE_STORE,
+    farmerId
+  );
+};
+
+
+/* =========================================================
+   FARMS CACHE
+========================================================= */
+
+export const saveFarmsOffline = async (
+  farmerId,
+  data
+) => {
+  if (!farmerId || !Array.isArray(data)) {
+    return false;
+  }
+
+  return saveToStore(
+    FARMS_STORE,
+    farmerId,
+    data,
+    "online"
+  );
+};
+
+export const getFarmsOffline = async (
+  farmerId
+) => {
+  return getCachedData(
+    FARMS_STORE,
+    farmerId
+  );
+};
+
+export const getFarmsCacheMetadata = async (
+  farmerId
+) => {
+  return getCacheMetadata(
+    FARMS_STORE,
+    farmerId
+  );
+};
+
+
+/* =========================================================
+   GOVERNMENT SCHEMES CACHE
+========================================================= */
+
+export const saveGovernmentSchemesOffline =
+  async (farms) => {
+    if (!Array.isArray(farms)) {
+      return false;
+    }
+
+    return saveToStore(
+      GOVERNMENT_SCHEMES_STORE,
+      "eligible",
+      farms,
+      "online"
+    );
+  };
+
+
+export const getGovernmentSchemesOffline =
+  async () => {
+    return getCachedData(
+      GOVERNMENT_SCHEMES_STORE,
+      "eligible"
+    );
+  };
+
+
+export const getGovernmentSchemesCacheMetadata =
+  async () => {
+    return getCacheMetadata(
+      GOVERNMENT_SCHEMES_STORE,
+      "eligible"
+    );
+  };

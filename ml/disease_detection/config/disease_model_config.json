@@ -1,0 +1,26 @@
+{
+  "model": "squeezenet1_1",
+  "image_size": 128,
+  "feature_size": 512,
+  "num_classes": 17,
+  "classes": [
+    "00_Tomato_Healthy",
+    "01_Tomato_Early_Blight",
+    "02_Tomato_Late_Blight",
+    "03_Tomato_Bacterial_Spot",
+    "04_Tomato_Leaf_Mold",
+    "05_Tomato_Septoria_Leaf_Spot",
+    "06_Tomato_Target_Spot",
+    "07_Tomato_Tomato_Mosaic_Virus",
+    "08_Tomato_Tomato_Yellow_Leaf_Curl_Virus",
+    "09_Potato_Healthy",
+    "10_Potato_Early_Blight",
+    "11_Potato_Late_Blight",
+    "12_Maize_Healthy",
+    "13_Maize_Common_Rust",
+    "14_Maize_Northern_Leaf_Blight",
+    "15_Maize_Cercospora_Leaf_Spot___Gray_Leaf_Spot",
+    "16_Soybean_Healthy"
+  ],
+  "best_validation_accuracy": 0.9525105868118572
+}

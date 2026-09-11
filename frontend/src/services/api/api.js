@@ -13,6 +13,12 @@ import {
   getFertilizerRecommendationsOffline,
   saveIrrigationRecommendationsOffline,
   getIrrigationRecommendationsOffline,
+  saveGovernmentSchemesOffline,
+  getGovernmentSchemesOffline,
+  saveFarmerProfileOffline,
+  getFarmerProfileOffline,
+  saveFarmsOffline,
+  getFarmsOffline,
 } from "../storage/offlineStorage";
 
 const API_BASE_URL = "http://localhost:5000/api";
@@ -123,12 +129,53 @@ export const getFarmerDashboard = async (
    FARMER
 ========================= */
 
-export const getFarmer = (
+export const getFarmer = async (
   farmerId
 ) => {
-  return apiRequest(
-    `/farmers/${farmerId}`
-  );
+  try {
+    const result = await apiRequest(
+      `/farmers/${farmerId}`
+    );
+
+    if (result?.data) {
+      try {
+        await saveFarmerProfileOffline(
+          farmerId,
+          result.data
+        );
+      } catch (cacheError) {
+        console.warn(
+          "Farmer profile cache save failed:",
+          cacheError
+        );
+      }
+    }
+
+    return {
+      ...result,
+      offline: false,
+    };
+  } catch (error) {
+    try {
+      const cachedFarmer =
+        await getFarmerProfileOffline(farmerId);
+
+      if (cachedFarmer) {
+        return {
+          success: true,
+          data: cachedFarmer,
+          offline: true,
+        };
+      }
+    } catch (cacheError) {
+      console.error(
+        "Offline farmer profile cache error:",
+        cacheError
+      );
+    }
+
+    throw error;
+  }
 };
 
 /* =========================
@@ -139,16 +186,32 @@ export const updateFarmer = async (
   farmerId,
   data
 ) => {
-  return apiRequest(
+  const result = await apiRequest(
     `/farmers/${farmerId}`,
     {
       method: "PUT",
-
-      body: JSON.stringify(
-        data
-      ),
+      body: JSON.stringify(data),
     }
   );
+
+  if (result?.data) {
+    try {
+      await saveFarmerProfileOffline(
+        farmerId,
+        result.data
+      );
+    } catch (cacheError) {
+      console.warn(
+        "Updated farmer profile cache save failed:",
+        cacheError
+      );
+    }
+  }
+
+  return {
+    ...result,
+    offline: false,
+  };
 };
 
 /* =========================
@@ -163,7 +226,6 @@ export const createFarm = async (
     "/farms",
     {
       method: "POST",
-
       body: JSON.stringify({
         farmerId,
         ...data,
@@ -180,10 +242,7 @@ export const updateFarm = async (
     `/farms/${farmId}`,
     {
       method: "PUT",
-
-      body: JSON.stringify(
-        data
-      ),
+      body: JSON.stringify(data),
     }
   );
 };
@@ -211,12 +270,56 @@ export const getFarm = (
   );
 };
 
-export const getFarmerFarms = (
+export const getFarmerFarms = async (
   farmerId
 ) => {
-  return apiRequest(
-    `/farms/farmer/${farmerId}`
-  );
+  try {
+    const result = await apiRequest(
+      `/farms/farmer/${farmerId}`
+    );
+
+    const farms = Array.isArray(result?.data)
+      ? result.data
+      : [];
+
+    try {
+      await saveFarmsOffline(
+        farmerId,
+        farms
+      );
+    } catch (cacheError) {
+      console.warn(
+        "Farm cache save failed:",
+        cacheError
+      );
+    }
+
+    return {
+      ...result,
+      data: farms,
+      offline: false,
+    };
+  } catch (error) {
+    try {
+      const cachedFarms =
+        await getFarmsOffline(farmerId);
+
+      if (Array.isArray(cachedFarms)) {
+        return {
+          success: true,
+          data: cachedFarms,
+          offline: true,
+        };
+      }
+    } catch (cacheError) {
+      console.error(
+        "Offline farms cache error:",
+        cacheError
+      );
+    }
+
+    throw error;
+  }
 };
 
 /* =========================
@@ -334,58 +437,58 @@ export const getFarmerWeather = async (
   }
 };
 
-/* =========================
-   FARM CROPS
-========================= */
+// /* =========================
+//    FARM CROPS
+// ========================= */
 
-export const getFarmCrops = async (
-  farmId
-) => {
-  try {
-    const result =
-      await apiRequest(
-        `/farm-crops/farm/${encodeURIComponent(
-          farmId
-        )}`
-      );
+// export const getFarmCrops = async (
+//   farmId
+// ) => {
+//   try {
+//     const result =
+//       await apiRequest(
+//         `/farm-crops/farm/${encodeURIComponent(
+//           farmId
+//         )}`
+//       );
 
-    await saveFarmCropsOffline(
-      farmId,
-      result.data || []
-    );
+//     await saveFarmCropsOffline(
+//       farmId,
+//       result.data || []
+//     );
 
-    return {
-      ...result,
-      offline: false,
-    };
-  } catch (error) {
-    console.warn(
-      `Farm crops API unavailable for ${farmId}. Trying offline cache...`
-    );
+//     return {
+//       ...result,
+//       offline: false,
+//     };
+//   } catch (error) {
+//     console.warn(
+//       `Farm crops API unavailable for ${farmId}. Trying offline cache...`
+//     );
 
-    try {
-      const cachedData =
-        await getFarmCropsOffline(
-          farmId
-        );
+//     try {
+//       const cachedData =
+//         await getFarmCropsOffline(
+//           farmId
+//         );
 
-      if (cachedData) {
-        return {
-          success: true,
-          data: cachedData,
-          offline: true,
-        };
-      }
-    } catch (cacheError) {
-      console.error(
-        "Offline farm crops cache error:",
-        cacheError
-      );
-    }
+//       if (cachedData) {
+//         return {
+//           success: true,
+//           data: cachedData,
+//           offline: true,
+//         };
+//       }
+//     } catch (cacheError) {
+//       console.error(
+//         "Offline farm crops cache error:",
+//         cacheError
+//       );
+//     }
 
-    throw error;
-  }
-};
+//     throw error;
+//   }
+// };
 
 /* =========================
    CROP RECOMMENDATIONS
@@ -599,3 +702,306 @@ export const getIrrigationRecommendations =
       throw error;
     }
   };
+
+ 
+  /* =========================================================
+   GOVERNMENT SCHEMES
+========================================================= */
+
+/*
+  Get Government Schemes that are eligible for
+  the currently logged-in farmer.
+
+  Online:
+    API → save farms/crops/schemes → return result
+
+  Offline:
+    API unavailable → IndexedDB → return cached result
+*/
+
+export const getMyEligibleGovernmentSchemes =
+  async () => {
+    try {
+      const result =
+        await apiRequest(
+          "/government-schemes/my-eligible",
+          {
+            method: "GET",
+          }
+        );
+
+      /*
+       * Validate API response before caching.
+       */
+      if (
+        !result ||
+        !result.success
+      ) {
+        throw new Error(
+          result?.message ||
+            "Government schemes could not be loaded."
+        );
+      }
+
+      const farms =
+        Array.isArray(result.farms)
+          ? result.farms
+          : [];
+
+      /*
+       * Save only the farms array.
+       *
+       * The existing offlineStorage layer wraps
+       * the data inside its standard cache structure:
+       *
+       * {
+       *   data,
+       *   cachedAt,
+       *   source
+       * }
+       */
+      try {
+        await saveGovernmentSchemesOffline(
+          farms
+        );
+      } catch (cacheError) {
+        /*
+         * Cache failure must not make a successful
+         * online API request fail.
+         */
+        console.warn(
+          "Government schemes cache save failed:",
+          cacheError
+        );
+      }
+
+      return {
+        ...result,
+        farms,
+        offline: false,
+      };
+
+    } catch (error) {
+      console.warn(
+        "Government schemes API unavailable. Trying offline cache..."
+      );
+
+      /*
+       * Try IndexedDB cache.
+       */
+      try {
+        const cachedFarms =
+          await getGovernmentSchemesOffline();
+
+        if (
+          Array.isArray(cachedFarms) &&
+          cachedFarms.length > 0
+        ) {
+          /*
+           * Recalculate counts from cached data.
+           *
+           * This keeps the response shape compatible
+           * with the online API.
+           */
+
+          const totalEligible =
+            cachedFarms.reduce(
+              (farmTotal, farm) => {
+                const crops =
+                  Array.isArray(
+                    farm?.crops
+                  )
+                    ? farm.crops
+                    : [];
+
+                return (
+                  farmTotal +
+                  crops.reduce(
+                    (cropTotal, crop) =>
+                      cropTotal +
+                      (Array.isArray(
+                        crop?.schemes
+                      )
+                        ? crop.schemes.length
+                        : 0),
+                    0
+                  )
+                );
+              },
+              0
+            );
+
+
+          const uniqueSchemeIds =
+            new Set();
+
+          cachedFarms.forEach(
+            (farm) => {
+              const crops =
+                Array.isArray(
+                  farm?.crops
+                )
+                  ? farm.crops
+                  : [];
+
+              crops.forEach(
+                (crop) => {
+                  const schemes =
+                    Array.isArray(
+                      crop?.schemes
+                    )
+                      ? crop.schemes
+                      : [];
+
+                  schemes.forEach(
+                    (scheme) => {
+                      const schemeId =
+                        scheme?.scheme?.id ||
+                        scheme?._id;
+
+                      if (schemeId) {
+                        uniqueSchemeIds.add(
+                          String(
+                            schemeId
+                          )
+                        );
+                      }
+                    }
+                  );
+                }
+              );
+            }
+          );
+
+
+          return {
+            success: true,
+
+            count:
+              uniqueSchemeIds.size,
+
+            totalEligible,
+
+            farms: cachedFarms,
+
+            offline: true,
+          };
+        }
+      } catch (cacheError) {
+        console.error(
+          "Government schemes offline cache error:",
+          cacheError
+        );
+      }
+
+      /*
+       * No API response and no cache.
+       * Let the component display its error state.
+       */
+      throw error;
+    }
+  };
+
+
+/*
+  Get one Government Scheme by ID.
+
+  Scheme details are intentionally NOT cached here yet.
+  We will add per-scheme detail caching separately after
+  the listing flow is stable.
+*/
+
+export const getGovernmentSchemeById =
+  async (id) => {
+    if (!id) {
+      throw new Error(
+        "Government scheme ID is required."
+      );
+    }
+
+    return apiRequest(
+      `/government-schemes/${encodeURIComponent(
+        id
+      )}`,
+      {
+        method: "GET",
+      }
+    );
+  };
+
+
+  // =====================================================
+// FARM CROP MANAGEMENT APIs
+// =====================================================
+
+export const getCrops = async () => {
+  return apiRequest("/crops");
+};
+
+
+export const createFarmCrop = async (data) => {
+  return apiRequest("/farm-crops", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+};
+
+
+export const updateFarmCrop = async (
+  farmCropId,
+  data
+) => {
+  return apiRequest(
+    `/farm-crops/${encodeURIComponent(farmCropId)}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }
+  );
+};
+
+
+export const deleteFarmCrop = async (
+  farmCropId
+) => {
+  return apiRequest(
+    `/farm-crops/${encodeURIComponent(farmCropId)}`,
+    {
+      method: "DELETE",
+    }
+  );
+};
+
+
+export const getFarmCrops = async (
+  farmId
+) => {
+  try {
+    const result = await apiRequest(
+      `/farm-crops/farm/${encodeURIComponent(farmId)}`
+    );
+
+    await saveFarmCropsOffline(
+      farmId,
+      result.data || []
+    );
+
+    return {
+      ...result,
+      offline: false,
+    };
+  } catch (error) {
+    const cachedData =
+      await getFarmCropsOffline(farmId);
+
+    if (cachedData) {
+      return {
+        success: true,
+        data: cachedData,
+        offline: true,
+      };
+    }
+
+    throw error;
+  }
+};

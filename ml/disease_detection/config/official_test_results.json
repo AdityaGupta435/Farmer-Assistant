@@ -1,0 +1,181 @@
+{
+  "model": "SqueezeNet 1.1 + Linear Classifier",
+  "test_images": 5494,
+  "correct_predictions": 5175,
+  "test_accuracy": 0.9419366581725519,
+  "macro_precision": 0.9102987911760069,
+  "macro_recall": 0.9197748418597196,
+  "macro_f1": 0.9142395800120718,
+  "classes": [
+    {
+      "class_id": 0,
+      "class": "00_Tomato_Healthy",
+      "images": 330,
+      "correct": 321,
+      "accuracy": 0.9727272727272728,
+      "precision": 0.9525222551928784,
+      "recall": 0.9727272727272728,
+      "f1_score": 0.9625187406296852
+    },
+    {
+      "class_id": 1,
+      "class": "01_Tomato_Early_Blight",
+      "images": 215,
+      "correct": 159,
+      "accuracy": 0.7395348837209302,
+      "precision": 0.828125,
+      "recall": 0.7395348837209302,
+      "f1_score": 0.7813267813267813
+    },
+    {
+      "class_id": 2,
+      "class": "02_Tomato_Late_Blight",
+      "images": 375,
+      "correct": 342,
+      "accuracy": 0.912,
+      "precision": 0.8791773778920309,
+      "recall": 0.912,
+      "f1_score": 0.8952879581151834
+    },
+    {
+      "class_id": 3,
+      "class": "03_Tomato_Bacterial_Spot",
+      "images": 436,
+      "correct": 417,
+      "accuracy": 0.9564220183486238,
+      "precision": 0.9434389140271493,
+      "recall": 0.9564220183486238,
+      "f1_score": 0.9498861047835991
+    },
+    {
+      "class_id": 4,
+      "class": "04_Tomato_Leaf_Mold",
+      "images": 172,
+      "correct": 155,
+      "accuracy": 0.9011627906976745,
+      "precision": 0.8908045977011494,
+      "recall": 0.9011627906976745,
+      "f1_score": 0.8959537572254336
+    },
+    {
+      "class_id": 5,
+      "class": "05_Tomato_Septoria_Leaf_Spot",
+      "images": 337,
+      "correct": 292,
+      "accuracy": 0.8664688427299704,
+      "precision": 0.9153605015673981,
+      "recall": 0.8664688427299704,
+      "f1_score": 0.8902439024390244
+    },
+    {
+      "class_id": 6,
+      "class": "06_Tomato_Target_Spot",
+      "images": 288,
+      "correct": 269,
+      "accuracy": 0.9340277777777778,
+      "precision": 0.8276923076923077,
+      "recall": 0.9340277777777778,
+      "f1_score": 0.8776508972267537
+    },
+    {
+      "class_id": 7,
+      "class": "07_Tomato_Tomato_Mosaic_Virus",
+      "images": 66,
+      "correct": 65,
+      "accuracy": 0.9848484848484849,
+      "precision": 0.9027777777777778,
+      "recall": 0.9848484848484849,
+      "f1_score": 0.9420289855072465
+    },
+    {
+      "class_id": 8,
+      "class": "08_Tomato_Tomato_Yellow_Leaf_Curl_Virus",
+      "images": 1100,
+      "correct": 1070,
+      "accuracy": 0.9727272727272728,
+      "precision": 0.9916589434661723,
+      "recall": 0.9727272727272728,
+      "f1_score": 0.9821018815970628
+    },
+    {
+      "class_id": 9,
+      "class": "09_Potato_Healthy",
+      "images": 32,
+      "correct": 26,
+      "accuracy": 0.8125,
+      "precision": 0.7878787878787878,
+      "recall": 0.8125,
+      "f1_score": 0.8
+    },
+    {
+      "class_id": 10,
+      "class": "10_Potato_Early_Blight",
+      "images": 164,
+      "correct": 160,
+      "accuracy": 0.975609756097561,
+      "precision": 0.9696969696969697,
+      "recall": 0.975609756097561,
+      "f1_score": 0.9726443768996961
+    },
+    {
+      "class_id": 11,
+      "class": "11_Potato_Late_Blight",
+      "images": 212,
+      "correct": 190,
+      "accuracy": 0.8962264150943396,
+      "precision": 0.9178743961352657,
+      "recall": 0.8962264150943396,
+      "f1_score": 0.9069212410501194
+    },
+    {
+      "class_id": 12,
+      "class": "12_Maize_Healthy",
+      "images": 250,
+      "correct": 249,
+      "accuracy": 0.996,
+      "precision": 0.996,
+      "recall": 0.996,
+      "f1_score": 0.996
+    },
+    {
+      "class_id": 13,
+      "class": "13_Maize_Common_Rust",
+      "images": 217,
+      "correct": 217,
+      "accuracy": 1.0,
+      "precision": 0.9954128440366973,
+      "recall": 1.0,
+      "f1_score": 0.9977011494252873
+    },
+    {
+      "class_id": 14,
+      "class": "14_Maize_Northern_Leaf_Blight",
+      "images": 220,
+      "correct": 189,
+      "accuracy": 0.8590909090909091,
+      "precision": 0.9174757281553398,
+      "recall": 0.8590909090909091,
+      "f1_score": 0.8873239436619719
+    },
+    {
+      "class_id": 15,
+      "class": "15_Maize_Cercospora_Leaf_Spot___Gray_Leaf_Spot",
+      "images": 107,
+      "correct": 93,
+      "accuracy": 0.8691588785046729,
+      "precision": 0.7622950819672131,
+      "recall": 0.8691588785046729,
+      "f1_score": 0.8122270742358078
+    },
+    {
+      "class_id": 16,
+      "class": "16_Soybean_Healthy",
+      "images": 973,
+      "correct": 961,
+      "accuracy": 0.987667009249743,
+      "precision": 0.9968879668049793,
+      "recall": 0.987667009249743,
+      "f1_score": 0.9922560660815695
+    }
+  ]
+}

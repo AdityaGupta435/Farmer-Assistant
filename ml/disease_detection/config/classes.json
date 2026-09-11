@@ -1,0 +1,109 @@
+{
+  "classes": [
+    {
+      "id": 0,
+      "dataset_label": "Tomato___healthy",
+      "crop": "Tomato",
+      "disease": "Healthy"
+    },
+    {
+      "id": 1,
+      "dataset_label": "Tomato___Early_blight",
+      "crop": "Tomato",
+      "disease": "Early Blight"
+    },
+    {
+      "id": 2,
+      "dataset_label": "Tomato___Late_blight",
+      "crop": "Tomato",
+      "disease": "Late Blight"
+    },
+    {
+      "id": 3,
+      "dataset_label": "Tomato___Bacterial_spot",
+      "crop": "Tomato",
+      "disease": "Bacterial Spot"
+    },
+    {
+      "id": 4,
+      "dataset_label": "Tomato___Leaf_Mold",
+      "crop": "Tomato",
+      "disease": "Leaf Mold"
+    },
+    {
+      "id": 5,
+      "dataset_label": "Tomato___Septoria_leaf_spot",
+      "crop": "Tomato",
+      "disease": "Septoria Leaf Spot"
+    },
+    {
+      "id": 6,
+      "dataset_label": "Tomato___Target_Spot",
+      "crop": "Tomato",
+      "disease": "Target Spot"
+    },
+    {
+      "id": 7,
+      "dataset_label": "Tomato___Tomato_mosaic_virus",
+      "crop": "Tomato",
+      "disease": "Tomato Mosaic Virus"
+    },
+    {
+      "id": 8,
+      "dataset_label": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "crop": "Tomato",
+      "disease": "Tomato Yellow Leaf Curl Virus"
+    },
+
+    {
+      "id": 9,
+      "dataset_label": "Potato___healthy",
+      "crop": "Potato",
+      "disease": "Healthy"
+    },
+    {
+      "id": 10,
+      "dataset_label": "Potato___Early_blight",
+      "crop": "Potato",
+      "disease": "Early Blight"
+    },
+    {
+      "id": 11,
+      "dataset_label": "Potato___Late_blight",
+      "crop": "Potato",
+      "disease": "Late Blight"
+    },
+
+    {
+      "id": 12,
+      "dataset_label": "Corn_(maize)___healthy",
+      "crop": "Maize",
+      "disease": "Healthy"
+    },
+    {
+      "id": 13,
+      "dataset_label": "Corn_(maize)___Common_rust_",
+      "crop": "Maize",
+      "disease": "Common Rust"
+    },
+    {
+      "id": 14,
+      "dataset_label": "Corn_(maize)___Northern_Leaf_Blight",
+      "crop": "Maize",
+      "disease": "Northern Leaf Blight"
+    },
+    {
+      "id": 15,
+      "dataset_label": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "crop": "Maize",
+      "disease": "Cercospora Leaf Spot / Gray Leaf Spot"
+    },
+
+    {
+      "id": 16,
+      "dataset_label": "Soybean___healthy",
+      "crop": "Soybean",
+      "disease": "Healthy"
+    }
+  ]
+}
