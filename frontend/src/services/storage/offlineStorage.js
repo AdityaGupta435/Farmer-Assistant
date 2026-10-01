@@ -1,5 +1,5 @@
 const DB_NAME = "OfflineFarmerAssistant";
-const DB_VERSION = 9;
+const DB_VERSION = 11;
 
 const WEATHER_STORE = "weather";
 const DASHBOARD_STORE = "dashboard";
@@ -17,6 +17,12 @@ const GOVERNMENT_SCHEMES_STORE =
 const FARMS_STORE = "farms";
 const FARMER_PROFILE_STORE = "farmerProfile";
 
+const FARMING_TRANSACTIONS_STORE =
+  "farmingTransactions";
+
+const FARMING_TRANSACTION_SYNC_STORE =
+  "farmingTransactionSync";
+
 
 /* =========================================================
    DATABASE
@@ -29,169 +35,177 @@ const openDatabase = () => {
       DB_VERSION
     );
 
-   request.onupgradeneeded = (event) => {
-  const db = event.target.result;
-  const transaction = event.target.transaction;
+    request.onupgradeneeded = (event) => {
+      const db = event.target.result;
+      const transaction = event.target.transaction;
 
-  const stores = [
-    DASHBOARD_STORE,
-    WEATHER_STORE,
-    FARM_CROPS_STORE,
-    CROP_RECOMMENDATION_STORE,
-    FERTILIZER_RECOMMENDATION_STORE,
-    IRRIGATION_RECOMMENDATION_STORE,
-    DISEASE_HISTORY_STORE,
-    FARMS_STORE,
-    FARMER_PROFILE_STORE,
-  ];
-
-
-  /* =====================================================
-     CREATE NORMAL STORES
-  ===================================================== */
-
-  stores.forEach((storeName) => {
-    if (
-      !db.objectStoreNames.contains(
-        storeName
-      )
-    ) {
-      db.createObjectStore(storeName);
-    }
-  });
+      const stores = [
+        DASHBOARD_STORE,
+        WEATHER_STORE,
+        FARM_CROPS_STORE,
+        CROP_RECOMMENDATION_STORE,
+        FERTILIZER_RECOMMENDATION_STORE,
+        IRRIGATION_RECOMMENDATION_STORE,
+        DISEASE_HISTORY_STORE,
+        FARMS_STORE,
+        FARMER_PROFILE_STORE,
+        FARMING_TRANSACTIONS_STORE,
+        FARMING_TRANSACTION_SYNC_STORE,
+      ];
 
 
-  /* =====================================================
-     GOVERNMENT SCHEMES STORE MIGRATION
-  ===================================================== */
+      /* =====================================================
+         CREATE NORMAL STORES
+      ===================================================== */
 
-  if (
-    db.objectStoreNames.contains(
-      GOVERNMENT_SCHEMES_STORE
-    )
-  ) {
-    /*
-     * The old Government Schemes store was created
-     * with keyPath: "id".
-     *
-     * Our generic cache system uses out-of-line keys:
-     *
-     * store.put(data, key)
-     *
-     * Therefore the old store must be recreated.
-     */
-
-    const oldStore =
-      transaction.objectStore(
-        GOVERNMENT_SCHEMES_STORE
-      );
-
-    const oldDataRequest =
-      oldStore.getAll();
+      stores.forEach((storeName) => {
+        if (
+          !db.objectStoreNames.contains(
+            storeName
+          )
+        ) {
+          db.createObjectStore(storeName);
+        }
+      });
 
 
-    oldDataRequest.onsuccess = () => {
-      const oldData =
-        Array.isArray(
-          oldDataRequest.result
+      /* =====================================================
+         GOVERNMENT SCHEMES STORE MIGRATION
+      ===================================================== */
+
+      if (
+        db.objectStoreNames.contains(
+          GOVERNMENT_SCHEMES_STORE
         )
-          ? oldDataRequest.result
-          : [];
+      ) {
+        /*
+         * The old Government Schemes store was created
+         * with keyPath: "id".
+         *
+         * Our generic cache system uses out-of-line keys:
+         *
+         * store.put(data, key)
+         *
+         * Therefore the old store must be recreated.
+         */
+
+        const oldStore =
+          transaction.objectStore(
+            GOVERNMENT_SCHEMES_STORE
+          );
+
+        const oldDataRequest =
+          oldStore.getAll();
 
 
-      /*
-       * Remove the incorrectly structured store.
-       */
+        /*
+         * IMPORTANT:
+         * The migration below preserves the existing
+         * Government Schemes cache structure.
+         */
 
-      db.deleteObjectStore(
-        GOVERNMENT_SCHEMES_STORE
-      );
+        oldDataRequest.onsuccess = () => {
+          const oldData =
+            Array.isArray(
+              oldDataRequest.result
+            )
+              ? oldDataRequest.result
+              : [];
 
 
-      /*
-       * Create the correct store.
-       *
-       * IMPORTANT:
-       * No keyPath here.
-       *
-       * This matches saveToStore().
-       */
+          /*
+           * Remove the incorrectly structured store.
+           */
 
-      const newStore =
+          db.deleteObjectStore(
+            GOVERNMENT_SCHEMES_STORE
+          );
+
+
+          /*
+           * Create the correct store.
+           *
+           * IMPORTANT:
+           * No keyPath here.
+           *
+           * This matches saveToStore().
+           */
+
+          const newStore =
+            db.createObjectStore(
+              GOVERNMENT_SCHEMES_STORE
+            );
+
+
+          /*
+           * Try to preserve the old cache.
+           */
+
+          oldData.forEach((record) => {
+            if (!record) {
+              return;
+            }
+
+
+            /*
+             * Old structure:
+             *
+             * {
+             *   id: "eligible",
+             *   farms: [...],
+             *   savedAt: "..."
+             * }
+             */
+
+            if (
+              record.id === "eligible" &&
+              Array.isArray(record.farms)
+            ) {
+              newStore.put(
+                {
+                  data: record.farms,
+
+                  cachedAt:
+                    record.savedAt ||
+                    new Date().toISOString(),
+
+                  source: "legacy",
+                },
+                "eligible"
+              );
+
+              return;
+            }
+
+
+            /*
+             * If an older generic cache entry already
+             * has data/cachedAt, preserve it.
+             */
+
+            if (
+              Object.prototype.hasOwnProperty.call(
+                record,
+                "data"
+              )
+            ) {
+              newStore.put(
+                record,
+                record.id || "eligible"
+              );
+            }
+          });
+        };
+      } else {
+        /*
+         * First-time creation.
+         */
+
         db.createObjectStore(
           GOVERNMENT_SCHEMES_STORE
         );
-
-
-      /*
-       * Try to preserve the old cache.
-       */
-
-      oldData.forEach((record) => {
-        if (!record) {
-          return;
-        }
-
-
-        /*
-         * Old structure:
-         *
-         * {
-         *   id: "eligible",
-         *   farms: [...],
-         *   savedAt: "..."
-         * }
-         */
-
-        if (
-          record.id === "eligible" &&
-          Array.isArray(record.farms)
-        ) {
-          newStore.put(
-            {
-              data: record.farms,
-
-              cachedAt:
-                record.savedAt ||
-                new Date().toISOString(),
-
-              source: "legacy",
-            },
-            "eligible"
-          );
-
-          return;
-        }
-
-
-        /*
-         * If an older generic cache entry already
-         * has data/cachedAt, preserve it.
-         */
-
-        if (
-          Object.prototype.hasOwnProperty.call(
-            record,
-            "data"
-          )
-        ) {
-          newStore.put(
-            record,
-            record.id || "eligible"
-          );
-        }
-      });
+      }
     };
-  } else {
-    /*
-     * First-time creation.
-     */
-
-    db.createObjectStore(
-      GOVERNMENT_SCHEMES_STORE
-    );
-  }
-};
 
     request.onsuccess = () => {
       const db = request.result;
@@ -282,9 +296,9 @@ const saveToStore = async (
 
       reject(
         transaction.error ||
-          new Error(
-            "IndexedDB transaction aborted"
-          )
+        new Error(
+          "IndexedDB transaction aborted"
+        )
       );
     };
   });
@@ -356,9 +370,9 @@ const getFromStore = async (
 
       reject(
         transaction.error ||
-          new Error(
-            "IndexedDB read aborted"
-          )
+        new Error(
+          "IndexedDB read aborted"
+        )
       );
     };
   });
@@ -397,9 +411,9 @@ const deleteFromStore = async (
 
       reject(
         transaction.error ||
-          new Error(
-            "IndexedDB delete transaction aborted"
-          )
+        new Error(
+          "IndexedDB delete transaction aborted"
+        )
       );
     };
   });
@@ -678,7 +692,6 @@ export const getIrrigationRecommendationsCacheMetadata =
   data so that the complete result can be viewed later.
 */
 
-
 export const saveDiseaseHistory = async (
   result
 ) => {
@@ -776,9 +789,9 @@ export const getDiseaseHistory =
 
         reject(
           transaction.error ||
-            new Error(
-              "Disease history read aborted"
-            )
+          new Error(
+            "Disease history read aborted"
+          )
         );
       };
     });
@@ -847,9 +860,9 @@ export const clearDiseaseHistory =
 
         reject(
           transaction.error ||
-            new Error(
-              "Disease history clear aborted"
-            )
+          new Error(
+            "Disease history clear aborted"
+          )
         );
       };
     });
@@ -869,6 +882,7 @@ export const getCacheInfo = async (
     key
   );
 };
+
 
 /* =========================================================
    FARMER PROFILE CACHE
@@ -890,6 +904,7 @@ export const saveFarmerProfileOffline = async (
   );
 };
 
+
 export const getFarmerProfileOffline = async (
   farmerId
 ) => {
@@ -899,14 +914,14 @@ export const getFarmerProfileOffline = async (
   );
 };
 
-export const getFarmerProfileCacheMetadata = async (
-  farmerId
-) => {
-  return getCacheMetadata(
-    FARMER_PROFILE_STORE,
-    farmerId
-  );
-};
+
+export const getFarmerProfileCacheMetadata =
+  async (farmerId) => {
+    return getCacheMetadata(
+      FARMER_PROFILE_STORE,
+      farmerId
+    );
+  };
 
 
 /* =========================================================
@@ -929,6 +944,7 @@ export const saveFarmsOffline = async (
   );
 };
 
+
 export const getFarmsOffline = async (
   farmerId
 ) => {
@@ -937,6 +953,7 @@ export const getFarmsOffline = async (
     farmerId
   );
 };
+
 
 export const getFarmsCacheMetadata = async (
   farmerId
@@ -982,4 +999,711 @@ export const getGovernmentSchemesCacheMetadata =
       GOVERNMENT_SCHEMES_STORE,
       "eligible"
     );
+  };
+
+
+/* =========================================================
+   FARMING TRANSACTIONS OFFLINE
+========================================================= */
+
+const generateLocalTransactionId = () => {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+
+  return `local_${Date.now()}_${Math.random()
+    .toString(36)
+    .slice(2, 10)}`;
+};
+
+
+/* =========================================================
+   NORMALIZE OFFLINE TRANSACTION
+========================================================= */
+
+const normalizeFarmingTransaction = (
+  transaction
+) => {
+  if (!transaction) {
+    return null;
+  }
+
+  const localId =
+    transaction.localId ||
+    generateLocalTransactionId();
+
+  const now =
+    new Date().toISOString();
+
+  return {
+    ...transaction,
+
+    localId,
+
+    serverId:
+      transaction.serverId ||
+      transaction._id ||
+      null,
+
+    syncStatus:
+      transaction.syncStatus ||
+      "pending",
+
+    syncError:
+      transaction.syncError ||
+      "",
+
+    createdAt:
+      transaction.createdAt ||
+      now,
+
+    updatedAt: now,
+  };
+};
+
+
+/* =========================================================
+   SAVE FARMING TRANSACTION OFFLINE
+========================================================= */
+
+export const saveFarmingTransactionOffline =
+  async (transaction) => {
+    if (!transaction) {
+      return null;
+    }
+
+    const offlineTransaction =
+      normalizeFarmingTransaction(
+        transaction
+      );
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTIONS_STORE,
+          "readwrite"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTIONS_STORE
+        );
+
+      store.put(
+        offlineTransaction,
+        offlineTransaction.localId
+      );
+
+      transactionObject.oncomplete = () => {
+        db.close();
+
+        resolve(
+          offlineTransaction
+        );
+      };
+
+      transactionObject.onerror = () => {
+        db.close();
+
+        reject(
+          transactionObject.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Offline transaction save aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   GET OFFLINE FARMING TRANSACTIONS
+========================================================= */
+
+export const getFarmingTransactionsOffline =
+  async () => {
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTIONS_STORE,
+          "readonly"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTIONS_STORE
+        );
+
+      const request =
+        store.getAll();
+
+      request.onsuccess = () => {
+        const transactions =
+          Array.isArray(
+            request.result
+          )
+            ? request.result
+            : [];
+
+        transactions.sort((a, b) => {
+          const dateA =
+            new Date(
+              a?.date ||
+              a?.createdAt ||
+              0
+            ).getTime();
+
+          const dateB =
+            new Date(
+              b?.date ||
+              b?.createdAt ||
+              0
+            ).getTime();
+
+          return dateB - dateA;
+        });
+
+        db.close();
+
+        resolve(
+          transactions
+        );
+      };
+
+      request.onerror = () => {
+        db.close();
+
+        reject(
+          request.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Offline transactions read aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   UPDATE OFFLINE FARMING TRANSACTION
+========================================================= */
+
+export const updateFarmingTransactionOffline =
+  async (
+    localId,
+    updates = {}
+  ) => {
+    if (!localId) {
+      return null;
+    }
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTIONS_STORE,
+          "readwrite"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTIONS_STORE
+        );
+
+      const request =
+        store.get(localId);
+
+      request.onsuccess = () => {
+        const existing =
+          request.result;
+
+        if (!existing) {
+          transactionObject.__updatedTransaction =
+            null;
+
+          return;
+        }
+
+        const updated = {
+          ...existing,
+
+          ...updates,
+
+          localId,
+
+          syncStatus:
+            "pending",
+
+          syncError: "",
+
+          updatedAt:
+            new Date().toISOString(),
+        };
+
+        store.put(
+          updated,
+          localId
+        );
+
+        transactionObject.__updatedTransaction =
+          updated;
+      };
+
+      request.onerror = () => {
+        reject(
+          request.error
+        );
+      };
+
+      transactionObject.oncomplete = () => {
+        db.close();
+
+        resolve(
+          transactionObject.__updatedTransaction ||
+          null
+        );
+      };
+
+      transactionObject.onerror = () => {
+        db.close();
+
+        reject(
+          transactionObject.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Offline transaction update aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   DELETE OFFLINE FARMING TRANSACTION
+========================================================= */
+
+export const deleteFarmingTransactionOffline =
+  async (localId) => {
+    if (!localId) {
+      return false;
+    }
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTIONS_STORE,
+          "readwrite"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTIONS_STORE
+        );
+
+      store.delete(localId);
+
+      transactionObject.oncomplete = () => {
+        db.close();
+
+        resolve(true);
+      };
+
+      transactionObject.onerror = () => {
+        db.close();
+
+        reject(
+          transactionObject.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Offline transaction delete aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   ADD FARMING TRANSACTION TO SYNC QUEUE
+========================================================= */
+
+export const addFarmingTransactionToSyncQueue =
+  async (transaction) => {
+    if (!transaction?.localId) {
+      return false;
+    }
+
+    const db = await openDatabase();
+
+    const queueItem = {
+      localId:
+        transaction.localId,
+
+      serverId:
+        transaction.serverId ||
+        null,
+
+      operation:
+        transaction.operation ||
+        "create",
+
+      payload: {
+        farmId:
+          transaction.farmId,
+
+        farmCropId:
+          transaction.farmCropId,
+
+        type:
+          transaction.type,
+
+        category:
+          transaction.category,
+
+        amount:
+          transaction.amount,
+
+        date:
+          transaction.date,
+
+        description:
+          transaction.description ||
+          "",
+
+        paymentMethod:
+          transaction.paymentMethod ||
+          "cash",
+
+        notes:
+          transaction.notes ||
+          "",
+      },
+
+      retryCount:
+        Number(
+          transaction.retryCount
+        ) || 0,
+
+      syncStatus:
+        "pending",
+
+      lastError:
+        transaction.lastError ||
+        "",
+
+      createdAt:
+        transaction.createdAt ||
+        new Date().toISOString(),
+
+      updatedAt:
+        new Date().toISOString(),
+    };
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTION_SYNC_STORE,
+          "readwrite"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTION_SYNC_STORE
+        );
+
+      store.put(
+        queueItem,
+        transaction.localId
+      );
+
+      transactionObject.oncomplete = () => {
+        db.close();
+
+        resolve(true);
+      };
+
+      transactionObject.onerror = () => {
+        db.close();
+
+        reject(
+          transactionObject.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Farming transaction sync queue save aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   GET FARMING TRANSACTION SYNC QUEUE
+========================================================= */
+
+export const getFarmingTransactionSyncQueue =
+  async () => {
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTION_SYNC_STORE,
+          "readonly"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTION_SYNC_STORE
+        );
+
+      const request =
+        store.getAll();
+
+      request.onsuccess = () => {
+        const queue =
+          Array.isArray(
+            request.result
+          )
+            ? request.result
+            : [];
+
+        queue.sort((a, b) => {
+          const dateA =
+            new Date(
+              a?.createdAt || 0
+            ).getTime();
+
+          const dateB =
+            new Date(
+              b?.createdAt || 0
+            ).getTime();
+
+          return dateA - dateB;
+        });
+
+        db.close();
+
+        resolve(queue);
+      };
+
+      request.onerror = () => {
+        db.close();
+
+        reject(
+          request.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Farming transaction sync queue read aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   UPDATE SYNC QUEUE ITEM
+========================================================= */
+
+export const updateFarmingTransactionSyncQueueItem =
+  async (
+    localId,
+    updates = {}
+  ) => {
+    if (!localId) {
+      return null;
+    }
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTION_SYNC_STORE,
+          "readwrite"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTION_SYNC_STORE
+        );
+
+      const request =
+        store.get(localId);
+
+      request.onsuccess = () => {
+        const existing =
+          request.result;
+
+        if (!existing) {
+          transactionObject.__updatedQueueItem =
+            null;
+
+          return;
+        }
+
+        const updated = {
+          ...existing,
+
+          ...updates,
+
+          localId,
+
+          updatedAt:
+            new Date().toISOString(),
+        };
+
+        store.put(
+          updated,
+          localId
+        );
+
+        transactionObject.__updatedQueueItem =
+          updated;
+      };
+
+      request.onerror = () => {
+        reject(
+          request.error
+        );
+      };
+
+      transactionObject.oncomplete = () => {
+        db.close();
+
+        resolve(
+          transactionObject.__updatedQueueItem ||
+          null
+        );
+      };
+
+      transactionObject.onerror = () => {
+        db.close();
+
+        reject(
+          transactionObject.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Farming transaction sync queue update aborted."
+          )
+        );
+      };
+    });
+  };
+
+
+/* =========================================================
+   DELETE SYNC QUEUE ITEM
+========================================================= */
+
+export const deleteFarmingTransactionSyncQueueItem =
+  async (localId) => {
+    if (!localId) {
+      return false;
+    }
+
+    const db = await openDatabase();
+
+    return new Promise((resolve, reject) => {
+      const transactionObject =
+        db.transaction(
+          FARMING_TRANSACTION_SYNC_STORE,
+          "readwrite"
+        );
+
+      const store =
+        transactionObject.objectStore(
+          FARMING_TRANSACTION_SYNC_STORE
+        );
+
+      store.delete(localId);
+
+      transactionObject.oncomplete = () => {
+        db.close();
+
+        resolve(true);
+      };
+
+      transactionObject.onerror = () => {
+        db.close();
+
+        reject(
+          transactionObject.error
+        );
+      };
+
+      transactionObject.onabort = () => {
+        db.close();
+
+        reject(
+          transactionObject.error ||
+          new Error(
+            "Farming transaction sync queue delete aborted."
+          )
+        );
+      };
+    });
   };

@@ -36,6 +36,7 @@ const diseaseRoutes = require("./routes/diseaseRoutes");
 const pestRoutes = require("./routes/pestRoutes");
 
 const governmentSchemeRoutes = require("./routes/governmentSchemeRoutes");
+const farmingTransactionRoutes = require("./routes/farmingTransactionRoutes");
 
 
 const User = require("./models/User");
@@ -54,6 +55,8 @@ app.use("/api/irrigation",irrigationRecommendationRoutes);
 app.use("/api/diseases",diseaseRoutes);
 app.use("/api/pests", pestRoutes);
 app.use("/api/government-schemes",governmentSchemeRoutes);
+
+app.use("/api/farming-transactions",farmingTransactionRoutes);
 
 
 

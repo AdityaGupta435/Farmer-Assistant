@@ -22,6 +22,11 @@ const cropSchema = new mongoose.Schema(
       default: "",
     },
 
+    generalInformation: {
+      type: String,
+      default: "",
+    },
+
     category: {
       type: String,
       enum: [
@@ -36,6 +41,43 @@ const cropSchema = new mongoose.Schema(
       ],
       default: "other",
     },
+
+    image: {
+  url: {
+    type: String,
+    default: "",
+  },
+
+  alt: {
+    type: String,
+    default: "",
+  },
+
+  searchTerm: {
+    type: String,
+    default: "",
+  },
+
+  sourceUrl: {
+    type: String,
+    default: "",
+  },
+
+  sourceName: {
+    type: String,
+    default: "",
+  },
+
+  author: {
+    type: String,
+    default: "",
+  },
+
+  license: {
+    type: String,
+    default: "",
+  },
+},
 
     // -------------------------
     // Growing Conditions
@@ -86,6 +128,11 @@ const cropSchema = new mongoose.Schema(
       default: "medium",
     },
 
+    climate: {
+      type: String,
+      default: "",
+    },
+
     // -------------------------
     // Farming Information
     // -------------------------
@@ -134,6 +181,40 @@ const cropSchema = new mongoose.Schema(
         type: String,
         default: "kg/acre",
       },
+    },
+
+    // -------------------------
+    // Crop Advice Knowledge
+    // -------------------------
+
+    sowingInfo: {
+      type: String,
+      default: "",
+    },
+
+    fertilizerInfo: {
+      type: String,
+      default: "",
+    },
+
+    irrigationInfo: {
+      type: String,
+      default: "",
+    },
+
+    pestInfo: {
+      type: String,
+      default: "",
+    },
+
+    diseaseInfo: {
+      type: String,
+      default: "",
+    },
+
+    preventionInfo: {
+      type: String,
+      default: "",
     },
 
     // -------------------------

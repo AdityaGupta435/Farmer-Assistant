@@ -59,9 +59,18 @@ const Services = ({ t }) => {
     navigate("/disease-detection");
     return;
   }
+   if (service.action === "crop") {
+    navigate("/crop-advice");
+    return;
+  }
 
   if (service.action === "schemes") {
   navigate("/government-schemes");
+  return;
+}
+if (service.action === "expenses") {
+  navigate("/farming-expenses");
+
   return;
 }
 

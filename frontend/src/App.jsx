@@ -14,6 +14,10 @@ import DiseaseHistoryDetail from "./pages/DiseaseDetection/DiseaseHistoryDetail"
 import GovernmentSchemes from "./pages/GovernmentSchemes/GovernmentSchemes";
 import GovernmentSchemeDetails from "./pages/GovernmentSchemes/GovernmentSchemeDetails";
 
+import FarmingExpenses from "./pages/FarmingExpenses/FarmingExpenses";
+
+import CropAdvice from "./pages/CropAdvice/CropAdvice";
+
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 
@@ -87,7 +91,13 @@ function App() {
           element={<GovernmentSchemeDetails />}
         />
 
+      <Route path="/crop-advice" element={<CropAdvice />}/>
+
+      <Route path="/farming-expenses" element={<FarmingExpenses />}/>
+
+
       </Route>
+
 
 
       {/* =========================

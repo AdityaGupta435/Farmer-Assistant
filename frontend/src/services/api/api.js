@@ -934,8 +934,31 @@ export const getGovernmentSchemeById =
 // FARM CROP MANAGEMENT APIs
 // =====================================================
 
-export const getCrops = async () => {
-  return apiRequest("/crops");
+export const getCrops = async ({
+  search = "",
+  category = "",
+  page = 1,
+  limit = 50,
+} = {}) => {
+  const params = new URLSearchParams();
+
+  const cleanSearch = String(search).trim();
+  const cleanCategory = String(category).trim();
+
+  if (cleanSearch) {
+    params.set("search", cleanSearch);
+  }
+
+  if (cleanCategory) {
+    params.set("category", cleanCategory);
+  }
+
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+
+  return apiRequest(
+    `/crops?${params.toString()}`
+  );
 };
 
 
@@ -1005,3 +1028,253 @@ export const getFarmCrops = async (
     throw error;
   }
 };
+
+
+
+/* =========================================================
+   FARMING EXPENSES & INCOME
+========================================================= */
+
+/*
+  Create a farming expense or income transaction.
+*/
+export const createFarmingTransaction = async (
+  data
+) => {
+  return apiRequest(
+    "/farming-transactions",
+    {
+      method: "POST",
+      body: JSON.stringify(data),
+    }
+  );
+};
+
+
+/*
+  Get farming transaction history.
+
+  Supported filters:
+    farmId
+    farmCropId
+    type
+    category
+    startDate
+    endDate
+    page
+    limit
+*/
+export const getFarmingTransactions = async ({
+  farmId = "",
+  farmCropId = "",
+  type = "",
+  category = "",
+  startDate = "",
+  endDate = "",
+  page = 1,
+  limit = 20,
+} = {}) => {
+  const params = new URLSearchParams();
+
+  if (farmId) {
+    params.set("farmId", farmId);
+  }
+
+  if (farmCropId) {
+    params.set("farmCropId", farmCropId);
+  }
+
+  if (type) {
+    params.set("type", type);
+  }
+
+  if (category) {
+    params.set("category", category);
+  }
+
+  if (startDate) {
+    params.set("startDate", startDate);
+  }
+
+  if (endDate) {
+    params.set("endDate", endDate);
+  }
+
+  params.set("page", String(page));
+  params.set("limit", String(limit));
+
+  return apiRequest(
+    `/farming-transactions?${params.toString()}`
+  );
+};
+
+
+/*
+  Get overall expense / income / profit summary.
+*/
+export const getFarmingTransactionSummary = async ({
+  farmId = "",
+  farmCropId = "",
+  startDate = "",
+  endDate = "",
+} = {}) => {
+  const params = new URLSearchParams();
+
+  if (farmId) {
+    params.set("farmId", farmId);
+  }
+
+  if (farmCropId) {
+    params.set("farmCropId", farmCropId);
+  }
+
+  if (startDate) {
+    params.set("startDate", startDate);
+  }
+
+  if (endDate) {
+    params.set("endDate", endDate);
+  }
+
+  const queryString = params.toString();
+
+  return apiRequest(
+    `/farming-transactions/summary${
+      queryString
+        ? `?${queryString}`
+        : ""
+    }`
+  );
+};
+
+
+/*
+  Get expense category breakdown.
+*/
+export const getExpenseCategoryBreakdown =
+  async ({
+    farmId = "",
+    farmCropId = "",
+    startDate = "",
+    endDate = "",
+  } = {}) => {
+    const params = new URLSearchParams();
+
+    if (farmId) {
+      params.set("farmId", farmId);
+    }
+
+    if (farmCropId) {
+      params.set("farmCropId", farmCropId);
+    }
+
+    if (startDate) {
+      params.set("startDate", startDate);
+    }
+
+    if (endDate) {
+      params.set("endDate", endDate);
+    }
+
+    const queryString =
+      params.toString();
+
+    return apiRequest(
+      `/farming-transactions/category-breakdown${
+        queryString
+          ? `?${queryString}`
+          : ""
+      }`
+    );
+  };
+
+
+/*
+  Get farm / crop-wise financial analysis.
+*/
+export const getFarmCropFinancialAnalysis =
+  async ({
+    farmId = "",
+    farmCropId = "",
+    startDate = "",
+    endDate = "",
+  } = {}) => {
+    const params = new URLSearchParams();
+
+    if (farmId) {
+      params.set("farmId", farmId);
+    }
+
+    if (farmCropId) {
+      params.set("farmCropId", farmCropId);
+    }
+
+    if (startDate) {
+      params.set("startDate", startDate);
+    }
+
+    if (endDate) {
+      params.set("endDate", endDate);
+    }
+
+    const queryString =
+      params.toString();
+
+    return apiRequest(
+      `/farming-transactions/financial-analysis${
+        queryString
+          ? `?${queryString}`
+          : ""
+      }`
+    );
+  };
+
+
+/*
+  Update an existing farming transaction.
+*/
+export const updateFarmingTransaction =
+  async (
+    transactionId,
+    data
+  ) => {
+    if (!transactionId) {
+      throw new Error(
+        "Transaction ID is required."
+      );
+    }
+
+    return apiRequest(
+      `/farming-transactions/${encodeURIComponent(
+        transactionId
+      )}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(data),
+      }
+    );
+  };
+
+
+/*
+  Delete an existing farming transaction.
+*/
+export const deleteFarmingTransaction =
+  async (
+    transactionId
+  ) => {
+    if (!transactionId) {
+      throw new Error(
+        "Transaction ID is required."
+      );
+    }
+
+    return apiRequest(
+      `/farming-transactions/${encodeURIComponent(
+        transactionId
+      )}`,
+      {
+        method: "DELETE",
+      }
+    );
+  };

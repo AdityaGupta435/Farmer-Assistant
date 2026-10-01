@@ -1,0 +1,644 @@
+/* =========================================================
+   FARM & CROP FINANCIAL ANALYSIS
+========================================================= */
+
+.farm-crop-financial-analysis {
+  width: 100%;
+  margin-top: 32px;
+  padding: 28px;
+  box-sizing: border-box;
+  border: 1px solid #e4ebe6;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.farm-crop-analysis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.farm-crop-analysis-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.farm-crop-analysis-icon {
+  width: 45px;
+  height: 45px;
+  flex: 0 0 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eef7f0;
+  font-size: 21px;
+}
+
+.farm-crop-analysis-heading h2 {
+  margin: 0 0 5px;
+  color: #17251b;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.farm-crop-analysis-heading p {
+  margin: 0;
+  color: #6f7c74;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.farm-crop-analysis-count {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid #dce8df;
+  border-radius: 11px;
+  background: #f6faf7;
+  color: #718078;
+  font-size: 10px;
+}
+
+.farm-crop-analysis-count strong {
+  color: #347449;
+  font-size: 18px;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.farm-crop-analysis-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.farm-crop-analysis-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #e4ebe6;
+  border-radius: 15px;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.farm-crop-analysis-card:hover {
+  border-color: #cddbd1;
+  box-shadow:
+    0 7px 20px rgba(31, 41, 55, 0.06);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   CARD HEADER
+========================================================= */
+
+.farm-crop-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.farm-crop-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.farm-crop-card-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #eef7f0;
+  font-size: 20px;
+}
+
+.farm-crop-card-identity h3 {
+  overflow: hidden;
+  margin: 0 0 3px;
+  color: #2f4035;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.farm-crop-card-identity p {
+  overflow: hidden;
+  margin: 0;
+  color: #7a867e;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.farm-crop-category {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid #dce8df;
+  border-radius: 999px;
+  background: #f6faf7;
+  color: #54715d;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* =========================================================
+   CROP AREA
+========================================================= */
+
+.farm-crop-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #f8faf9;
+}
+
+.farm-crop-area span {
+  color: #7a867e;
+  font-size: 9px;
+}
+
+.farm-crop-area strong {
+  color: #4b6252;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.farm-crop-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 11px;
+}
+
+.farm-crop-result-icon {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.farm-crop-result-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.farm-crop-result-content span {
+  font-size: 9px;
+}
+
+.farm-crop-result-content strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.farm-crop-result-amount {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.farm-crop-result-amount span {
+  font-size: 8px;
+}
+
+.farm-crop-result-amount strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* PROFIT */
+
+.analysis-result-profit {
+  border-color: #d8eadb;
+  background: #f3faf4;
+}
+
+.analysis-result-profit
+  .farm-crop-result-icon {
+  background: #e2f3e5;
+  color: #3c8650;
+}
+
+.analysis-result-profit
+  .farm-crop-result-content span,
+.analysis-result-profit
+  .farm-crop-result-amount span {
+  color: #66806c;
+}
+
+.analysis-result-profit
+  .farm-crop-result-content strong,
+.analysis-result-profit
+  .farm-crop-result-amount strong {
+  color: #398049;
+}
+
+/* LOSS */
+
+.analysis-result-loss {
+  border-color: #efdcd8;
+  background: #fff7f5;
+}
+
+.analysis-result-loss
+  .farm-crop-result-icon {
+  background: #ffebe7;
+  color: #b75e50;
+}
+
+.analysis-result-loss
+  .farm-crop-result-content span,
+.analysis-result-loss
+  .farm-crop-result-amount span {
+  color: #896e69;
+}
+
+.analysis-result-loss
+  .farm-crop-result-content strong,
+.analysis-result-loss
+  .farm-crop-result-amount strong {
+  color: #b75e50;
+}
+
+/* BREAK EVEN */
+
+.analysis-result-break-even {
+  border-color: #e5e3d5;
+  background: #fcfbf4;
+}
+
+.analysis-result-break-even
+  .farm-crop-result-icon {
+  background: #f2f0df;
+  color: #8a7d43;
+}
+
+.analysis-result-break-even
+  .farm-crop-result-content span,
+.analysis-result-break-even
+  .farm-crop-result-amount span {
+  color: #817d69;
+}
+
+.analysis-result-break-even
+  .farm-crop-result-content strong,
+.analysis-result-break-even
+  .farm-crop-result-amount strong {
+  color: #766a36;
+}
+
+/* =========================================================
+   FINANCIAL METRICS
+========================================================= */
+
+.farm-crop-financial-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.farm-crop-metric {
+  padding: 11px;
+  border: 1px solid #e8ede9;
+  border-radius: 10px;
+  background: #fafcfb;
+}
+
+.farm-crop-metric span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 9px;
+}
+
+.farm-crop-metric strong {
+  display: block;
+  font-size: 14px;
+}
+
+.expense-metric span {
+  color: #8b746f;
+}
+
+.expense-metric strong {
+  color: #a85d52;
+}
+
+.income-metric span {
+  color: #6c8272;
+}
+
+.income-metric strong {
+  color: #3e7e4b;
+}
+
+/* =========================================================
+   PERFORMANCE
+========================================================= */
+
+.farm-crop-performance {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 11px;
+  border-radius: 10px;
+  background: #f8faf9;
+}
+
+.farm-crop-performance-item {
+  min-width: 0;
+}
+
+.farm-crop-performance-item span {
+  display: block;
+  margin-bottom: 4px;
+  color: #7b877f;
+  font-size: 8px;
+}
+
+.farm-crop-performance-item strong {
+  font-size: 12px;
+}
+
+.metric-positive {
+  color: #3f8250;
+}
+
+.metric-negative {
+  color: #b75e50;
+}
+
+.metric-unavailable {
+  color: #9aa49e;
+}
+
+.farm-crop-performance-divider {
+  width: 1px;
+  height: 28px;
+  background: #dfe6e1;
+}
+
+/* =========================================================
+   TRANSACTION STATS
+========================================================= */
+
+.farm-crop-transaction-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 13px;
+  border-top: 1px solid #edf1ee;
+}
+
+.farm-crop-transaction-stats > div {
+  min-width: 0;
+  text-align: center;
+}
+
+.farm-crop-transaction-stats span {
+  display: block;
+  margin-bottom: 3px;
+  color: #89948d;
+  font-size: 8px;
+}
+
+.farm-crop-transaction-stats strong {
+  color: #506057;
+  font-size: 13px;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.farm-crop-analysis-loading {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  border: 1px solid #e5ebe7;
+  border-radius: 15px;
+  background: #fafcfb;
+  text-align: center;
+}
+
+.farm-crop-loading-spinner {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  border: 3px solid #e2ebe5;
+  border-top-color: #4f9460;
+  border-radius: 50%;
+  animation:
+    farmCropAnalysisSpin
+    0.8s linear infinite;
+}
+
+.farm-crop-analysis-loading h3 {
+  margin: 0 0 6px;
+  color: #34443a;
+  font-size: 15px;
+}
+
+.farm-crop-analysis-loading p {
+  max-width: 420px;
+  margin: 0;
+  color: #77837b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes farmCropAnalysisSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.farm-crop-analysis-empty {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  border: 1px dashed #d8e2db;
+  border-radius: 15px;
+  background: #fafcfb;
+  text-align: center;
+}
+
+.farm-crop-empty-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 13px;
+  border-radius: 50%;
+  background: #eef7f0;
+  font-size: 26px;
+}
+
+.farm-crop-analysis-empty h3 {
+  margin: 0 0 6px;
+  color: #34443a;
+  font-size: 16px;
+}
+
+.farm-crop-analysis-empty p {
+  max-width: 430px;
+  margin: 0;
+  color: #77837b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+  .farm-crop-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .farm-crop-financial-analysis {
+    padding: 20px;
+  }
+
+  .farm-crop-analysis-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .farm-crop-analysis-count {
+    align-self: flex-start;
+  }
+
+  .farm-crop-analysis-heading h2 {
+    font-size: 20px;
+  }
+
+  .farm-crop-analysis-heading p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .farm-crop-financial-analysis {
+    margin-top: 24px;
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .farm-crop-analysis-heading {
+    align-items: flex-start;
+  }
+
+  .farm-crop-analysis-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 18px;
+  }
+
+  .farm-crop-analysis-card {
+    padding: 15px;
+  }
+
+  .farm-crop-card-header {
+    align-items: flex-start;
+  }
+
+  .farm-crop-category {
+    font-size: 8px;
+  }
+
+  .farm-crop-result {
+    align-items: flex-start;
+  }
+
+  .farm-crop-result-amount {
+    margin-left: auto;
+  }
+
+  .farm-crop-performance {
+    gap: 8px;
+  }
+
+  .farm-crop-performance-item strong {
+    font-size: 11px;
+  }
+
+  .farm-crop-transaction-stats strong {
+    font-size: 12px;
+  }
+}

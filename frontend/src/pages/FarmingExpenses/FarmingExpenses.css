@@ -1,0 +1,2840 @@
+/* =========================================================
+   FARMING EXPENSES PAGE
+========================================================= */
+
+.farming-expenses-page {
+  min-height: 100vh;
+  background: #f5f7f4;
+  padding: 32px 20px 50px;
+  box-sizing: border-box;
+}
+
+.farming-expenses-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.farming-expenses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.farming-expenses-title-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.farming-expenses-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #e9f7ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.farming-expenses-title-section h1 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.farming-expenses-title-section p {
+  margin: 7px 0 0;
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.farming-expenses-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.expense-summary-card {
+  min-height: 120px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expense-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(31, 41, 55, 0.08);
+}
+
+.summary-card-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #f1f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.summary-card-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-card-value {
+  display: block;
+  color: #1f2937;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+/* =========================================================
+   PROFIT / LOSS
+========================================================= */
+
+.profit-value {
+  color: #15803d !important;
+}
+
+.loss-value {
+  color: #dc2626 !important;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.farming-expenses-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.expense-action-button {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.expense-action-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.expense-action-button:hover {
+  transform: translateY(-1px);
+}
+
+.expense-action-button:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.2);
+  outline-offset: 2px;
+}
+
+.expense-button {
+  color: #a61b1b;
+  border-color: #fecaca;
+  background: #fff8f8;
+}
+
+.expense-button:hover {
+  background: #fff1f1;
+  box-shadow: 0 5px 15px rgba(220, 38, 38, 0.08);
+}
+
+.income-button {
+  color: #16743c;
+  border-color: #bbf7d0;
+  background: #f5fff8;
+}
+
+.income-button:hover {
+  background: #ecfdf3;
+  box-shadow: 0 5px 15px rgba(22, 116, 60, 0.08);
+}
+
+/* =========================================================
+   ALERTS
+========================================================= */
+
+.expense-alert {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+}
+
+.expense-alert p {
+  margin: 0;
+  flex: 1;
+  line-height: 1.45;
+}
+
+.expense-alert > span {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.expense-alert button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.expense-alert-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.expense-alert-success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+/* =========================================================
+   EXPENSE / INCOME FORM CARD
+========================================================= */
+
+.expense-form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 20px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 7px 24px rgba(31, 41, 55, 0.06);
+}
+
+.expense-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.expense-form-header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.expense-form-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.expense-form-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.expense-form-close:hover {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.expense-form-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.expense-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.expense-form-field {
+  min-width: 0;
+}
+
+.expense-form-field-full {
+  grid-column: 1 / -1;
+}
+
+.expense-form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.expense-form-field label span {
+  margin-left: 3px;
+  color: #dc2626;
+}
+
+.expense-form-field input,
+.expense-form-field select,
+.expense-form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d7ded9;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expense-form-field input,
+.expense-form-field select {
+  height: 46px;
+  padding: 0 13px;
+}
+
+.expense-form-field textarea {
+  padding: 12px 13px;
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+.expense-form-field input::placeholder,
+.expense-form-field textarea::placeholder {
+  color: #9ca3af;
+}
+
+.expense-form-field input:focus,
+.expense-form-field select:focus,
+.expense-form-field textarea:focus {
+  outline: none;
+  border-color: #65a30d;
+  box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.11);
+}
+
+.expense-form-field input:disabled,
+.expense-form-field select:disabled,
+.expense-form-field textarea:disabled {
+  background: #f5f6f5;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   AMOUNT INPUT
+========================================================= */
+
+.expense-amount-input {
+  position: relative;
+}
+
+.expense-amount-input > span {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.expense-amount-input input {
+  padding-left: 31px;
+}
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.expense-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 11px;
+  padding-top: 5px;
+}
+
+.expense-cancel-button,
+.expense-submit-button {
+  min-height: 44px;
+  padding: 0 19px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expense-cancel-button {
+  color: #4b5563;
+  background: #ffffff;
+  border: 1px solid #d9dedb;
+}
+
+.expense-cancel-button:hover {
+  background: #f9faf9;
+}
+
+.expense-submit-button {
+  color: #ffffff;
+  background: #15803d;
+  border: 1px solid #15803d;
+}
+
+.expense-submit-button:hover {
+  background: #166534;
+  box-shadow: 0 5px 14px rgba(21, 128, 61, 0.18);
+  transform: translateY(-1px);
+}
+
+.expense-cancel-button:disabled,
+.expense-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================================
+   EXPENSE BREAKDOWN
+========================================================= */
+
+.expense-breakdown-section {
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 26px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 20px;
+  box-shadow: 0 7px 24px rgba(31, 41, 55, 0.05);
+}
+
+.expense-breakdown-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 23px;
+}
+
+.expense-breakdown-header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 750;
+}
+
+.expense-breakdown-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.expense-breakdown-total {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.expense-breakdown-total-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.expense-breakdown-total-value {
+  display: block;
+  color: #1f2937;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   BREAKDOWN LIST
+========================================================= */
+
+.expense-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.expense-breakdown-item {
+  width: 100%;
+  padding: 17px 18px;
+  box-sizing: border-box;
+  background: #fafcfb;
+  border: 1px solid #e8ede9;
+  border-radius: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.expense-breakdown-item:hover {
+  border-color: #d5dfd8;
+  box-shadow: 0 5px 15px rgba(31, 41, 55, 0.05);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   BREAKDOWN TOP ROW
+========================================================= */
+
+.expense-breakdown-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.expense-breakdown-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.expense-breakdown-category-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #edf7ef;
+  color: #15803d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.expense-breakdown-category-name {
+  margin: 0;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.expense-breakdown-amount {
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BREAKDOWN META
+========================================================= */
+
+.expense-breakdown-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 9px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.expense-breakdown-transaction-count {
+  color: #6b7280;
+}
+
+.expense-breakdown-percentage {
+  color: #374151;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.expense-breakdown-progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9eee9;
+}
+
+.expense-breakdown-progress-bar {
+  height: 100%;
+  min-width: 3px;
+  border-radius: inherit;
+  background: #65a30d;
+  transition: width 0.45s ease;
+}
+
+/* Alternate class names for compatibility */
+.expense-breakdown-bar {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9eee9;
+}
+
+.expense-breakdown-bar-fill {
+  height: 100%;
+  min-width: 3px;
+  border-radius: inherit;
+  background: #65a30d;
+  transition: width 0.45s ease;
+}
+
+/* =========================================================
+   ANALYTICS LOADING
+========================================================= */
+
+.expense-breakdown-loading {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.expense-breakdown-loading p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.expense-breakdown-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #dce5dd;
+  border-top-color: #15803d;
+  border-radius: 50%;
+  animation: expense-breakdown-spin 0.8s linear infinite;
+}
+
+@keyframes expense-breakdown-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   ANALYTICS EMPTY STATE
+========================================================= */
+
+.expense-breakdown-empty {
+  min-height: 170px;
+  padding: 20px;
+  border: 1px dashed #d4ddd6;
+  border-radius: 14px;
+  background: #fafcfb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.expense-breakdown-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: #eef3ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.expense-breakdown-empty h3 {
+  margin: 0;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.expense-breakdown-empty p {
+  max-width: 420px;
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   TRANSACTION HISTORY
+========================================================= */
+
+.farming-expenses-transactions {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 20px;
+  padding: 26px;
+  box-sizing: border-box;
+  box-shadow: 0 7px 24px rgba(31, 41, 55, 0.05);
+}
+
+.transactions-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.transactions-header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 750;
+}
+
+.transactions-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.transaction-count {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #f1f5f2;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TRANSACTION LOADING
+========================================================= */
+
+.transactions-loading {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #6b7280;
+}
+
+.transactions-loading p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.loading-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #e1e8e2;
+  border-top-color: #15803d;
+  border-radius: 50%;
+  animation: farming-expenses-spin 0.8s linear infinite;
+}
+
+@keyframes farming-expenses-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   EMPTY TRANSACTIONS
+========================================================= */
+
+.transactions-empty-state {
+  min-height: 240px;
+  padding: 25px;
+  border: 1px dashed #d5ddd7;
+  border-radius: 15px;
+  background: #fafcfb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-state-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 13px;
+  border-radius: 17px;
+  background: #eef3ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+.transactions-empty-state h3 {
+  margin: 0;
+  color: #374151;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.transactions-empty-state p {
+  max-width: 460px;
+  margin: 7px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* =========================================================
+   TRANSACTION LIST
+========================================================= */
+
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.transaction-item {
+  width: 100%;
+  min-height: 86px;
+  padding: 15px 17px;
+  box-sizing: border-box;
+  border: 1px solid #e8ede9;
+  border-radius: 14px;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.transaction-item:hover {
+  border-color: #d8e1da;
+  box-shadow: 0 5px 16px rgba(31, 41, 55, 0.05);
+  transform: translateY(-1px);
+}
+
+.transaction-type-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.transaction-expense-icon {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.transaction-income-icon {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.transaction-main {
+  min-width: 0;
+}
+
+.transaction-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.transaction-title-row h3 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.transaction-type-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.expense-badge {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.income-badge {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.transaction-description {
+  margin: 5px 0 7px;
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.transaction-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  color: #7b8490;
+  font-size: 11px;
+}
+
+.transaction-amount {
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.expense-amount {
+  color: #dc2626;
+}
+
+.income-amount {
+  color: #15803d;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .farming-expenses-page {
+    padding: 25px 16px 40px;
+  }
+
+  .farming-expenses-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .expense-summary-card {
+    min-height: 105px;
+  }
+
+  .expense-breakdown-section,
+  .farming-expenses-transactions,
+  .expense-form-card {
+    padding: 22px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .farming-expenses-page {
+    padding: 18px 12px 32px;
+  }
+
+  .farming-expenses-header {
+    margin-bottom: 22px;
+  }
+
+  .farming-expenses-title-section {
+    gap: 12px;
+  }
+
+  .farming-expenses-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 23px;
+  }
+
+  .farming-expenses-title-section h1 {
+    font-size: 23px;
+  }
+
+  .farming-expenses-title-section p {
+    font-size: 13px;
+  }
+
+  .farming-expenses-summary {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .expense-summary-card {
+    min-height: 92px;
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .summary-card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+
+  .summary-card-label {
+    font-size: 12px;
+  }
+
+  .summary-card-value {
+    font-size: 20px;
+  }
+
+  .farming-expenses-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .expense-action-button {
+    width: 100%;
+  }
+
+  .expense-form-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .expense-form-header {
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+
+  .expense-form-header h2 {
+    font-size: 19px;
+  }
+
+  .expense-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .expense-form-field-full {
+    grid-column: auto;
+  }
+
+  .expense-form-actions {
+    grid-column: auto;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .expense-cancel-button,
+  .expense-submit-button {
+    width: 100%;
+  }
+
+  /* =======================================================
+     BREAKDOWN MOBILE
+  ======================================================= */
+
+  .expense-breakdown-section {
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+  }
+
+  .expense-breakdown-header {
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 18px;
+  }
+
+  .expense-breakdown-header h2 {
+    font-size: 20px;
+  }
+
+  .expense-breakdown-total {
+    width: 100%;
+    padding: 12px 13px;
+    border-radius: 11px;
+    background: #f7faf8;
+    text-align: left;
+  }
+
+  .expense-breakdown-total-value {
+    font-size: 20px;
+  }
+
+  .expense-breakdown-list {
+    gap: 10px;
+  }
+
+  .expense-breakdown-item {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .expense-breakdown-item-header {
+    gap: 10px;
+  }
+
+  .expense-breakdown-category-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 15px;
+  }
+
+  .expense-breakdown-category-name {
+    font-size: 14px;
+  }
+
+  .expense-breakdown-amount {
+    font-size: 14px;
+  }
+
+  .expense-breakdown-meta {
+    font-size: 11px;
+  }
+
+  /* =======================================================
+     TRANSACTIONS MOBILE
+  ======================================================= */
+
+  .farming-expenses-transactions {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .transactions-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .transactions-header h2 {
+    font-size: 19px;
+  }
+
+  .transaction-count {
+    align-self: flex-start;
+  }
+
+  .transaction-item {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .transaction-type-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .transaction-amount {
+    grid-column: 2;
+    text-align: left;
+    margin-top: -2px;
+    font-size: 15px;
+  }
+
+  .transaction-meta {
+    gap: 6px 10px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 400px) {
+  .farming-expenses-page {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .farming-expenses-title-section h1 {
+    font-size: 21px;
+  }
+
+  .expense-breakdown-section,
+  .farming-expenses-transactions,
+  .expense-form-card {
+    padding: 15px;
+  }
+
+  .expense-breakdown-item {
+    padding: 12px;
+  }
+
+  .expense-breakdown-amount {
+    font-size: 13px;
+  }
+
+  .transaction-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .expense-summary-card,
+  .expense-action-button,
+  .expense-breakdown-item,
+  .transaction-item,
+  .expense-submit-button,
+  .expense-breakdown-progress-bar,
+  .expense-breakdown-bar-fill {
+    transition: none;
+  }
+
+  .loading-spinner,
+  .expense-breakdown-spinner {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   EXPENSE BREAKDOWN - MATCHES CURRENT JSX
+========================================================= */
+
+.farming-expenses-analytics {
+  width: 100%;
+  margin: 28px 0;
+  padding: 26px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #e1e7e2;
+  border-radius: 20px;
+
+  box-shadow: 0 6px 22px rgba(31, 41, 55, 0.06);
+}
+
+/* =========================================================
+   ANALYTICS HEADER
+========================================================= */
+
+.analytics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-bottom: 24px;
+}
+
+.analytics-header h2 {
+  margin: 0;
+
+  color: #1f2937;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 750;
+}
+
+.analytics-header p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   TOTAL EXPENSE BOX
+========================================================= */
+
+.analytics-total {
+  min-width: 165px;
+  padding: 13px 16px;
+
+  box-sizing: border-box;
+
+  background: #f2faf4;
+  border: 1px solid #d8eadc;
+  border-radius: 13px;
+
+  text-align: right;
+}
+
+.analytics-total span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.analytics-total strong {
+  display: block;
+
+  color: #166534;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   CATEGORY GRID
+========================================================= */
+
+.expense-category-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  gap: 14px;
+
+  width: 100%;
+}
+
+/* =========================================================
+   CATEGORY CARD
+========================================================= */
+
+.expense-category-card {
+  min-width: 0;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  background: #fafcfb;
+  border: 1px solid #e5ebe6;
+  border-radius: 15px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.expense-category-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #cfdcd2;
+
+  box-shadow:
+    0 7px 18px rgba(31, 41, 55, 0.07);
+}
+
+/* =========================================================
+   CATEGORY TOP
+========================================================= */
+
+.expense-category-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 15px;
+}
+
+.expense-category-top > div {
+  min-width: 0;
+}
+
+.expense-category-top h3 {
+  margin: 0;
+
+  color: #1f2937;
+
+  font-size: 16px;
+  line-height: 1.3;
+
+  font-weight: 750;
+}
+
+.expense-category-top span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.expense-category-top strong {
+  color: #111827;
+
+  font-size: 17px;
+  line-height: 1.3;
+
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
+.expense-category-progress {
+  width: 100%;
+  height: 9px;
+
+  overflow: hidden;
+
+  background: #e5ebe6;
+
+  border-radius: 999px;
+}
+
+.expense-category-progress span {
+  display: block;
+
+  height: 100%;
+
+  min-width: 4px;
+
+  background: #65a30d;
+
+  border-radius: 999px;
+
+  transition: width 0.5s ease;
+}
+
+/* =========================================================
+   CATEGORY BOTTOM
+========================================================= */
+
+.expense-category-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  margin-top: 9px;
+}
+
+.expense-category-bottom span {
+  color: #4b5563;
+
+  font-size: 12px;
+
+  font-weight: 650;
+}
+
+/* =========================================================
+   ANALYTICS LOADING
+========================================================= */
+
+.analytics-loading {
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: #6b7280;
+
+  text-align: center;
+}
+
+.analytics-loading p {
+  margin: 0;
+
+  font-size: 14px;
+}
+
+.analytics-loading .loading-spinner {
+  width: 32px;
+  height: 32px;
+
+  border: 3px solid #e1e8e2;
+  border-top-color: #15803d;
+
+  border-radius: 50%;
+
+  animation:
+    expense-analytics-spin
+    0.8s linear infinite;
+}
+
+@keyframes expense-analytics-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   ANALYTICS EMPTY STATE
+========================================================= */
+
+.analytics-empty-state {
+  min-height: 180px;
+
+  padding: 25px;
+
+  box-sizing: border-box;
+
+  background: #fafcfb;
+
+  border: 1px dashed #d3ddd5;
+  border-radius: 15px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.analytics-empty-icon {
+  width: 52px;
+  height: 52px;
+
+  margin-bottom: 11px;
+
+  border-radius: 15px;
+
+  background: #edf3ee;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+}
+
+.analytics-empty-state h3 {
+  margin: 0;
+
+  color: #374151;
+
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.analytics-empty-state p {
+  max-width: 430px;
+
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+  .expense-category-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .farming-expenses-analytics {
+    margin: 22px 0;
+    padding: 18px;
+
+    border-radius: 16px;
+  }
+
+  .analytics-header {
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin-bottom: 18px;
+  }
+
+  .analytics-header h2 {
+    font-size: 20px;
+  }
+
+  .analytics-header p {
+    font-size: 13px;
+  }
+
+  .analytics-total {
+    width: 100%;
+
+    min-width: 0;
+
+    text-align: left;
+  }
+
+  .expense-category-grid {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .expense-category-card {
+    padding: 15px;
+  }
+
+  .expense-category-top h3 {
+    font-size: 15px;
+  }
+
+  .expense-category-top strong {
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .farming-expenses-analytics {
+    padding: 15px;
+  }
+
+  .expense-category-card {
+    padding: 13px;
+  }
+
+  .expense-category-top {
+    gap: 10px;
+  }
+
+  .expense-category-top h3 {
+    font-size: 14px;
+  }
+
+  .expense-category-top strong {
+    font-size: 14px;
+  }
+
+  .expense-category-bottom span {
+    font-size: 11px;
+  }
+}
+
+
+
+/* =========================================================
+   FARMING FINANCIAL ANALYSIS
+========================================================= */
+
+.farming-financial-analysis {
+  width: 100%;
+  margin-top: 32px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e7ece8;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
+}
+
+/* ---------------------------------------------------------
+   HEADER
+--------------------------------------------------------- */
+
+.financial-analysis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.financial-analysis-header h2 {
+  margin: 0 0 7px;
+  color: #17251b;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.financial-analysis-header p {
+  margin: 0;
+  color: #68756d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   LOADING
+--------------------------------------------------------- */
+
+.financial-analysis-loading {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px;
+  border: 1px dashed #d9e2dc;
+  border-radius: 16px;
+  background: #fafcfb;
+}
+
+.financial-analysis-loading p {
+  margin: 0;
+  color: #68756d;
+  font-size: 14px;
+}
+
+/* Existing spinner support */
+
+.financial-analysis-loading .loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #dce7df;
+  border-top-color: #2f7d4a;
+  border-radius: 50%;
+  animation: financialAnalysisSpin 0.8s linear infinite;
+}
+
+@keyframes financialAnalysisSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------
+   EMPTY STATE
+--------------------------------------------------------- */
+
+.financial-analysis-empty {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  border: 1px dashed #d9e2dc;
+  border-radius: 16px;
+  background: #fafcfb;
+}
+
+.financial-analysis-empty-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #eef7f0;
+  font-size: 28px;
+}
+
+.financial-analysis-empty h3 {
+  margin: 0 0 7px;
+  color: #26352b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.financial-analysis-empty p {
+  max-width: 460px;
+  margin: 0;
+  color: #748078;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   GRID
+--------------------------------------------------------- */
+
+.financial-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ---------------------------------------------------------
+   CARD
+--------------------------------------------------------- */
+
+.financial-analysis-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e4ebe6;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(31, 41, 55, 0.05);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.financial-analysis-card:hover {
+  transform: translateY(-2px);
+  border-color: #cfded3;
+  box-shadow: 0 10px 28px rgba(31, 41, 55, 0.09);
+}
+
+/* ---------------------------------------------------------
+   CARD HEADER
+--------------------------------------------------------- */
+
+.financial-analysis-card-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+.financial-analysis-crop-icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #eef7f0;
+  font-size: 23px;
+}
+
+.financial-analysis-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.financial-analysis-title h3 {
+  margin: 0 0 4px;
+  overflow: hidden;
+  color: #1e2c22;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.financial-analysis-title p {
+  margin: 0;
+  overflow: hidden;
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.financial-analysis-category {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid #d7e6db;
+  border-radius: 999px;
+  background: #f3f9f4;
+  color: #3f6f4c;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* ---------------------------------------------------------
+   AREA
+--------------------------------------------------------- */
+
+.financial-analysis-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #f8faf9;
+}
+
+.financial-analysis-area span {
+  color: #718078;
+  font-size: 12px;
+}
+
+.financial-analysis-area strong {
+  color: #35443a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   EXPENSE / INCOME VALUES
+--------------------------------------------------------- */
+
+.financial-analysis-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.financial-value-box {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 13px;
+}
+
+.financial-value-box span {
+  display: block;
+  margin-bottom: 6px;
+  color: #69766e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.financial-value-box strong {
+  display: block;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-value-box {
+  border: 1px solid #f0dddd;
+  background: #fff8f8;
+}
+
+.expense-value-box strong {
+  color: #b04a4a;
+}
+
+.income-value-box {
+  border: 1px solid #d9eade;
+  background: #f4faf5;
+}
+
+.income-value-box strong {
+  color: #347449;
+}
+
+/* ---------------------------------------------------------
+   PROFIT / LOSS
+--------------------------------------------------------- */
+
+.financial-profit-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 16px;
+  border-radius: 13px;
+  margin-bottom: 16px;
+}
+
+.financial-profit-box span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.financial-profit-box strong {
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.financial-profit {
+  border: 1px solid #cfe5d4;
+  background: #eff9f1;
+}
+
+.financial-profit span {
+  color: #3e704a;
+}
+
+.financial-profit strong {
+  color: #26713b;
+}
+
+.financial-loss {
+  border: 1px solid #efd1d1;
+  background: #fff3f3;
+}
+
+.financial-loss span {
+  color: #9b4c4c;
+}
+
+.financial-loss strong {
+  color: #b23b3b;
+}
+
+.financial-neutral {
+  border: 1px solid #e1e5e2;
+  background: #f7f8f7;
+}
+
+.financial-neutral span {
+  color: #69736d;
+}
+
+.financial-neutral strong {
+  color: #5f6963;
+}
+
+/* ---------------------------------------------------------
+   STATS
+--------------------------------------------------------- */
+
+.financial-analysis-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #edf0ee;
+  padding-top: 15px;
+}
+
+.financial-analysis-stats > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-right: 1px solid #edf0ee;
+}
+
+.financial-analysis-stats > div:last-child {
+  border-right: none;
+}
+
+.financial-analysis-stats span {
+  color: #7a857e;
+  font-size: 11px;
+  text-align: center;
+}
+
+.financial-analysis-stats strong {
+  color: #334138;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------
+   TABLET
+--------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .financial-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .financial-analysis-card {
+    width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .farming-financial-analysis {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .financial-analysis-header {
+    margin-bottom: 18px;
+  }
+
+  .financial-analysis-header h2 {
+    font-size: 20px;
+  }
+
+  .financial-analysis-header p {
+    font-size: 13px;
+  }
+
+  .financial-analysis-grid {
+    gap: 14px;
+  }
+
+  .financial-analysis-card {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .financial-analysis-card-header {
+    gap: 10px;
+  }
+
+  .financial-analysis-crop-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 11px;
+  }
+
+  .financial-analysis-title h3 {
+    font-size: 16px;
+  }
+
+  .financial-analysis-title p {
+    font-size: 12px;
+  }
+
+  .financial-analysis-category {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+
+  .financial-analysis-values {
+    gap: 9px;
+  }
+
+  .financial-value-box {
+    padding: 12px;
+  }
+
+  .financial-value-box strong {
+    font-size: 16px;
+  }
+
+  .financial-profit-box {
+    padding: 13px;
+  }
+
+  .financial-profit-box strong {
+    font-size: 16px;
+  }
+
+  .financial-analysis-stats {
+    padding-top: 13px;
+  }
+
+  .financial-analysis-stats strong {
+    font-size: 15px;
+  }
+}
+
+/* ---------------------------------------------------------
+   SMALL MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 400px) {
+  .farming-financial-analysis {
+    padding: 15px;
+  }
+
+  .financial-analysis-card {
+    padding: 14px;
+  }
+
+  .financial-analysis-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .financial-analysis-category {
+    margin-left: 50px;
+  }
+
+  .financial-analysis-values {
+    grid-template-columns: 1fr;
+  }
+
+  .financial-analysis-area {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .financial-profit-box {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+
+/* =========================================================
+   TRANSACTION FILTERS
+========================================================= */
+
+.transaction-filters {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid #e3eae5;
+  border-radius: 16px;
+  background: #f9fbfa;
+}
+
+.transaction-filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.transaction-filters-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transaction-filters-header strong {
+  color: #25352b;
+  font-size: 15px;
+}
+
+.transaction-filters-header span {
+  color: #77827b;
+  font-size: 12px;
+}
+
+.transaction-clear-filters {
+  border: 1px solid #d4dfd7;
+  border-radius: 9px;
+  padding: 8px 13px;
+  background: #ffffff;
+  color: #3c6548;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.transaction-clear-filters:hover {
+  border-color: #a9c2b0;
+  background: #f0f7f2;
+}
+
+.transaction-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.transaction-filter-field {
+  min-width: 0;
+}
+
+.transaction-filter-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #526057;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.transaction-filter-field select,
+.transaction-filter-field input {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  border: 1px solid #dce5df;
+  border-radius: 9px;
+  padding: 0 11px;
+  outline: none;
+  background: #ffffff;
+  color: #304037;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-filter-field select:focus,
+.transaction-filter-field input:focus {
+  border-color: #75a481;
+  box-shadow: 0 0 0 3px rgba(72, 126, 84, 0.1);
+}
+
+.transaction-filter-field select:disabled {
+  background: #f1f4f2;
+  color: #9aa49e;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   TRANSACTION RIGHT SIDE
+========================================================= */
+
+.transaction-right {
+  flex: 0 0 auto;
+  min-width: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.transaction-edit-button,
+.transaction-delete-button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.transaction-edit-button {
+  border: 1px solid #d7e3da;
+  background: #f5faf6;
+}
+
+.transaction-edit-button:hover {
+  border-color: #9dbda5;
+  background: #eaf5ed;
+  transform: translateY(-1px);
+}
+
+.transaction-delete-button {
+  border: 1px solid #eddada;
+  background: #fff7f7;
+}
+
+.transaction-delete-button:hover {
+  border-color: #e1aaaa;
+  background: #fff0f0;
+  transform: translateY(-1px);
+}
+
+.transaction-edit-button:disabled,
+.transaction-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   EMPTY FILTER BUTTON
+========================================================= */
+
+.transaction-empty-clear-button {
+  margin-top: 14px;
+  border: 1px solid #cfded4;
+  border-radius: 9px;
+  padding: 9px 15px;
+  background: #f2f8f4;
+  color: #376246;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.transaction-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0ee;
+}
+
+.transaction-page-button {
+  min-width: 105px;
+  min-height: 38px;
+  border: 1px solid #d6e1d9;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #3d5f47;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.transaction-page-button:hover:not(:disabled) {
+  border-color: #a9c1af;
+  background: #f1f7f3;
+}
+
+.transaction-page-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.transaction-page-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #78827c;
+  font-size: 12px;
+}
+
+.transaction-page-info strong {
+  color: #34443a;
+  font-size: 14px;
+}
+
+/* =========================================================
+   EDIT MODAL
+========================================================= */
+
+.transaction-edit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 36, 29, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.transaction-edit-modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border: 1px solid #e1e9e4;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 22px 60px rgba(20, 31, 24, 0.2);
+}
+
+.transaction-edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 21px 22px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.transaction-edit-header > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.transaction-edit-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #eef7f0;
+  font-size: 19px;
+}
+
+.transaction-edit-header h2 {
+  margin: 0 0 4px;
+  color: #26362c;
+  font-size: 19px;
+}
+
+.transaction-edit-header p {
+  margin: 0;
+  color: #78827c;
+  font-size: 12px;
+}
+
+.transaction-edit-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid #e0e6e2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #647069;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.transaction-edit-close:hover {
+  background: #f5f7f6;
+  color: #27362d;
+}
+
+.transaction-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 22px;
+}
+
+.transaction-edit-field {
+  min-width: 0;
+}
+
+.transaction-edit-full {
+  grid-column: 1 / -1;
+}
+
+.transaction-edit-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #4f5e55;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.transaction-edit-field label span {
+  margin-left: 3px;
+  color: #bd4b4b;
+}
+
+.transaction-edit-field input,
+.transaction-edit-field select,
+.transaction-edit-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce5df;
+  border-radius: 9px;
+  padding: 10px 11px;
+  outline: none;
+  background: #ffffff;
+  color: #304037;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-edit-field input,
+.transaction-edit-field select {
+  min-height: 42px;
+}
+
+.transaction-edit-field textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.transaction-edit-field input:focus,
+.transaction-edit-field select:focus,
+.transaction-edit-field textarea:focus {
+  border-color: #75a481;
+  box-shadow: 0 0 0 3px rgba(72, 126, 84, 0.1);
+}
+
+.transaction-edit-field input:disabled {
+  background: #f4f6f5;
+  color: #7b857f;
+}
+
+.transaction-edit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #edf1ee;
+}
+
+.transaction-edit-cancel,
+.transaction-edit-save {
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.transaction-edit-cancel {
+  border: 1px solid #d8e1db;
+  background: #ffffff;
+  color: #58665e;
+}
+
+.transaction-edit-save {
+  border: 1px solid #347449;
+  background: #347449;
+  color: #ffffff;
+}
+
+.transaction-edit-save:hover:not(:disabled) {
+  background: #2c653e;
+}
+
+.transaction-edit-cancel:disabled,
+.transaction-edit-save:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+  .transaction-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transaction-right {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 650px) {
+  .transaction-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-filters-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .transaction-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .transaction-main {
+    min-width: calc(100% - 60px);
+  }
+
+  .transaction-right {
+    width: 100%;
+    min-width: 0;
+    padding-left: 52px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .transaction-pagination {
+    gap: 10px;
+  }
+
+  .transaction-page-button {
+    min-width: 90px;
+  }
+
+  .transaction-edit-overlay {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .transaction-edit-modal {
+    max-height: calc(100vh - 20px);
+    border-radius: 16px;
+  }
+
+  .transaction-edit-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .transaction-edit-full {
+    grid-column: auto;
+  }
+
+  .transaction-edit-actions {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .transaction-filters {
+    padding: 15px;
+  }
+
+  .transaction-pagination {
+    justify-content: space-between;
+  }
+
+  .transaction-page-info {
+    gap: 4px;
+  }
+
+  .transaction-page-button {
+    min-width: 82px;
+    padding: 0 8px;
+  }
+
+  .transaction-edit-header {
+    padding: 17px;
+  }
+
+  .transaction-edit-form {
+    padding: 15px;
+  }
+
+  .transaction-edit-actions {
+    flex-direction: column-reverse;
+  }
+
+  .transaction-edit-cancel,
+  .transaction-edit-save {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   NETWORK STATUS
+========================================================= */
+
+.farming-network-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 12px;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  width: fit-content;
+}
+
+.farming-network-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+}
+
+.farming-network-online {
+  background: #edf8f0;
+  color: #217a3a;
+}
+
+.farming-network-online
+.farming-network-dot {
+  background: #2e9b4f;
+}
+
+.farming-network-offline {
+  background: #fff4e5;
+  color: #a15c00;
+}
+
+.farming-network-offline
+.farming-network-dot {
+  background: #e58a00;
+}
