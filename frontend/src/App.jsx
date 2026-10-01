@@ -19,6 +19,14 @@ import FarmingExpenses from "./pages/FarmingExpenses/FarmingExpenses";
 
 import CropAdvice from "./pages/CropAdvice/CropAdvice";
 
+import Chatbot from "./pages/Chatbot/Chatbot";
+import Weather from "./pages/Weather/Weather";
+import FertilizerPage from "./pages/FertilizerPage/FertilizerPage";
+import IrrigationPage from "./pages/IrrigationPage/IrrigationPage";
+import PestManagement from "./pages/PestManagement/PestManagement";
+import Alerts from "./pages/Alerts/Alerts";
+import Settings from "./pages/Settings/Settings";
+
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 
@@ -101,6 +109,17 @@ function App() {
 
       <Route path="/farming-expenses" element={<FarmingExpenses />}/>
 
+      {/* =========================
+          NEW ADVISORY & TOOL ROUTES
+      ========================= */}
+
+      <Route path="/chatbot" element={<Chatbot />} />
+      <Route path="/weather" element={<Weather />} />
+      <Route path="/fertilizer" element={<FertilizerPage />} />
+      <Route path="/irrigation" element={<IrrigationPage />} />
+      <Route path="/pest-management" element={<PestManagement />} />
+      <Route path="/alerts" element={<Alerts />} />
+      <Route path="/settings" element={<Settings />} />
 
       </Route>
 

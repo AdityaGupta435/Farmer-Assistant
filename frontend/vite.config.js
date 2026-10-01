@@ -17,8 +17,8 @@ export default defineConfig({
 
         description: "किसानों के लिए आसान और उपयोगी डिजिटल सहायक",
 
-        theme_color: "#ffffff",
-        background_color: "#f5f7f2",
+        theme_color: "#c2522e",
+        background_color: "#fdf8f1",
 
         display: "standalone",
 
@@ -30,8 +30,20 @@ export default defineConfig({
       },
 
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico}"],
+        globPatterns: ["**/*.{js,css,html,svg,ico,woff,woff2}"],
+
+        /*
+         * Exclude large image files from precache.
+         * Images are loaded on-demand rather than cached upfront.
+         */
+        globIgnores: ["**/*.{png,jpg,jpeg,webp,gif}"],
+
+        /*
+         * Raise the limit for any assets that pass the filter.
+         */
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),
   ],
 });
+

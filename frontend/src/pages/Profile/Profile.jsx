@@ -18,7 +18,10 @@ import {
   deleteFarmCrop,
 } from "../../services/api/api";
 
+import AppLayout from "../../components/layout/AppLayout";
+
 import "./Profile.css";
+
 
 const EMPTY_FARM = {
   farmName: "",
@@ -1158,6 +1161,7 @@ const Profile = () => {
   ===================================================== */
 
   return (
+    <AppLayout pageTitle={isHindi ? "प्रोफ़ाइल" : "Profile"}>
     <main className="profile-page">
 
       <div className="profile-container">
@@ -2892,6 +2896,7 @@ const Profile = () => {
       </div>
 
     </main>
+    </AppLayout>
   );
 };
 

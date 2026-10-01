@@ -294,9 +294,11 @@ function DashCropRecs({ recommendations, loading, error, isHindi, getRecommendat
     <div className="dash-rec-grid">
       {recommendations.slice(0, 6).map((rec, i) => {
         const name = isHindi ? (rec.hindiName || rec.name) : rec.name;
-        const reason = getRecommendationReasonLabel
-          ? getRecommendationReasonLabel(rec.reason, isHindi ? "hi" : "en")
-          : rec.reason;
+        const reason = rec?.reason
+  ? getRecommendationReasonLabel
+    ? getRecommendationReasonLabel(rec.reason, isHindi ? "hi" : "en")
+    : rec.reason
+  : "";
 
         return (
           <div key={i} className="dash-rec-card">
