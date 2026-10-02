@@ -1,8 +1,18 @@
+/* =====================================================
+   HOME PAGE — Ultra-Premium Warm & Light Theme
+   Exclusively light, warm cream, wheat & terracotta palette.
+   Zero dark backgrounds, zero dark themes.
+   ===================================================== */
+
 .home-page {
   min-height: 100vh;
-  background: #f7f6f0;
-  color: #17231b;
+  background: var(--bg-page, #faf7f2);
+  color: var(--text-primary, #231812);
   overflow-x: hidden;
+  position: relative;
+  font-family: var(--font-sans, "Manrope", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .home-page *,
@@ -24,6 +34,19 @@
 .home-page img {
   max-width: 100%;
   display: block;
+}
+
+/* Subtle ambient background glow for atmospheric warmth */
+.home-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(226, 169, 107, 0.08) 0%, rgba(217, 107, 67, 0.03) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

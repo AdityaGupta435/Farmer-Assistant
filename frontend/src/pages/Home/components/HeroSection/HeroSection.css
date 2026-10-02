@@ -1,118 +1,69 @@
+/* =========================================================
+   HERO SECTION — Ultra-Premium Warm & Light Theme
+   Exclusively light, warm cream, wheat & terracotta palette.
+   Zero dark backgrounds, zero dark themes.
+   ========================================================= */
+
 .home-hero {
   position: relative;
   min-height: 100vh;
-  height: 900px;
-  max-height: 980px;
-
   display: flex;
   align-items: center;
-
   overflow: hidden;
   isolation: isolate;
 
-  background: #163b28;
-}
-
-/* =========================================================
-   BACKGROUND IMAGE
-   ========================================================= */
-
-.home-hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: -5;
-}
-
-.home-hero-media img {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: cover;
-  object-position: center center;
-
-  animation: heroImageLoad 1.2s ease-out both;
-}
-
-@keyframes heroImageLoad {
-  from {
-    opacity: 0;
-    transform: scale(1.035);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* =========================================================
-   IMAGE OVERLAY
-   Left side dark for typography.
-   Right side remains natural/brighter.
-   ========================================================= */
-
-.home-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -4;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(8, 40, 23, 0.94) 0%,
-      rgba(8, 40, 23, 0.88) 20%,
-      rgba(10, 45, 26, 0.68) 39%,
-      rgba(12, 48, 27, 0.28) 61%,
-      rgba(12, 45, 25, 0.08) 82%,
-      rgba(12, 45, 25, 0.03) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(5, 27, 16, 0.14) 0%,
-      rgba(5, 27, 16, 0.02) 45%,
-      rgba(5, 27, 16, 0.38) 100%
-    );
-}
-
-/* Extra soft bottom shade */
-
-.home-hero-bottom-shade {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  height: 230px;
-
-  z-index: -3;
-
   background: linear-gradient(
-    0deg,
-    rgba(5, 28, 16, 0.7),
-    rgba(5, 28, 16, 0)
+    180deg,
+    #fdfbf7 0%,
+    #f8f2e6 50%,
+    #faf6ef 100%
   );
+  padding: 130px 0 90px;
+}
 
+/* Atmospheric Sunlit Glows */
+
+.home-hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(230, 185, 128, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 88% 28%, rgba(217, 107, 67, 0.09) 0%, transparent 45%),
+    linear-gradient(to right, rgba(226, 214, 196, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 214, 196, 0.15) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   pointer-events: none;
 }
 
-/* =========================================================
-   MAIN CONTAINER
-   ========================================================= */
+.home-hero-sun-glow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 750px;
+  height: 750px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(247, 219, 167, 0.35) 0%,
+    rgba(235, 169, 114, 0.12) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Main Container */
 
 .home-hero-inner {
   width: min(1320px, calc(100% - 64px));
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 445px;
-
+  grid-template-columns: minmax(0, 1.15fr) 460px;
   align-items: center;
-
-  gap: 70px;
-
-  padding-top: 82px;
+  gap: 60px;
 }
 
 /* =========================================================
@@ -121,264 +72,223 @@
 
 .home-hero-content {
   width: 100%;
-  max-width: 735px;
-
-  color: #ffffff;
+  max-width: 720px;
 }
 
-/* Eyebrow */
+/* Eyebrow Pill */
 
 .home-hero-eyebrow {
   width: fit-content;
-
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 
-  margin-bottom: 25px;
-  padding: 9px 14px 9px 10px;
+  margin-bottom: 24px;
+  padding: 8px 16px 8px 10px;
 
-  border: 1px solid rgba(190, 222, 111, 0.45);
+  border: 1px solid rgba(194, 82, 46, 0.22);
   border-radius: 999px;
 
-  background: rgba(88, 118, 48, 0.32);
+  background: rgba(253, 242, 238, 0.95);
+  color: #c2522e;
 
-  color: #e7efc8;
-
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: -0.01em;
 
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(194, 82, 46, 0.08);
 }
 
 .home-hero-eyebrow-icon {
-  width: 25px;
-  height: 25px;
-
+  width: 26px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 50%;
-
-  background: rgba(195, 222, 119, 0.15);
-  color: #c8e878;
-}
-
-/* =========================================================
-   HEADING
-   ========================================================= */
-
-.home-hero-content h1 {
-  margin: 0;
-
-  display: flex;
-  flex-direction: column;
-
-  font-size: clamp(56px, 6.3vw, 91px);
-  line-height: 0.94;
-
-  font-weight: 700;
-
-  letter-spacing: -0.068em;
-}
-
-.home-hero-content h1 span {
+  background: #c2522e;
   color: #ffffff;
 }
 
-.home-hero-content h1 em {
-  max-width: 730px;
+/* Hero Heading */
 
-  color: #c5e476;
-
-  font-style: normal;
+.home-hero-content h1 {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(52px, 5.8vw, 84px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 
-/* =========================================================
-   DESCRIPTION
-   ========================================================= */
+.hero-title-main {
+  color: #231812;
+}
+
+.hero-title-accent {
+  color: #c2522e;
+  font-style: normal;
+  display: inline-block;
+  background: linear-gradient(135deg, #c2522e 0%, #d96b43 50%, #b88135 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Description */
 
 .home-hero-description {
-  max-width: 590px;
-
-  margin: 29px 0 0;
-
-  color: rgba(255, 255, 255, 0.79);
-
-  font-size: 15px;
-  line-height: 1.7;
-
+  max-width: 580px;
+  margin: 26px 0 0;
+  color: #5a4c40;
+  font-size: 16px;
+  line-height: 1.75;
   font-weight: 500;
-
   letter-spacing: -0.01em;
 }
 
-/* =========================================================
-   CTA
-   ========================================================= */
+/* Action Buttons */
 
 .home-hero-actions {
   display: flex;
   align-items: center;
-  gap: 18px;
-
-  margin-top: 31px;
+  gap: 16px;
+  margin-top: 36px;
+  flex-wrap: wrap;
 }
 
 .home-hero-primary {
-  min-height: 55px;
-
-  padding: 0 21px;
+  min-height: 56px;
+  padding: 0 26px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 10px;
 
-  border: 1px solid #c5e476;
-  border-radius: 13px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c2522e 0%, #ad4321 100%);
+  color: #ffffff;
 
-  background: #c5e476;
-  color: #193524;
-
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
-
   cursor: pointer;
 
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  box-shadow:
+    0 10px 26px rgba(194, 82, 46, 0.32),
+    0 2px 6px rgba(194, 82, 46, 0.18);
 
   transition:
     transform 180ms ease,
-    background 180ms ease,
     box-shadow 180ms ease;
 }
 
 .home-hero-primary:hover {
   transform: translateY(-2px);
-
-  background: #d2ed8b;
-  border-color: #d2ed8b;
-
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 16px 36px rgba(194, 82, 46, 0.40),
+    0 4px 10px rgba(194, 82, 46, 0.22);
 }
 
 .home-hero-secondary {
-  min-height: 48px;
-
-  padding: 0;
+  min-height: 56px;
+  padding: 0 22px;
 
   display: inline-flex;
   align-items: center;
   gap: 10px;
 
-  border: 0;
-  background: transparent;
+  border: 1.5px solid #ded3c5;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #2e221b;
 
-  color: #ffffff;
-
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-
   cursor: pointer;
 
-  transition: transform 180ms ease;
+  box-shadow: 0 2px 8px rgba(68, 44, 25, 0.05);
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
 }
 
 .home-hero-secondary:hover {
-  transform: translateX(3px);
+  transform: translateY(-1.5px);
+  background: #faf5ed;
+  border-color: #c9bbae;
 }
 
-.home-play-icon {
-  width: 38px;
-  height: 38px;
-
+.home-hero-secondary-icon {
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  color: #ffffff;
+  background: #f4ece0;
+  color: #c2522e;
 }
 
-/* =========================================================
-   TRUST POINTS
-   ========================================================= */
+/* Trust Badges */
 
 .home-hero-trust {
   display: flex;
   align-items: center;
-  gap: 31px;
-
-  margin-top: 35px;
+  gap: 24px;
+  margin-top: 40px;
+  flex-wrap: wrap;
 }
 
 .home-hero-trust-item {
   display: flex;
   align-items: center;
   gap: 10px;
-
-  color: rgba(255, 255, 255, 0.87);
-
-  font-size: 11px;
-  line-height: 1.35;
-
+  color: #5c4e43;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .home-hero-trust-icon {
-  width: 39px;
-  height: 39px;
-
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(211, 230, 178, 0.38);
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.05);
-
-  color: #e1edbd;
+  border: 1px solid #ebdccb;
+  border-radius: 10px;
+  background: #fbf5eb;
+  color: #c2522e;
 }
 
 /* =========================================================
-   ASSISTANT WINDOW
+   RIGHT INTERACTIVE ASSISTANT CARD
    ========================================================= */
 
 .home-hero-assistant {
   width: 100%;
-
   display: flex;
   justify-content: flex-end;
-
-  transform: translateY(25px);
 }
 
 .home-assistant-window {
   width: 100%;
-  max-width: 445px;
-
+  max-width: 460px;
   overflow: hidden;
 
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 22px;
-
-  background: #f7f8f3;
+  border: 1.5px solid #ebdccb;
+  border-radius: 24px;
+  background: #ffffff;
 
   box-shadow:
-    0 35px 90px rgba(0, 0, 0, 0.28),
-    0 12px 30px rgba(0, 0, 0, 0.13);
-
-  transform: rotate(0.8deg);
+    0 24px 60px rgba(68, 44, 25, 0.08),
+    0 4px 16px rgba(68, 44, 25, 0.04);
 
   transition:
     transform 300ms ease,
@@ -386,265 +296,233 @@
 }
 
 .home-assistant-window:hover {
-  transform: rotate(0deg) translateY(-5px);
-
+  transform: translateY(-4px);
   box-shadow:
-    0 42px 100px rgba(0, 0, 0, 0.32),
-    0 14px 35px rgba(0, 0, 0, 0.15);
+    0 32px 72px rgba(68, 44, 25, 0.12),
+    0 6px 20px rgba(68, 44, 25, 0.05);
 }
 
 /* Header */
 
 .home-assistant-header {
-  min-height: 76px;
-
-  padding: 0 20px;
+  min-height: 74px;
+  padding: 0 22px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  border-bottom: 1px solid #e1e6dc;
-
-  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #f0e6d8;
+  background: #faf6ef;
 }
 
 .home-assistant-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .home-assistant-icon {
-  width: 37px;
-  height: 37px;
-
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  border-radius: 11px;
-
-  background: #eaf2d8;
-  color: #426e3c;
+  border-radius: 12px;
+  background: #fdeee7;
+  color: #c2522e;
 }
 
 .home-assistant-brand div {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .home-assistant-brand strong {
-  color: #203a29;
-
-  font-size: 13px;
-  line-height: 1;
-
+  color: #231812;
+  font-size: 14px;
+  line-height: 1.2;
   font-weight: 800;
 }
 
 .home-assistant-brand span {
-  color: #8a958d;
-
-  font-size: 9px;
+  color: #8c786a;
+  font-size: 11px;
   line-height: 1;
-
   font-weight: 600;
 }
 
-.home-assistant-ai {
+.home-assistant-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-
-  color: #68776c;
-
-  font-size: 9px;
+  padding: 4px 10px;
+  background: #f0f7ee;
+  border: 1px solid #d4e8cf;
+  border-radius: 999px;
+  color: #2e7a36;
+  font-size: 11px;
   font-weight: 800;
 }
 
-.home-assistant-ai span {
+.status-pulse {
   width: 7px;
   height: 7px;
-
   border-radius: 50%;
-
-  background: #76ad5a;
+  background: #34a853;
+  box-shadow: 0 0 8px rgba(52, 168, 83, 0.6);
 }
 
-/* =========================================================
-   CHAT BODY
-   ========================================================= */
+/* Chat Body */
 
 .home-assistant-body {
-  min-height: 355px;
-
-  padding: 27px 20px;
-
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-
   gap: 16px;
+  background: #fefdfb;
+}
 
-  background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(198, 222, 137, 0.18),
-      transparent 30%
-    ),
-    #f5f7f1;
+.assistant-context-pill {
+  width: fit-content;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #fbf3e6;
+  border: 1px solid #eddcc6;
+  border-radius: 999px;
+  color: #9c6c2b;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .home-assistant-message {
-  max-width: 84%;
-
-  padding: 13px 15px;
-
-  border-radius: 14px;
-
-  font-size: 11px;
-  line-height: 1.55;
-
-  font-weight: 600;
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .home-assistant-message.user {
   align-self: flex-end;
-
-  border-bottom-right-radius: 5px;
-
-  background: #175035;
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(135deg, #c2522e 0%, #ad4321 100%);
   color: #ffffff;
-
-  box-shadow: 0 5px 15px rgba(23, 80, 53, 0.12);
+  box-shadow: 0 4px 12px rgba(194, 82, 46, 0.22);
 }
 
 .home-assistant-message.assistant {
   align-self: flex-start;
-
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-
-  border: 1px solid #e1e6dc;
-  border-bottom-left-radius: 5px;
-
-  background: #ffffff;
-  color: #4e5e52;
-
-  box-shadow: 0 5px 17px rgba(26, 49, 32, 0.04);
+  gap: 10px;
+  border: 1px solid #eae0d2;
+  border-bottom-left-radius: 4px;
+  background: #f9f6f0;
+  color: #3b2f27;
 }
 
 .home-assistant-message-icon {
-  width: 23px;
-  height: 23px;
-
-  flex-shrink: 0;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 7px;
-
-  background: #e9f1d7;
-  color: #48743b;
+  font-size: 16px;
+  line-height: 1;
+  padding-top: 2px;
 }
 
-/* =========================================================
-   INPUT
-   ========================================================= */
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message-time {
+  font-size: 10px;
+  opacity: 0.7;
+  align-self: flex-end;
+}
+
+/* Input Bar */
 
 .home-assistant-input {
-  min-height: 58px;
-
-  margin: 0 12px 11px;
-  padding: 0 9px 0 16px;
+  min-height: 52px;
+  margin: 0 16px 16px;
+  padding: 0 8px 0 16px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  border: 1px solid #dfe5db;
-  border-radius: 12px;
+  border: 1.5px solid #e8ded2;
+  border-radius: 14px;
+  background: #fdfcf9;
+  color: #8c7a6e;
 
-  background: #ffffff;
-
-  color: #9ba49d;
-
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.home-assistant-input:hover {
+  border-color: #c2522e;
+  background: #ffffff;
 }
 
 .home-assistant-input button {
-  width: 37px;
-  height: 37px;
-
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  border: 0;
+  border: none;
   border-radius: 10px;
-
-  background: #e8f1d5;
-  color: #3d6d37;
-
+  background: #fdeee7;
+  color: #c2522e;
   cursor: pointer;
-
-  transition:
-    transform 180ms ease,
-    background 180ms ease;
+  transition: transform 180ms ease, background 180ms ease;
 }
 
 .home-assistant-input button:hover {
   transform: scale(1.05);
-  background: #dcecc1;
+  background: #c2522e;
+  color: #ffffff;
 }
 
-/* =========================================================
-   ASSISTANT FOOTER
-   ========================================================= */
+/* Assistant Footer */
 
 .home-assistant-footer {
-  min-height: 48px;
-
-  padding: 0 18px;
-
+  min-height: 44px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  background: #eaf2d9;
-
-  color: #577052;
-
-  font-size: 9px;
+  background: #f7f1e6;
+  border-top: 1px solid #ebdecb;
+  color: #6d5b4e;
+  font-size: 11px;
   font-weight: 700;
 }
 
-.home-assistant-footer span {
+.footer-pill-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  color: #2e7a36;
 }
 
-.home-assistant-footer svg {
-  color: #64944e;
+.footer-lang-tag {
+  color: #8c786a;
 }
 
-/* =========================================================
-   SCROLL INDICATOR
-   ========================================================= */
+/* Scroll Indicator */
 
 .home-hero-scroll {
   position: absolute;
-
-  left: max(32px, calc((100% - 1320px) / 2));
-  bottom: 27px;
-
+  left: max(36px, calc((100% - 1320px) / 2));
+  bottom: 24px;
   padding: 0;
 
   display: inline-flex;
@@ -653,218 +531,64 @@
 
   border: 0;
   background: transparent;
+  color: #7a6a5d;
 
-  color: rgba(255, 255, 255, 0.75);
-
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-
   cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.home-hero-scroll:hover {
+  color: #c2522e;
 }
 
 .home-hero-scroll-circle {
-  width: 33px;
-  height: 33px;
-
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1.5px solid #ded3c5;
   border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.04);
-
-  transition:
-    background 180ms ease,
-    transform 180ms ease;
+  background: #ffffff;
+  color: #c2522e;
+  box-shadow: 0 2px 6px rgba(68, 44, 25, 0.06);
+  transition: transform 180ms ease;
 }
 
 .home-hero-scroll:hover .home-hero-scroll-circle {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(2px);
+  transform: translateY(3px);
 }
 
 /* =========================================================
-   1100px
+   RESPONSIVENESS
    ========================================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1120px) {
   .home-hero-inner {
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 40px;
-  }
-
-  .home-hero-content h1 {
-    font-size: clamp(51px, 6.2vw, 74px);
-  }
-
-  .home-hero-trust {
-    gap: 18px;
-  }
-
-  .home-hero-trust-item {
-    font-size: 10px;
-  }
-
-  .home-hero-trust-icon {
-    width: 35px;
-    height: 35px;
+    grid-template-columns: 1fr 400px;
+    gap: 36px;
   }
 }
 
-/* =========================================================
-   900px
-   ========================================================= */
-
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .home-hero {
-    height: auto;
-    min-height: 920px;
-    max-height: none;
-
-    padding: 150px 0 100px;
+    min-height: auto;
+    padding: 130px 0 80px;
   }
 
   .home-hero-inner {
-    width: min(720px, calc(100% - 44px));
-
     grid-template-columns: 1fr;
-
     gap: 48px;
-
-    padding-top: 0;
-  }
-
-  .home-hero-content {
-    max-width: 680px;
-  }
-
-  .home-hero-content h1 {
-    font-size: clamp(53px, 9vw, 76px);
-  }
-
-  .home-hero-description {
-    max-width: 590px;
   }
 
   .home-hero-assistant {
-    width: min(410px, 100%);
-    margin-left: auto;
-
-    transform: none;
-  }
-
-  .home-hero-scroll {
-    left: 22px;
-  }
-}
-
-/* =========================================================
-   650px
-   ========================================================= */
-
-@media (max-width: 650px) {
-  .home-hero {
-    min-height: 900px;
-    padding-top: 120px;
-  }
-
-  .home-hero-inner {
-    width: calc(100% - 32px);
-
-    gap: 37px;
-  }
-
-  .home-hero-eyebrow {
-    margin-bottom: 19px;
-
-    padding: 8px 12px 8px 9px;
-
-    font-size: 10px;
-  }
-
-  .home-hero-eyebrow-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  .home-hero-content h1 {
-    font-size: clamp(45px, 13vw, 64px);
-    line-height: 0.96;
-    letter-spacing: -0.065em;
-  }
-
-  .home-hero-description {
-    margin-top: 21px;
-
-    font-size: 12px;
-    line-height: 1.65;
-  }
-
-  .home-hero-actions {
-    margin-top: 25px;
-
-    align-items: flex-start;
-    flex-direction: column;
-
-    gap: 11px;
-  }
-
-  .home-hero-primary {
-    min-height: 51px;
-    padding: 0 18px;
-  }
-
-  .home-hero-secondary {
-    min-height: 42px;
-  }
-
-  .home-hero-trust {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    gap: 14px 10px;
-
-    margin-top: 25px;
-  }
-
-  .home-hero-trust-item {
-    font-size: 9px;
-  }
-
-  .home-hero-trust-icon {
-    width: 33px;
-    height: 33px;
+    justify-content: center;
   }
 
   .home-assistant-window {
-    border-radius: 17px;
-  }
-
-  .home-assistant-header {
-    min-height: 64px;
-    padding: 0 15px;
-  }
-
-  .home-assistant-body {
-    min-height: 235px;
-    padding: 19px 14px;
-  }
-
-  .home-assistant-message {
-    max-width: 88%;
-    font-size: 9px;
-  }
-
-  .home-assistant-input {
-    min-height: 51px;
-    margin: 0 9px 9px;
-  }
-
-  .home-assistant-footer {
-    min-height: 43px;
-    padding: 0 13px;
+    max-width: 100%;
   }
 
   .home-hero-scroll {
@@ -872,36 +596,31 @@
   }
 }
 
-/* =========================================================
-   430px
-   ========================================================= */
-
-@media (max-width: 430px) {
+@media (max-width: 640px) {
   .home-hero {
     padding-top: 110px;
   }
 
   .home-hero-inner {
-    width: calc(100% - 24px);
+    width: calc(100% - 32px);
   }
 
   .home-hero-content h1 {
-    font-size: 43px;
+    font-size: clamp(40px, 11vw, 56px);
   }
 
   .home-hero-description {
-    font-size: 11px;
+    font-size: 15px;
   }
 
-  .home-hero-trust {
-    grid-template-columns: 1fr;
+  .home-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .home-hero-trust-item {
-    font-size: 10px;
-  }
-
-  .home-assistant-footer {
-    font-size: 8px;
+  .home-hero-primary,
+  .home-hero-secondary {
+    width: 100%;
+    justify-content: center;
   }
 }

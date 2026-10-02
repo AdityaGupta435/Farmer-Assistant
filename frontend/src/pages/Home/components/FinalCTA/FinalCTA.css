@@ -1,467 +1,336 @@
+/* =========================================================
+   FINAL CTA SECTION — Ultra-Premium Warm & Light Theme
+   Exclusively light, warm cream, wheat & terracotta palette.
+   Zero dark backgrounds, zero dark themes.
+   ========================================================= */
+
 .final-cta-section {
   position: relative;
   overflow: hidden;
-
-  padding: 150px 6vw;
-
-  background: #dce8c4;
-  color: #193221;
+  padding: 120px 6vw;
+  background: #faf6ef;
+  color: #231812;
+  border-top: 1px solid #efe5d6;
 }
 
 .final-cta-container {
   position: relative;
   z-index: 2;
 
-  width: min(1380px, 100%);
-  min-height: 570px;
-
+  width: min(1340px, 100%);
+  min-height: 540px;
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1fr 0.75fr;
-
+  grid-template-columns: 1fr 0.8fr;
   align-items: center;
-
   gap: 80px;
 
   padding: 70px 80px;
-
   overflow: hidden;
 
   border-radius: 36px;
+  background: linear-gradient(
+    135deg,
+    #fffdf9 0%,
+    #faf3e7 45%,
+    #f5e6d0 100%
+  );
+  border: 2px solid #ead6be;
 
-  background: #d5e59f;
+  box-shadow:
+    0 24px 64px rgba(68, 44, 25, 0.08),
+    0 4px 16px rgba(68, 44, 25, 0.03);
 }
 
-/* =================================
-   CONTENT
-================================= */
+/* Content (Left) */
 
 .final-cta-content {
   position: relative;
   z-index: 4;
-
-  max-width: 650px;
+  max-width: 620px;
 }
 
 .final-cta-eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-
-  margin-bottom: 25px;
-
-  color: #607b32;
-
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fdf2ee;
+  border: 1px solid rgba(194, 82, 46, 0.2);
+  color: #c2522e;
   font-size: 11px;
   font-weight: 800;
-
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .final-cta-eyebrow span {
-  width: 8px;
-  height: 8px;
-
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-
-  background: #6e8f34;
+  background: #c2522e;
 }
 
 .final-cta-content h2 {
   margin: 0;
-
-  font-size: clamp(55px, 6vw, 88px);
-
-  line-height: 0.94;
-
-  letter-spacing: -0.065em;
-
+  color: #231812;
+  font-size: clamp(48px, 5.5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   font-weight: 800;
 }
 
 .final-cta-content h2 em {
   display: block;
-
-  color: #385e2d;
-
+  margin-top: 6px;
+  color: #c2522e;
   font-style: normal;
+  background: linear-gradient(135deg, #c2522e 0%, #d96b43 60%, #b88135 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .final-cta-content > p {
   max-width: 500px;
-
-  margin: 28px 0;
-
-  color: #506143;
-
-  font-size: 14px;
-
-  line-height: 1.8;
+  margin: 22px 0 28px;
+  color: #5c4e43;
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 500;
 }
 
-/* =================================
-   POINTS
-================================= */
+/* Points */
 
 .final-cta-points {
   display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 38px;
   flex-wrap: wrap;
-
-  gap: 10px;
-
-  margin-bottom: 34px;
 }
 
 .final-cta-points > div {
   display: flex;
   align-items: center;
-  gap: 7px;
-
-  color: #405436;
-
-  font-size: 10px;
-  font-weight: 800;
+  gap: 8px;
+  color: #382b22;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .final-cta-points span {
   width: 22px;
   height: 22px;
-
   display: grid;
   place-items: center;
-
   border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.55);
-
-  color: #5c7c2c;
+  background: #fdeee7;
+  color: #c2522e;
+  border: 1px solid rgba(194, 82, 46, 0.25);
 }
 
-/* =================================
-   ACTIONS
-================================= */
+/* Actions */
 
 .final-cta-actions {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
 .final-cta-primary {
+  min-height: 56px;
+  padding: 0 28px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-
-  padding: 15px 21px 15px 24px;
-
-  border-radius: 100px;
-
-  background: #25492d;
-
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c2522e 0%, #ad4321 100%);
   color: #ffffff;
-
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 800;
-
-  box-shadow: 0 12px 25px rgba(37, 73, 45, 0.15);
-
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease;
+  box-shadow: 0 10px 28px rgba(194, 82, 46, 0.32);
+  transition: all 180ms ease;
 }
 
 .final-cta-primary:hover {
   transform: translateY(-2px);
-
-  background: #173c22;
+  box-shadow: 0 16px 36px rgba(194, 82, 46, 0.40);
 }
 
 .final-cta-login {
   display: flex;
   align-items: center;
   gap: 6px;
-
-  color: #68755e;
-
-  font-size: 9px;
+  color: #7d6b5e;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .final-cta-login a {
-  color: #31562f;
-
+  color: #c2522e;
   font-weight: 800;
-
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.final-cta-login a:hover {
+  color: #ad4321;
+}
+
 /* =================================
-   VISUAL
+   VISUAL (RIGHT)
 ================================= */
 
 .final-cta-visual {
   position: relative;
-
-  min-height: 430px;
-
-  display: grid;
-  place-items: center;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .final-cta-circle {
   position: absolute;
-
   border-radius: 50%;
-
-  border: 1px solid rgba(46, 87, 42, 0.13);
+  pointer-events: none;
 }
 
 .final-circle-one {
-  width: 410px;
-  height: 410px;
+  width: 320px;
+  height: 320px;
+  border: 1.5px dashed rgba(194, 82, 46, 0.22);
 }
 
 .final-circle-two {
-  width: 285px;
-  height: 285px;
+  width: 240px;
+  height: 240px;
+  border: 1.5px solid rgba(226, 185, 128, 0.35);
+  background: radial-gradient(circle, rgba(253, 245, 235, 0.8) 0%, rgba(247, 230, 208, 0.4) 100%);
 }
 
 .final-cta-main-icon {
   position: relative;
-  z-index: 3;
-
-  width: 145px;
-  height: 145px;
-
+  z-index: 2;
+  width: 90px;
+  height: 90px;
   display: grid;
   place-items: center;
-
-  border-radius: 42px;
-
-  background: #284e30;
-
-  color: #d5e78d;
-
-  box-shadow:
-    0 30px 60px rgba(39, 77, 43, 0.25),
-    inset 0 0 0 1px rgba(255,255,255,0.08);
+  border-radius: 28px;
+  background: #ffffff;
+  border: 2px solid #ead5bd;
+  color: #c2522e;
+  box-shadow: 0 14px 34px rgba(68, 44, 25, 0.08);
 }
 
 .final-cta-leaf {
   position: absolute;
-  z-index: 4;
-
-  display: grid;
-  place-items: center;
-
-  color: #426c30;
+  z-index: 1;
+  color: #c2522e;
+  opacity: 0.7;
 }
 
 .final-leaf-one {
-  top: 65px;
-  right: 90px;
-
-  transform: rotate(25deg);
+  top: 40px;
+  right: 50px;
 }
 
 .final-leaf-two {
-  bottom: 70px;
-  left: 80px;
-
-  transform: rotate(-25deg);
+  bottom: 50px;
+  left: 60px;
 }
+
+/* Floating Badges */
 
 .final-cta-floating {
   position: absolute;
-  z-index: 5;
-
-  display: flex;
+  z-index: 3;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-
-  padding: 10px 13px;
-
-  border: 1px solid rgba(45, 75, 42, 0.08);
-
-  border-radius: 100px;
-
-  background: rgba(255, 255, 255, 0.68);
-
-  backdrop-filter: blur(10px);
-
-  color: #4c6043;
-
-  font-size: 9px;
+  padding: 10px 18px;
+  background: #ffffff;
+  border: 1.5px solid #ebdccb;
+  border-radius: 999px;
+  color: #231812;
+  font-size: 13px;
   font-weight: 800;
-
-  box-shadow: 0 12px 25px rgba(54, 78, 48, 0.08);
+  box-shadow: 0 10px 26px rgba(68, 44, 25, 0.08);
 }
 
 .final-cta-floating svg {
-  color: #648531;
+  color: #c2522e;
 }
 
 .final-floating-one {
-  top: 120px;
+  top: 60px;
   left: 20px;
 }
 
 .final-floating-two {
-  right: 5px;
-  bottom: 125px;
+  bottom: 60px;
+  right: 20px;
 }
 
 .final-cta-badge {
   position: absolute;
-
-  bottom: 20px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  display: flex;
+  bottom: 15px;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-
-  color: #5a713f;
-
-  font-size: 8px;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #fef8ee;
+  border: 1px solid #ebdec9;
+  border-radius: 999px;
+  color: #9c6c2b;
+  font-size: 11px;
   font-weight: 800;
-
-  letter-spacing: 0.13em;
+  letter-spacing: 0.05em;
+  z-index: 3;
 }
 
 .final-cta-badge span {
-  width: 5px;
-  height: 5px;
-
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-
-  background: #6d9038;
+  background: #c2522e;
 }
 
-/* =================================
-   TABLET
-================================= */
+/* Responsive */
 
-@media (max-width: 1000px) {
-  .final-cta-section {
-    padding: 110px 5vw;
-  }
-
+@media (max-width: 1080px) {
   .final-cta-container {
     grid-template-columns: 1fr;
-
-    padding: 65px;
-
+    padding: 50px 40px;
     gap: 40px;
   }
 
   .final-cta-visual {
-    min-height: 390px;
+    height: 300px;
   }
 }
 
-/* =================================
-   MOBILE
-================================= */
-
-@media (max-width: 650px) {
-  .final-cta-section {
-    padding: 75px 16px;
-  }
-
+@media (max-width: 600px) {
   .final-cta-container {
-    min-height: auto;
-
-    padding: 50px 25px;
-
-    border-radius: 27px;
+    padding: 40px 24px;
+    border-radius: 28px;
   }
 
   .final-cta-content h2 {
-    font-size: 47px;
-  }
-
-  .final-cta-content > p {
-    font-size: 13px;
+    font-size: clamp(38px, 10vw, 50px);
   }
 
   .final-cta-points {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .final-cta-actions {
-    align-items: flex-start;
-    flex-direction: column;
+    gap: 12px;
   }
 
   .final-cta-primary {
     width: 100%;
     justify-content: center;
-  }
-
-  .final-cta-login {
-    margin-left: 5px;
-  }
-
-  .final-cta-visual {
-    min-height: 330px;
-  }
-
-  .final-circle-one {
-    width: 300px;
-    height: 300px;
-  }
-
-  .final-circle-two {
-    width: 210px;
-    height: 210px;
-  }
-
-  .final-cta-main-icon {
-    width: 110px;
-    height: 110px;
-
-    border-radius: 32px;
-  }
-
-  .final-floating-one {
-    left: 0;
-    top: 70px;
-  }
-
-  .final-floating-two {
-    right: 0;
-    bottom: 70px;
-  }
-
-  .final-leaf-one {
-    right: 25px;
-  }
-
-  .final-leaf-two {
-    left: 25px;
-  }
-}
-
-@media (max-width: 420px) {
-  .final-cta-container {
-    padding: 42px 20px;
-  }
-
-  .final-cta-content h2 {
-    font-size: 41px;
-  }
-
-  .final-cta-visual {
-    min-height: 290px;
-  }
-
-  .final-cta-floating {
-    font-size: 8px;
   }
 }

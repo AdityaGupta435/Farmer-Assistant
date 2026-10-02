@@ -1,21 +1,23 @@
+/* =========================================================
+   TRUST SECTION — Ultra-Premium Warm & Light Theme
+   Exclusively light, warm cream, wheat & terracotta palette.
+   ========================================================= */
+
 .home-trust-section {
   position: relative;
-
-  background: #f7f6f0;
-
-  border-bottom: 1px solid #e5e8df;
+  background: #fbf7f0;
+  border-top: 1px solid #efe5d6;
+  border-bottom: 1px solid #efe5d6;
 }
 
 .home-trust-inner {
   width: min(1320px, calc(100% - 64px));
-
   margin: 0 auto;
-  padding: 48px 0;
+  padding: 44px 0;
 
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 65px;
-
+  grid-template-columns: 290px 1fr;
+  gap: 60px;
   align-items: center;
 }
 
@@ -27,29 +29,21 @@
 
 .home-trust-label {
   display: block;
-
-  margin-bottom: 13px;
-
-  color: #709344;
-
-  font-size: 10px;
+  margin-bottom: 10px;
+  color: #c2522e;
+  font-size: 11px;
   font-weight: 800;
-
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .home-trust-intro p {
   margin: 0;
-
-  color: #344239;
-
+  color: #261a13;
   font-size: 15px;
   line-height: 1.55;
-
   font-weight: 700;
-
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 /* Grid */
@@ -57,20 +51,16 @@
 .home-trust-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-
-  border-left: 1px solid #dfe4da;
+  border-left: 1px solid #eadbc8;
 }
 
 .home-trust-item {
-  min-height: 105px;
-
-  padding: 4px 23px;
-
+  min-height: 96px;
+  padding: 6px 24px;
   display: flex;
   align-items: flex-start;
-  gap: 13px;
-
-  border-right: 1px solid #dfe4da;
+  gap: 14px;
+  border-right: 1px solid #eadbc8;
 }
 
 .home-trust-item:last-child {
@@ -80,115 +70,74 @@
 /* Icon */
 
 .home-trust-icon {
-  width: 39px;
-  height: 39px;
-
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #d8e2cd;
-  border-radius: 11px;
+  border: 1px solid #eedecb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #c2522e;
 
-  background: #edf3e5;
+  box-shadow: 0 2px 6px rgba(68, 44, 25, 0.05);
+  transition: transform 180ms ease, background 180ms ease;
+}
 
-  color: #47733b;
+.home-trust-item:hover .home-trust-icon {
+  transform: translateY(-2px);
+  background: #fdeee7;
 }
 
 /* Content */
 
 .home-trust-content h3 {
-  margin: 2px 0 6px;
-
-  color: #23362a;
-
-  font-size: 11px;
-  line-height: 1.2;
-
+  margin: 0 0 5px;
+  color: #231812;
+  font-size: 14px;
   font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .home-trust-content p {
   margin: 0;
-
-  color: #7b857c;
-
-  font-size: 10px;
-  line-height: 1.55;
-
-  font-weight: 600;
+  color: #6d5d51;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
-/* Tablet */
+/* Responsive */
 
-@media (max-width: 1050px) {
+@media (max-width: 1080px) {
   .home-trust-inner {
-    grid-template-columns: 220px 1fr;
-    gap: 35px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .home-trust-intro {
+    padding-right: 0;
+    max-width: 500px;
   }
 
   .home-trust-grid {
     grid-template-columns: repeat(2, 1fr);
+    border-left: 0;
+    gap: 24px;
   }
 
   .home-trust-item {
-    min-height: 95px;
-    padding: 10px 17px;
-  }
-
-  .home-trust-item:nth-child(-n + 2) {
-    border-bottom: 1px solid #dfe4da;
-  }
-
-  .home-trust-item:nth-child(2) {
     border-right: 0;
-  }
-
-  .home-trust-item:nth-child(4) {
-    border-right: 0;
+    padding: 0;
   }
 }
 
-/* Mobile */
-
-@media (max-width: 700px) {
-  .home-trust-inner {
-    width: calc(100% - 32px);
-
-    padding: 38px 0;
-
-    display: block;
-  }
-
-  .home-trust-intro {
-    max-width: 500px;
-    padding-right: 0;
-
-    margin-bottom: 30px;
-  }
-
-  .home-trust-intro p {
-    font-size: 14px;
-  }
-
+@media (max-width: 600px) {
   .home-trust-grid {
     grid-template-columns: 1fr;
-    border-left: 0;
-  }
-
-  .home-trust-item,
-  .home-trust-item:nth-child(-n + 2) {
-    min-height: auto;
-
-    padding: 18px 0;
-
-    border-right: 0;
-    border-bottom: 1px solid #dfe4da;
-  }
-
-  .home-trust-item:last-child {
-    border-bottom: 0;
+    gap: 20px;
   }
 }

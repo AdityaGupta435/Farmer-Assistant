@@ -1,33 +1,39 @@
+/* =====================================================
+   HOME NAVBAR — Ultra-Premium Warm & Light Theme
+   Exclusively light, warm cream, wheat & terracotta palette.
+   ===================================================== */
+
 .home-navbar {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 18px 32px;
+  padding: 20px 36px;
 }
 
 .home-navbar-inner {
   width: min(1320px, 100%);
-  min-height: 70px;
+  min-height: 72px;
   margin: 0 auto;
-  padding: 0 8px 0 16px;
+  padding: 0 12px 0 20px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
 
-  background: rgba(248, 247, 241, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 18px;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid rgba(226, 214, 196, 0.75);
+  border-radius: 20px;
 
   box-shadow:
-    0 12px 40px rgba(24, 45, 30, 0.08),
-    0 2px 8px rgba(24, 45, 30, 0.04);
+    0 16px 40px rgba(68, 44, 25, 0.06),
+    0 2px 10px rgba(68, 44, 25, 0.03);
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: all 250ms ease;
 }
 
 /* Brand */
@@ -35,27 +41,29 @@
 .home-brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .home-brand-mark {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: block;
   overflow: hidden;
   border-radius: 12px;
-  background: #174d32;
+  background: linear-gradient(135deg, #c2522e 0%, #d96b43 100%);
+  box-shadow: 0 4px 12px rgba(194, 82, 46, 0.25);
 }
 
 .home-brand-stem {
   position: absolute;
-  left: 19px;
-  bottom: 7px;
-  width: 2px;
-  height: 22px;
-  background: #e9f0dd;
+  left: 20px;
+  bottom: 8px;
+  width: 2.5px;
+  height: 23px;
+  background: #fdf5ea;
+  border-radius: 2px;
   transform: rotate(12deg);
   transform-origin: bottom;
 }
@@ -63,22 +71,22 @@
 .home-brand-leaf {
   position: absolute;
   width: 15px;
-  height: 9px;
-  background: #b7d36d;
+  height: 10px;
+  background: #f4d38c;
   border-radius: 100% 0 100% 0;
 }
 
 .home-brand-leaf-one {
-  left: 18px;
-  top: 10px;
+  left: 19px;
+  top: 11px;
   transform: rotate(-12deg);
 }
 
 .home-brand-leaf-two {
-  left: 8px;
-  top: 18px;
+  left: 9px;
+  top: 19px;
   transform: rotate(-55deg);
-  background: #8ebd65;
+  background: #ffd992;
 }
 
 .home-brand-copy {
@@ -88,41 +96,42 @@
 }
 
 .home-brand-copy strong {
-  color: #173624;
-  font-size: 16px;
+  color: #231812;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .home-brand-copy small {
-  color: #718074;
-  font-size: 9px;
+  color: #8c796b;
+  font-size: 10px;
   font-weight: 600;
   line-height: 1;
 }
 
-/* Desktop nav */
+/* Desktop Navigation */
 
 .home-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   margin-left: auto;
 }
 
 .home-nav-link {
   position: relative;
-  padding: 11px 14px;
+  padding: 10px 16px;
 
   border: 0;
   background: transparent;
-  color: #657166;
+  color: #5c4f45;
 
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  border-radius: 10px;
 
   transition:
     color 180ms ease,
@@ -130,74 +139,88 @@
 }
 
 .home-nav-link:hover {
-  color: #174d32;
+  color: #c2522e;
+  background: rgba(194, 82, 46, 0.05);
 }
 
 .home-nav-link.active {
-  color: #174d32;
+  color: #c2522e;
+  font-weight: 700;
 }
 
 .home-nav-link.active::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 5px;
-  height: 2px;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2.5px;
   border-radius: 999px;
-  background: #91b85a;
+  background: #c2522e;
 }
 
-/* Right */
+/* Right Actions */
 
 .home-nav-actions {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 16px;
   flex-shrink: 0;
 }
 
 .home-language-switcher {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  padding: 4px 6px;
+  background: #f4eee4;
+  border: 1px solid #e7ded0;
+  border-radius: 10px;
 
-  color: #a0a89f;
+  color: #948375;
   font-size: 11px;
   font-weight: 700;
 }
 
 .home-language-switcher button {
-  padding: 5px 2px;
+  padding: 4px 8px;
   border: 0;
+  border-radius: 6px;
   background: transparent;
-  color: #89928a;
+  color: #7a6a5c;
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
+  transition: all 160ms ease;
+}
+
+.home-language-switcher button:hover {
+  color: #231812;
 }
 
 .home-language-switcher button.selected {
-  color: #174d32;
+  background: #ffffff;
+  color: #c2522e;
+  box-shadow: 0 2px 6px rgba(68, 44, 25, 0.08);
 }
 
 .home-nav-cta {
-  min-height: 43px;
-  padding: 0 17px;
+  min-height: 44px;
+  padding: 0 20px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  border-radius: 11px;
-  background: #174d32;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c2522e 0%, #ad4321 100%);
   color: #ffffff;
 
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
 
-  box-shadow: 0 7px 18px rgba(23, 77, 50, 0.18);
+  box-shadow: 0 6px 18px rgba(194, 82, 46, 0.28);
 
   transition:
     transform 180ms ease,
@@ -206,12 +229,11 @@
 }
 
 .home-nav-cta:hover {
-  transform: translateY(-1px);
-  background: #103d27;
-  box-shadow: 0 10px 24px rgba(23, 77, 50, 0.22);
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px rgba(194, 82, 46, 0.35);
 }
 
-/* Mobile */
+/* Mobile Menu Button */
 
 .home-menu-button {
   display: none;
@@ -222,12 +244,13 @@
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #dce2d8;
-  border-radius: 11px;
+  border: 1px solid #e6dcd0;
+  border-radius: 12px;
 
   background: #ffffff;
-  color: #174d32;
+  color: #231812;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(68, 44, 25, 0.05);
 }
 
 .home-mobile-menu {
@@ -242,17 +265,18 @@
   }
 
   .home-nav {
-    gap: 0;
+    gap: 2px;
   }
 
   .home-nav-link {
-    padding-left: 9px;
-    padding-right: 9px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 13px;
   }
 
   .home-nav-link.active::after {
-    left: 9px;
-    right: 9px;
+    left: 10px;
+    right: 10px;
   }
 
   .home-language-switcher {
@@ -269,8 +293,8 @@
 
   .home-navbar-inner {
     min-height: 64px;
-    padding: 0 9px 0 12px;
-    border-radius: 15px;
+    padding: 0 10px 0 14px;
+    border-radius: 16px;
   }
 
   .home-nav,
@@ -284,20 +308,20 @@
 
   .home-mobile-menu {
     position: absolute;
-    top: calc(100% + 7px);
+    top: calc(100% + 8px);
     left: 12px;
     right: 12px;
 
-    padding: 10px;
+    padding: 12px;
 
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 
-    background: rgba(248, 247, 241, 0.98);
-    border: 1px solid #e1e6de;
-    border-radius: 15px;
+    background: rgba(255, 253, 249, 0.98);
+    border: 1px solid #e8ded0;
+    border-radius: 16px;
 
-    box-shadow: 0 18px 45px rgba(24, 45, 30, 0.12);
+    box-shadow: 0 20px 48px rgba(68, 44, 25, 0.12);
 
     opacity: 0;
     visibility: hidden;
@@ -319,33 +343,33 @@
   .home-mobile-menu button,
   .home-mobile-menu a {
     width: 100%;
-    min-height: 46px;
-    padding: 0 13px;
+    min-height: 48px;
+    padding: 0 16px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
     border: 0;
-    border-radius: 9px;
+    border-radius: 10px;
 
     background: transparent;
-    color: #4e5e52;
+    color: #4a3e35;
 
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
   }
 
   .home-mobile-menu button:hover {
-    background: #eef2e9;
-    color: #174d32;
+    background: #f7eee1;
+    color: #c2522e;
   }
 
   .home-mobile-menu a {
-    margin-top: 5px;
-    background: #174d32;
+    margin-top: 6px;
+    background: #c2522e;
     color: #ffffff;
   }
 
@@ -356,12 +380,12 @@
 
 @media (max-width: 420px) {
   .home-brand-copy strong {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .home-brand-mark {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
   }
 }
