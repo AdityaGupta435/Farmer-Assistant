@@ -1278,3 +1278,46 @@ export const deleteFarmingTransaction =
       }
     );
   };
+
+
+/* =====================================================
+   PEST MANAGEMENT API
+===================================================== */
+
+/**
+ * Fetch all pests with optional filtering by crop, severity, or search text
+ */
+export const getPests = async (params = {}) => {
+  const query = new URLSearchParams();
+  if (params.crop && params.crop !== "all") query.append("crop", params.crop);
+  if (params.severity && params.severity !== "all") query.append("severity", params.severity);
+  if (params.search && params.search.trim()) query.append("search", params.search.trim());
+
+  const qs = query.toString() ? `?${query.toString()}` : "";
+  return apiRequest(`/pests${qs}`);
+};
+
+/**
+ * Fetch distinct crops available in pest database
+ */
+export const getPestCrops = async () => {
+  return apiRequest("/pests/crops");
+};
+
+/**
+ * Fetch single pest by ID
+ */
+export const getPestById = async (id) => {
+  if (!id) throw new Error("Pest ID is required.");
+  return apiRequest(`/pests/${encodeURIComponent(id)}`);
+};
+
+/**
+ * Diagnose pest using AI and agronomic database
+ */
+export const diagnosePestWithAI = async (payload) => {
+  return apiRequest("/pests/diagnose-ai", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+};
