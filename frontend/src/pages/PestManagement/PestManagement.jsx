@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Bug,
   Search,
@@ -19,7 +19,11 @@ import {
   BookOpen,
   Eye,
   Crosshair,
-  Printer
+  Printer,
+  Camera,
+  Upload,
+  Cpu,
+  HelpCircle
 } from "lucide-react";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -28,6 +32,7 @@ import {
   getPests,
   getPestCrops,
   diagnosePestWithAI,
+  predictPestFromImage,
 } from "../../services/api/api";
 import "./PestManagement.css";
 
@@ -138,10 +143,20 @@ export default function PestManagement() {
   const { language } = useLanguage();
   const isHindi = language === "hi";
 
-  // Tab State
-  const [activeTab, setActiveTab] = useState("diagnosis"); // "diagnosis" | "database" | "alerts"
+  // Tab State: "diagnosis" | "database" | "alerts"
+  const [activeTab, setActiveTab] = useState("diagnosis");
 
-  // AI Diagnosis Form State
+  // Diagnosis Method: "photo" (ML Model) | "symptoms" (Checklist)
+  const [diagnosisMode, setDiagnosisMode] = useState("photo");
+
+  // Photo Upload State
+  const fileInputRef = useRef(null);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState("");
+  const [isPhotoScanning, setIsPhotoScanning] = useState(false);
+  const [photoError, setPhotoError] = useState("");
+
+  // Symptom Form State
   const [selectedCrop, setSelectedCrop] = useState("Tomato");
   const [growthStage, setGrowthStage] = useState("fruiting");
   const [affectedPart, setAffectedPart] = useState("Fruit / Pod");
@@ -151,6 +166,8 @@ export default function PestManagement() {
   ]);
   const [notes, setNotes] = useState("");
   const [isDiagnosing, setIsDiagnosing] = useState(false);
+
+  // Common Result State
   const [diagnosisResult, setDiagnosisResult] = useState(null);
   const [diagnosisError, setDiagnosisError] = useState("");
 
@@ -164,7 +181,7 @@ export default function PestManagement() {
   const [selectedModalPest, setSelectedModalPest] = useState(null);
   const [isOfflineMode, setIsOfflineMode] = useState(false);
 
-  // Fetch pests on component mount or filter changes
+  // Fetch pests on mount & filter changes
   useEffect(() => {
     loadPests();
     loadCrops();
@@ -206,6 +223,99 @@ export default function PestManagement() {
     }
   };
 
+  // Handle Photo Selection
+  const handlePhotoSelect = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(file.type)) {
+      setPhotoError(isHindi ? "कृपया JPG, PNG या WEBP फोटो चुनें।" : "Please select a JPG, PNG, or WEBP photo.");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoError(isHindi ? "फोटो का आकार 5 MB से कम होना चाहिए।" : "Photo size must be less than 5 MB.");
+      return;
+    }
+
+    setPhotoError("");
+    setSelectedPhoto(file);
+    const url = URL.createObjectURL(file);
+    setPhotoPreview(url);
+  };
+
+  // Clear Photo
+  const handleClearPhoto = () => {
+    setSelectedPhoto(null);
+    if (photoPreview) URL.revokeObjectURL(photoPreview);
+    setPhotoPreview("");
+    setPhotoError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  // Submit Photo for ML Prediction (PyTorch SqueezeNet model in ml/pest_detection)
+  const handleScanPhoto = async () => {
+    if (!selectedPhoto) return;
+
+    setIsPhotoScanning(true);
+    setPhotoError("");
+    setDiagnosisResult(null);
+
+    try {
+      const res = await predictPestFromImage(selectedPhoto);
+
+      if (res && res.success && res.prediction) {
+        const pred = res.prediction;
+        const knowledge = res.knowledge;
+
+        setDiagnosisResult({
+          pestName: pred.displayName || pred.pest,
+          localName: pred.localName || knowledge?.localName || "",
+          scientificName: pred.scientificName || knowledge?.scientificName || "",
+          confidence: pred.confidence,
+          confidenceLevel: pred.confidenceLevel,
+          severity: knowledge?.severity || "high",
+          imageReference: photoPreview || knowledge?.imageReference,
+          summary: isHindi
+            ? `PyTorch ML मॉडल द्वारा पहचान: ${pred.localName || pred.displayName}। विश्वास स्तर: ${pred.confidence}%. ${pred.safetyMessage || ""}`
+            : `Identified by PyTorch SqueezeNet ML Model: ${pred.displayName} (${pred.localName}). Confidence: ${pred.confidence}%. ${pred.safetyMessage || ""}`,
+          organicTreatment: knowledge?.organicControl || [
+            isHindi ? "नीम तेल 1500 ppm @ 4-5 मिली/लीटर पानी का छिड़काव करें।" : "Spray Neem oil 1500 ppm @ 4-5 ml/L water.",
+            isHindi ? "फेरोमोन ट्रैप (5-8 प्रति एकड़) लगाएं।" : "Install pheromone traps @ 5-8 traps/acre."
+          ],
+          chemicalTreatment: knowledge?.chemicalControl || [
+            isHindi ? "लेबल अनुमोदित कीटनाशक का सही मात्रा में छिड़काव करें।" : "Apply registered label-approved insecticide with exact dosage."
+          ],
+          preventiveMeasures: knowledge?.prevention || [
+            isHindi ? "नियमित खेत निरीक्षण करें और खरपतवार नष्ट करें।" : "Regular scouting and weed host eradication."
+          ],
+          ipmActionPlan: {
+            day1: isHindi ? "खेत में निगरानी ट्रैप लगाएं और ग्रसित पत्तियों/फलों को हटाएं।" : "Install monitoring traps and remove infested leaves/fruits.",
+            day3: isHindi ? "कीट संख्या अधिक होने पर अनुशंसित उपचार का छिड़काव करें।" : "If pest threshold exceeded, apply recommended spray.",
+            day7: isHindi ? "प्रकोप का पुनर्मूल्यांकन करें।" : "Re-evaluate pest incidence."
+          },
+          safetyPrecautions: [
+            isHindi ? "छिड़काव के समय दस्ताने और मास्क का प्रयोग करें।" : "Wear protective mask and gloves while spraying.",
+            isHindi ? "मधुमक्खी व परागणकों की सुरक्षा के लिए सुबह या देर शाम छिड़काव करें।" : "Spray early morning or late evening to protect pollinators."
+          ],
+          topPredictions: pred.topPredictions || [],
+          source: "ml-vision-squeezenet"
+        });
+      } else {
+        throw new Error(res?.message || "ML prediction failed");
+      }
+    } catch (err) {
+      console.error("Photo scan error:", err);
+      setPhotoError(
+        isHindi
+          ? "फोटो से कीट की पहचान नहीं हो सकी। कृपया स्पष्ट फोटो लें या 'लक्षण जाँच' टैब का प्रयोग करें।"
+          : "Photo recognition failed. Please upload a clearer photo or use the Symptom Checker tab."
+      );
+    } finally {
+      setIsPhotoScanning(false);
+    }
+  };
+
   // Toggle symptom chip
   const toggleSymptom = (symptomId) => {
     setSelectedSymptoms((prev) =>
@@ -215,7 +325,7 @@ export default function PestManagement() {
     );
   };
 
-  // Submit AI Diagnosis
+  // Submit AI Symptom Diagnosis
   const handleDiagnose = async (e) => {
     if (e) e.preventDefault();
     if (!selectedCrop) return;
@@ -250,7 +360,6 @@ export default function PestManagement() {
       }
     } catch (err) {
       console.error("Diagnosis error:", err);
-      // Fallback: match locally from cached pest list
       const matchedFromList = pests.find(
         (p) => p.crop.toLowerCase() === selectedCrop.toLowerCase()
       );
@@ -321,12 +430,22 @@ export default function PestManagement() {
 
           <p className="pest-hero-subtitle">
             {isHindi
-              ? "वैज्ञानिक डेटाबेस व AI आधारित फसल सुरक्षा समाधान — जैविक उपचार, सटीक कीटनाशक खुराक, और एकीकृत कीट प्रबंधन (IPM) कार्ययोजना।"
-              : "Intelligent crop protection grounded in agricultural science — biological remedies, calibrated pesticide dosages, and Integrated Pest Management (IPM)."}
+              ? "PyTorch ML विजन मॉडल और 27+ वैज्ञानिक कीट ज्ञानकोष से संचालित फसल सुरक्षा — फोटो से तत्काल कीट पहचान, जैविक उपाय और एकीकृत कीट प्रबंधन (IPM)।"
+              : "Powered by PyTorch SqueezeNet Vision ML and 27+ verified agronomic profiles — real-time photo recognition, symptom analysis, and Integrated Pest Management (IPM)."}
           </p>
 
           {/* Quick Metrics */}
           <div className="pest-stats-grid">
+            <div className="pest-stat-pill">
+              <div className="pest-stat-icon">
+                <Cpu size={20} />
+              </div>
+              <div>
+                <div className="pest-stat-val">PyTorch ML</div>
+                <div className="pest-stat-lbl">{isHindi ? "विजन मॉडल (ml/pest_detection)" : "SqueezeNet 1.1 Vision"}</div>
+              </div>
+            </div>
+
             <div className="pest-stat-pill">
               <div className="pest-stat-icon">
                 <Bug size={20} />
@@ -344,16 +463,6 @@ export default function PestManagement() {
               <div>
                 <div className="pest-stat-val">12 {isHindi ? "फसलें" : "Crops"}</div>
                 <div className="pest-stat-lbl">{isHindi ? "धान, गेहूँ, कपास, टमाटर..." : "Major Indian Crops"}</div>
-              </div>
-            </div>
-
-            <div className="pest-stat-pill">
-              <div className="pest-stat-icon">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <div className="pest-stat-val">{isHindi ? "AI निदान" : "AI Diagnosis"}</div>
-                <div className="pest-stat-lbl">{isHindi ? "लक्षण आधारित सटीक पहचान" : "Instant Symptom Match"}</div>
               </div>
             </div>
 
@@ -389,7 +498,7 @@ export default function PestManagement() {
             onClick={() => setActiveTab("diagnosis")}
           >
             <Sparkles size={16} />
-            <span>{isHindi ? "AI कीट निदान (Symptom Checker)" : "AI Pest Diagnosis"}</span>
+            <span>{isHindi ? "AI कीट निदान (ML & Symptoms)" : "AI Pest Diagnosis"}</span>
           </button>
 
           <button
@@ -416,176 +525,301 @@ export default function PestManagement() {
         ===================================================== */}
         {activeTab === "diagnosis" && (
           <div className="ai-diagnosis-layout">
-            {/* DIAGNOSIS INPUT FORM */}
+            {/* DIAGNOSIS INPUT PANEL */}
             <div className="ai-form-card">
-              <form onSubmit={handleDiagnose}>
-                {/* STEP 1: CROP & STAGE */}
-                <div className="form-group-block">
-                  <div className="ai-form-section-title">
-                    <span className="ai-form-step-badge">1</span>
-                    <span>{isHindi ? "फसल व वृद्धि अवस्था चुनें" : "Select Crop & Growth Stage"}</span>
-                  </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)" }}>
-                    <div>
-                      <label className="form-group-label">
-                        {isHindi ? "फसल (Crop)" : "Target Crop"}
-                      </label>
-                      <select
-                        className="form-input"
-                        value={selectedCrop}
-                        onChange={(e) => setSelectedCrop(e.target.value)}
-                        style={{ width: "100%" }}
-                      >
-                        {MAJOR_CROPS.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.icon} {isHindi ? c.nameHi : c.nameEn}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="form-group-label">
-                        {isHindi ? "वृद्धि अवस्था (Stage)" : "Crop Stage"}
-                      </label>
-                      <select
-                        className="form-input"
-                        value={growthStage}
-                        onChange={(e) => setGrowthStage(e.target.value)}
-                        style={{ width: "100%" }}
-                      >
-                        {CROP_STAGES.map((s) => (
-                          <option key={s.id} value={s.id}>
-                            {isHindi ? s.hi : s.en}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-                {/* STEP 2: AFFECTED PART */}
-                <div className="form-group-block">
-                  <div className="ai-form-section-title">
-                    <span className="ai-form-step-badge">2</span>
-                    <span>{isHindi ? "पौधे का कौन सा भाग प्रभावित है?" : "Affected Plant Part"}</span>
-                  </div>
-
-                  <div className="plant-parts-grid">
-                    {PLANT_PARTS.map((part) => (
-                      <button
-                        key={part.id}
-                        type="button"
-                        className={`plant-part-btn ${affectedPart === part.id ? "selected" : ""}`}
-                        onClick={() => setAffectedPart(part.id)}
-                      >
-                        <span className="plant-part-emoji">{part.emoji}</span>
-                        <span>{isHindi ? part.hi : part.en}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* STEP 3: SYMPTOM CHECKLIST CHIPS */}
-                <div className="form-group-block">
-                  <div className="ai-form-section-title">
-                    <span className="ai-form-step-badge">3</span>
-                    <span>{isHindi ? "दिखाई देने वाले लक्षण चुनें (Check Symptoms)" : "Observed Symptoms"}</span>
-                  </div>
-
-                  <div className="symptom-chips-wrap">
-                    {COMMON_SYMPTOM_TAGS.map((tag) => {
-                      const isChecked = selectedSymptoms.includes(tag.id);
-                      return (
-                        <button
-                          key={tag.id}
-                          type="button"
-                          className={`symptom-chip-toggle ${isChecked ? "checked" : ""}`}
-                          onClick={() => toggleSymptom(tag.id)}
-                        >
-                          {isChecked ? <CheckCircle2 size={14} /> : <div style={{ width: 14 }} />}
-                          <span>{isHindi ? tag.hi : tag.en}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* STEP 4: NOTES & QUICK PROMPTS */}
-                <div className="form-group-block">
-                  <div className="ai-form-section-title">
-                    <span className="ai-form-step-badge">4</span>
-                    <span>{isHindi ? "अतिरिक्त लक्षण या विवरण लिखें (वैकल्पिक)" : "Additional Notes (Optional)"}</span>
-                  </div>
-
-                  <textarea
-                    className="form-input"
-                    rows={3}
-                    placeholder={
-                      isHindi
-                        ? "उदा: पत्तियों पर हरे रंग की सुंडी चल रही है और फल में छेद करके अंदर घुस रही है..."
-                        : "e.g., Green caterpillar boring into young fruit leaving black droppings at calyx..."
-                    }
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    style={{ width: "100%", resize: "vertical" }}
-                  />
-
-                  {/* Quick suggested notes */}
-                  <div className="quick-prompt-pills">
-                    <span style={{ fontSize: 11, color: "var(--color-earth-500)", alignSelf: "center" }}>
-                      {isHindi ? "त्वरित सुझाव:" : "Quick tips:"}
-                    </span>
-                    <button
-                      type="button"
-                      className="quick-prompt-pill"
-                      onClick={() => setNotes(isHindi ? "फल में छेद और अंदर इल्ली है" : "Bore hole in fruit with caterpillar inside")}
-                    >
-                      {isHindi ? "फल में छेद व इल्ली" : "Fruit bore hole"}
-                    </button>
-                    <button
-                      type="button"
-                      className="quick-prompt-pill"
-                      onClick={() => setNotes(isHindi ? "पत्तियां नाव की तरह ऊपर मुड़ रही हैं" : "Leaves curling upwards like a canoe")}
-                    >
-                      {isHindi ? "पत्ती ऊपर मुड़ना" : "Upward leaf curl"}
-                    </button>
-                    <button
-                      type="button"
-                      className="quick-prompt-pill"
-                      onClick={() => setNotes(isHindi ? "पौधे का बीच का तना सूख रहा है (डेड हार्ट)" : "Central shoot wilting (dead heart)")}
-                    >
-                      {isHindi ? "तना सूखना" : "Dead heart"}
-                    </button>
-                  </div>
-                </div>
-
-                {/* SUBMIT BUTTON */}
+              {/* MODE TOGGLE: PHOTO ML vs SYMPTOM CHECKLIST */}
+              <div className="diag-mode-toggle">
                 <button
-                  type="submit"
-                  className="ai-diagnose-submit-btn"
-                  disabled={isDiagnosing}
+                  type="button"
+                  className={`diag-mode-btn ${diagnosisMode === "photo" ? "active" : ""}`}
+                  onClick={() => setDiagnosisMode("photo")}
                 >
-                  {isDiagnosing ? (
-                    <>
-                      <RefreshCw size={18} className="animate-spin" />
-                      <span>{isHindi ? "वैज्ञानिक AI निदान जारी है..." : "Analyzing with Agronomic AI..."}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles size={18} />
-                      <span>{isHindi ? "AI से तत्काल निदान करें" : "Diagnose Pest with AI"}</span>
-                    </>
-                  )}
+                  <Camera size={16} />
+                  <span>{isHindi ? "फोटो से पहचानें (ML विजन मॉडल)" : "Identify by Photo (ML Model)"}</span>
                 </button>
 
-                {diagnosisError && (
-                  <div style={{ color: "var(--color-error-600)", fontSize: "var(--text-xs)", marginTop: "var(--space-3)" }}>
-                    {diagnosisError}
+                <button
+                  type="button"
+                  className={`diag-mode-btn ${diagnosisMode === "symptoms" ? "active" : ""}`}
+                  onClick={() => setDiagnosisMode("symptoms")}
+                >
+                  <Search size={16} />
+                  <span>{isHindi ? "लक्षण जाँच (Symptom Checker)" : "Symptom Checklist"}</span>
+                </button>
+              </div>
+
+              {/* ------------------------------------------------
+                  MODE A: PHOTO-BASED ML DETECTION
+                  ------------------------------------------------ */}
+              {diagnosisMode === "photo" && (
+                <div>
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    accept="image/jpeg,image/jpg,image/png,image/webp"
+                    onChange={handlePhotoSelect}
+                    style={{ display: "none" }}
+                  />
+
+                  {!photoPreview ? (
+                    <div
+                      className="pest-upload-dropzone"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <div className="pest-upload-icon-wrap">
+                        <Upload size={24} />
+                      </div>
+                      <h4 className="pest-upload-title">
+                        {isHindi ? "कीट या ग्रसित पौधे की फोटो अपलोड करें" : "Upload Pest or Damaged Leaf Photo"}
+                      </h4>
+                      <p className="pest-upload-hint">
+                        {isHindi
+                          ? "JPG, PNG या WEBP फोटो (अधिकतम 5 MB)। PyTorch ML मॉडल सीधे फोटो का विश्लेषण करेगा।"
+                          : "JPG, PNG, or WEBP (max 5 MB). Processed by PyTorch SqueezeNet model."}
+                      </p>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ marginTop: "var(--space-4)", pointerEvents: "none", fontSize: "var(--text-xs)" }}
+                      >
+                        <Camera size={14} />
+                        {isHindi ? "गैलरी / कैमरे से चुनें" : "Select from Camera / Gallery"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="pest-photo-preview-box">
+                      <img
+                        src={photoPreview}
+                        alt="Uploaded pest"
+                        className="pest-photo-preview-img"
+                      />
+                      <div className="pest-photo-preview-actions">
+                        <span style={{ fontSize: "var(--text-xs)", color: "var(--color-earth-600)" }}>
+                          {selectedPhoto?.name} ({(selectedPhoto?.size / (1024 * 1024)).toFixed(2)} MB)
+                        </span>
+                        <div style={{ display: "flex", gap: "var(--space-2)" }}>
+                          <button
+                            type="button"
+                            className="btn btn-secondary"
+                            onClick={() => fileInputRef.current?.click()}
+                            style={{ padding: "4px 8px", fontSize: 11 }}
+                          >
+                            {isHindi ? "बदलें" : "Change"}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-secondary"
+                            onClick={handleClearPhoto}
+                            style={{ padding: "4px 8px", fontSize: 11, color: "var(--color-error-600)" }}
+                          >
+                            {isHindi ? "हटाएँ" : "Remove"}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {photoError && (
+                    <div style={{ color: "var(--color-error-600)", fontSize: "var(--text-xs)", marginTop: "var(--space-3)" }}>
+                      {photoError}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    className="ai-diagnose-submit-btn"
+                    disabled={!selectedPhoto || isPhotoScanning}
+                    onClick={handleScanPhoto}
+                  >
+                    {isPhotoScanning ? (
+                      <>
+                        <RefreshCw size={18} className="animate-spin" />
+                        <span>{isHindi ? "PyTorch ML मॉडल स्कैन कर रहा है..." : "Running PyTorch ML Vision Model..."}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Cpu size={18} />
+                        <span>{isHindi ? "AI मॉडल से फोटो जांचें (Scan with ML Model)" : "Scan Photo with ML Model"}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {/* ------------------------------------------------
+                  MODE B: SYMPTOM CHECKLIST DIAGNOSIS
+                  ------------------------------------------------ */}
+              {diagnosisMode === "symptoms" && (
+                <form onSubmit={handleDiagnose}>
+                  {/* STEP 1: CROP & STAGE */}
+                  <div className="form-group-block">
+                    <div className="ai-form-section-title">
+                      <span className="ai-form-step-badge">1</span>
+                      <span>{isHindi ? "फसल व वृद्धि अवस्था चुनें" : "Select Crop & Growth Stage"}</span>
+                    </div>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-3)" }}>
+                      <div>
+                        <label className="form-group-label">
+                          {isHindi ? "फसल (Crop)" : "Target Crop"}
+                        </label>
+                        <select
+                          className="form-input"
+                          value={selectedCrop}
+                          onChange={(e) => setSelectedCrop(e.target.value)}
+                          style={{ width: "100%" }}
+                        >
+                          {MAJOR_CROPS.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.icon} {isHindi ? c.nameHi : c.nameEn}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="form-group-label">
+                          {isHindi ? "वृद्धि अवस्था (Stage)" : "Crop Stage"}
+                        </label>
+                        <select
+                          className="form-input"
+                          value={growthStage}
+                          onChange={(e) => setGrowthStage(e.target.value)}
+                          style={{ width: "100%" }}
+                        >
+                          {CROP_STAGES.map((s) => (
+                            <option key={s.id} value={s.id}>
+                              {isHindi ? s.hi : s.en}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
                   </div>
-                )}
-              </form>
+
+                  {/* STEP 2: AFFECTED PART */}
+                  <div className="form-group-block">
+                    <div className="ai-form-section-title">
+                      <span className="ai-form-step-badge">2</span>
+                      <span>{isHindi ? "पौधे का कौन सा भाग प्रभावित है?" : "Affected Plant Part"}</span>
+                    </div>
+
+                    <div className="plant-parts-grid">
+                      {PLANT_PARTS.map((part) => (
+                        <button
+                          key={part.id}
+                          type="button"
+                          className={`plant-part-btn ${affectedPart === part.id ? "selected" : ""}`}
+                          onClick={() => setAffectedPart(part.id)}
+                        >
+                          <span className="plant-part-emoji">{part.emoji}</span>
+                          <span>{isHindi ? part.hi : part.en}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* STEP 3: SYMPTOM CHECKLIST CHIPS */}
+                  <div className="form-group-block">
+                    <div className="ai-form-section-title">
+                      <span className="ai-form-step-badge">3</span>
+                      <span>{isHindi ? "दिखाई देने वाले लक्षण चुनें (Check Symptoms)" : "Observed Symptoms"}</span>
+                    </div>
+
+                    <div className="symptom-chips-wrap">
+                      {COMMON_SYMPTOM_TAGS.map((tag) => {
+                        const isChecked = selectedSymptoms.includes(tag.id);
+                        return (
+                          <button
+                            key={tag.id}
+                            type="button"
+                            className={`symptom-chip-toggle ${isChecked ? "checked" : ""}`}
+                            onClick={() => toggleSymptom(tag.id)}
+                          >
+                            {isChecked ? <CheckCircle2 size={14} /> : <div style={{ width: 14 }} />}
+                            <span>{isHindi ? tag.hi : tag.en}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* STEP 4: NOTES & QUICK PROMPTS */}
+                  <div className="form-group-block">
+                    <div className="ai-form-section-title">
+                      <span className="ai-form-step-badge">4</span>
+                      <span>{isHindi ? "अतिरिक्त लक्षण या विवरण लिखें (वैकल्पिक)" : "Additional Notes (Optional)"}</span>
+                    </div>
+
+                    <textarea
+                      className="form-input"
+                      rows={3}
+                      placeholder={
+                        isHindi
+                          ? "उदा: पत्तियों पर हरे रंग की सुंडी चल रही है और फल में छेद करके अंदर घुस रही है..."
+                          : "e.g., Green caterpillar boring into young fruit leaving black droppings at calyx..."
+                      }
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      style={{ width: "100%", resize: "vertical" }}
+                    />
+
+                    {/* Quick suggested notes */}
+                    <div className="quick-prompt-pills">
+                      <span style={{ fontSize: 11, color: "var(--color-earth-500)", alignSelf: "center" }}>
+                        {isHindi ? "त्वरित सुझाव:" : "Quick tips:"}
+                      </span>
+                      <button
+                        type="button"
+                        className="quick-prompt-pill"
+                        onClick={() => setNotes(isHindi ? "फल में छेद और अंदर इल्ली है" : "Bore hole in fruit with caterpillar inside")}
+                      >
+                        {isHindi ? "फल में छेद व इल्ली" : "Fruit bore hole"}
+                      </button>
+                      <button
+                        type="button"
+                        className="quick-prompt-pill"
+                        onClick={() => setNotes(isHindi ? "पत्तियां नाव की तरह ऊपर मुड़ रही हैं" : "Leaves curling upwards like a canoe")}
+                      >
+                        {isHindi ? "पत्ती ऊपर मुड़ना" : "Upward leaf curl"}
+                      </button>
+                      <button
+                        type="button"
+                        className="quick-prompt-pill"
+                        onClick={() => setNotes(isHindi ? "पौधे का बीच का तना सूख रहा है (डेड हार्ट)" : "Central shoot wilting (dead heart)")}
+                      >
+                        {isHindi ? "तना सूखना" : "Dead heart"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* SUBMIT BUTTON */}
+                  <button
+                    type="submit"
+                    className="ai-diagnose-submit-btn"
+                    disabled={isDiagnosing}
+                  >
+                    {isDiagnosing ? (
+                      <>
+                        <RefreshCw size={18} className="animate-spin" />
+                        <span>{isHindi ? "वैज्ञानिक AI निदान जारी है..." : "Analyzing with Agronomic AI..."}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles size={18} />
+                        <span>{isHindi ? "AI से तत्काल निदान करें" : "Diagnose Pest with AI"}</span>
+                      </>
+                    )}
+                  </button>
+
+                  {diagnosisError && (
+                    <div style={{ color: "var(--color-error-600)", fontSize: "var(--text-xs)", marginTop: "var(--space-3)" }}>
+                      {diagnosisError}
+                    </div>
+                  )}
+                </form>
+              )}
             </div>
 
             {/* DIAGNOSIS RESULTS DISPLAY */}
@@ -614,6 +848,13 @@ export default function PestManagement() {
                           <CheckCircle2 size={12} />
                           {diagnosisResult.confidence}% {isHindi ? "सटीक मिलान" : "Match"}
                         </span>
+
+                        {diagnosisResult.source === "ml-vision-squeezenet" && (
+                          <span className="confidence-badge" style={{ background: "var(--color-warning-50)", color: "var(--color-warning-600)", borderColor: "rgba(245, 158, 11, 0.3)" }}>
+                            <Cpu size={12} />
+                            PyTorch ML Model
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="ai-result-title">
@@ -633,6 +874,33 @@ export default function PestManagement() {
                     <strong>{isHindi ? "निदान निष्कर्ष: " : "Agronomic Finding: "}</strong>
                     {diagnosisResult.summary}
                   </div>
+
+                  {/* TOP ML PREDICTIONS (IF FROM PHOTO SCAN) */}
+                  {diagnosisResult.topPredictions && diagnosisResult.topPredictions.length > 0 && (
+                    <div className="ml-top-predictions-box">
+                      <div className="ml-top-title">
+                        <Cpu size={14} />
+                        <span>{isHindi ? "PyTorch विजन मॉडल शीर्ष संभावनाएँ:" : "Top ML Model Probabilities:"}</span>
+                      </div>
+
+                      {diagnosisResult.topPredictions.map((pred, i) => (
+                        <div key={i} className="ml-top-item">
+                          <span style={{ fontWeight: i === 0 ? "bold" : "normal", minWidth: 140 }}>
+                            {isHindi && pred.localName ? pred.localName : pred.displayName}
+                          </span>
+                          <div className="ml-top-bar-bg">
+                            <div
+                              className="ml-top-bar-fill"
+                              style={{ width: `${pred.confidence}%`, opacity: i === 0 ? 1 : 0.6 }}
+                            />
+                          </div>
+                          <span style={{ fontWeight: "bold", minWidth: 45, textAlign: "right" }}>
+                            {pred.confidence}%
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
 
                   {/* ORGANIC REMEDIES */}
                   <div className="treatment-section">
@@ -714,7 +982,10 @@ export default function PestManagement() {
                     <button
                       type="button"
                       className="btn btn-secondary"
-                      onClick={() => setDiagnosisResult(null)}
+                      onClick={() => {
+                        setDiagnosisResult(null);
+                        handleClearPhoto();
+                      }}
                       style={{ flex: 1, fontSize: "var(--text-xs)" }}
                     >
                       <RefreshCw size={14} />
@@ -738,12 +1009,12 @@ export default function PestManagement() {
                     <Crosshair size={32} />
                   </div>
                   <h4 className="ai-empty-title">
-                    {isHindi ? "लक्षण चुनकर AI निदान शुरू करें" : "Select Symptoms to Run Diagnosis"}
+                    {isHindi ? "फोटो या लक्षण चुनकर AI निदान शुरू करें" : "Upload Photo or Select Symptoms to Run Diagnosis"}
                   </h4>
                   <p className="ai-empty-desc">
                     {isHindi
-                      ? "बाईं ओर फसल और दिखाई देने वाले लक्षण चुनें। AI प्रणाली 27+ वैज्ञानिक कीट प्रोफाइल से मिलान कर जैविक व रासायनिक समाधान प्रस्तुत करेगी।"
-                      : "Choose your crop and select the visible signs on the left. The agronomic AI matches against 27+ verified profiles to generate customized IPM advisories."}
+                      ? "PyTorch ML विजन मॉडल सीधे फोटो से कीट की पहचान करता है, या बाईं ओर लक्षण चुनकर AI से जैविक व रासायनिक समाधान प्राप्त करें।"
+                      : "Upload a photo to run the PyTorch SqueezeNet ML vision model, or check visible symptoms to get verified IPM recommendations."}
                   </p>
                 </div>
               )}

@@ -1321,3 +1321,38 @@ export const diagnosePestWithAI = async (payload) => {
     body: JSON.stringify(payload),
   });
 };
+
+/**
+ * Predict pest from an uploaded image file using PyTorch ML vision model
+ */
+export const predictPestFromImage = async (file) => {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const authSession = getAuthSession();
+  const token = authSession?.token;
+
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}/pests/predict`, {
+    method: "POST",
+    headers,
+    body: formData,
+  });
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Invalid response from pest ML service");
+  }
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || `Pest ML prediction failed with status ${response.status}`);
+  }
+
+  return data;
+};

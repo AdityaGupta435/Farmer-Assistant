@@ -1,0 +1,100 @@
+{
+  "classes": [
+    {
+      "id": 0,
+      "dataset_label": "Tomato___Fruit_Borer",
+      "crop": "Tomato",
+      "pest": "Tomato Fruit Borer",
+      "local_name": "टमाटर फल छेदक (इल्ली)",
+      "scientific_name": "Helicoverpa armigera"
+    },
+    {
+      "id": 1,
+      "dataset_label": "Tomato___Whitefly",
+      "crop": "Tomato",
+      "pest": "Whitefly",
+      "local_name": "सफेद मक्खी",
+      "scientific_name": "Bemisia tabaci"
+    },
+    {
+      "id": 2,
+      "dataset_label": "Rice___Yellow_Stem_Borer",
+      "crop": "Rice",
+      "pest": "Yellow Stem Borer",
+      "local_name": "पीला तना छेदक",
+      "scientific_name": "Scirpophaga incertulas"
+    },
+    {
+      "id": 3,
+      "dataset_label": "Rice___Brown_Planthopper",
+      "crop": "Rice",
+      "pest": "Brown Planthopper",
+      "local_name": "भूरा फुदका / भूरा माहू",
+      "scientific_name": "Nilaparvata lugens"
+    },
+    {
+      "id": 4,
+      "dataset_label": "Wheat___Wheat_Aphid",
+      "crop": "Wheat",
+      "pest": "Wheat Aphid",
+      "local_name": "गेहूँ का माहू (चेपा)",
+      "scientific_name": "Rhopalosiphum padi"
+    },
+    {
+      "id": 5,
+      "dataset_label": "Cotton___Pink_Bollworm",
+      "crop": "Cotton",
+      "pest": "Pink Bollworm",
+      "local_name": "गुलाबी सुंडी",
+      "scientific_name": "Pectinophora gossypiella"
+    },
+    {
+      "id": 6,
+      "dataset_label": "Cotton___American_Bollworm",
+      "crop": "Cotton",
+      "pest": "American Bollworm",
+      "local_name": "अमेरिकन सुंडी / बॉलवर्म",
+      "scientific_name": "Helicoverpa armigera"
+    },
+    {
+      "id": 7,
+      "dataset_label": "Maize___Fall_Armyworm",
+      "crop": "Maize",
+      "pest": "Fall Armyworm",
+      "local_name": "फॉल आर्मीवर्म (मक्का इल्ली)",
+      "scientific_name": "Spodoptera frugiperda"
+    },
+    {
+      "id": 8,
+      "dataset_label": "Chilli___Chilli_Thrips",
+      "crop": "Chilli",
+      "pest": "Chilli Thrips",
+      "local_name": "मिर्च का थ्रिप्स (मरोड़िया कीट)",
+      "scientific_name": "Scirtothrips dorsalis"
+    },
+    {
+      "id": 9,
+      "dataset_label": "Brinjal___Shoot_and_Fruit_Borer",
+      "crop": "Brinjal",
+      "pest": "Brinjal Shoot and Fruit Borer",
+      "local_name": "बैंगन तना एवं फल छेदक",
+      "scientific_name": "Leucinodes orbonalis"
+    },
+    {
+      "id": 10,
+      "dataset_label": "Mustard___Mustard_Aphid",
+      "crop": "Mustard",
+      "pest": "Mustard Aphid",
+      "local_name": "सरसों का चेपा या माहू",
+      "scientific_name": "Lipaphis erysimi"
+    },
+    {
+      "id": 11,
+      "dataset_label": "Soybean___Soybean_Girdle_Beetle",
+      "crop": "Soybean",
+      "pest": "Soybean Girdle Beetle",
+      "local_name": "गर्डल बीटल (चक्र भृंग)",
+      "scientific_name": "Oberea brevis"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "model": "squeezenet1_1",
+  "image_size": 128,
+  "feature_size": 512,
+  "num_classes": 12,
+  "classes": [
+    "00_Tomato_Fruit_Borer",
+    "01_Tomato_Whitefly",
+    "02_Rice_Yellow_Stem_Borer",
+    "03_Rice_Brown_Planthopper",
+    "04_Wheat_Aphid",
+    "05_Cotton_Pink_Bollworm",
+    "06_Cotton_American_Bollworm",
+    "07_Maize_Fall_Armyworm",
+    "08_Chilli_Thrips",
+    "09_Brinjal_Shoot_and_Fruit_Borer",
+    "10_Mustard_Aphid",
+    "11_Soybean_Girdle_Beetle"
+  ],
+  "best_validation_accuracy": 0.9416
+}
