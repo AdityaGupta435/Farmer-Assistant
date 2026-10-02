@@ -33,25 +33,25 @@ const FeatureSection = () => {
 
           fertilizer: "उर्वरक सलाह",
           fertilizerText:
-            "फसल और मिट्टी के अनुसार उर्वरक के बेहतर उपयोग की जानकारी।",
+            "फसल और मिट्टी के अनुसार संतुलित खाद और पोषक तत्वों की जानकारी।",
 
           irrigation: "सिंचाई सलाह",
           irrigationText:
-            "फसल और मौसम की स्थिति के आधार पर सिंचाई की सलाह।",
+            "फसल और मौसम की स्थिति के आधार पर पानी का सही समय और मात्रा।",
 
           weather: "मौसम सलाह",
           weatherText:
-            "मौसम की जानकारी के आधार पर खेती के काम की बेहतर योजना।",
+            "स्थानीय मौसम पूर्वानुमान के अनुसार खेती के कामों की बेहतर योजना।",
 
           disease: "रोग पहचान",
           diseaseText:
-            "पत्तियों की तस्वीर से संभावित फसल रोग की पहचान में सहायता।",
+            "पत्तियों की तस्वीर खींचकर संभावित फसल रोग और तुरंत उपचार पाएं।",
 
           schemes: "सरकारी योजनाएँ",
           schemesText:
-            "किसानों के लिए उपलब्ध सरकारी योजनाओं और पात्रता की जानकारी।",
+            "PM-किसान, फसल बीमा व अन्य योजनाओं की पात्रता और आवेदन गाइड।",
 
-          explore: "जानें",
+          explore: "विस्तार से देखें",
           viewAll: "सभी सुविधाएँ देखें",
         }
       : {
@@ -60,33 +60,33 @@ const FeatureSection = () => {
           accent: "needs, in one place.",
 
           description:
-            "From crop selection to disease detection and government schemes — practical support for everyday farming decisions.",
+            "From crop selection to disease diagnosis and government subsidies — practical support for everyday farming decisions.",
 
-          crop: "Crop advice",
+          crop: "Crop Advice",
           cropText:
-            "Better crop choices based on your soil, weather and farm conditions.",
+            "Scientific crop recommendations based on your soil, season and local climate.",
 
-          fertilizer: "Fertilizer advice",
+          fertilizer: "Fertilizer Guidance",
           fertilizerText:
-            "Understand better fertilizer use based on your crop and soil.",
+            "Balanced NPK and micronutrient dosage tailored to your crop and soil type.",
 
-          irrigation: "Irrigation",
+          irrigation: "Irrigation Advisory",
           irrigationText:
-            "Make irrigation decisions using crop and weather conditions.",
+            "Timely watering schedules based on soil moisture and live weather forecast.",
 
-          weather: "Weather",
+          weather: "Weather Forecast",
           weatherText:
-            "Plan important farm activities around current weather conditions.",
+            "Hyper-local weather insights to plan spraying, harvesting and field work.",
 
-          disease: "Disease detection",
+          disease: "AI Disease Detection",
           diseaseText:
-            "Get help identifying possible crop diseases from leaf images.",
+            "Snap a leaf photo to diagnose crop diseases and get organic/chemical cures.",
 
-          schemes: "Government schemes",
+          schemes: "Government Schemes",
           schemesText:
-            "Discover government schemes and understand farmer eligibility.",
+            "Explore PM-Kisan, PMFBY, KCC loans and subsidies you are eligible for.",
 
-          explore: "Explore",
+          explore: "Explore tool",
           viewAll: "Explore all features",
         };
 
@@ -96,73 +96,66 @@ const FeatureSection = () => {
       icon: Sprout,
       title: text.crop,
       description: text.cropText,
-      route: "/dashboard",
-
-      // Unsplash agriculture / crop image
+      route: "/crop-advice",
       image:
-        "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=85",
+      badge: language === "hi" ? "150+ फसलें" : "150+ Crops",
     },
-
     {
       number: "02",
       icon: FlaskConical,
       title: text.fertilizer,
       description: text.fertilizerText,
-      route: "/dashboard",
-
+      route: "/fertilizer",
       image:
-        "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=85",
+      badge: language === "hi" ? "सटीक मात्रा" : "Custom Dosage",
     },
-
     {
       number: "03",
       icon: Droplets,
       title: text.irrigation,
       description: text.irrigationText,
-      route: "/dashboard",
-
+      route: "/irrigation",
       image:
-        "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=800&q=85",
+      badge: language === "hi" ? "पानी बचत" : "Water Saver",
     },
-
     {
       number: "04",
       icon: CloudSun,
       title: text.weather,
       description: text.weatherText,
-      route: "/weather-test",
-
+      route: "/weather",
       image:
-        "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=800&q=85",
+      badge: language === "hi" ? "लाइव मौसम" : "Live Weather",
     },
-
     {
       number: "05",
       icon: ScanSearch,
       title: text.disease,
       description: text.diseaseText,
       route: "/disease-detection",
-
       image:
-        "https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=1400&q=88",
+        "https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=800&q=85",
+      badge: language === "hi" ? "फोटो से पहचान" : "Photo AI",
     },
-
     {
       number: "06",
       icon: Landmark,
       title: text.schemes,
       description: text.schemesText,
       route: "/government-schemes",
-
       image:
-        "https://plus.unsplash.com/premium_photo-1682092112837-3dcf3e85ea6c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=800&q=85",
+      badge: language === "hi" ? "सरकारी लाभ" : "Govt Subsidies",
     },
   ];
 
   return (
     <section className="home-features-section" id="home-features">
       <div className="home-features-inner">
-
         {/* Heading */}
         <div className="home-features-heading">
           <div>
@@ -180,50 +173,52 @@ const FeatureSection = () => {
           <p>{text.description}</p>
         </div>
 
-        {/* Image Feature Grid */}
+        {/* Feature Grid with Vivid Photography */}
         <div className="home-feature-layout">
           {features.map((feature, index) => {
             const Icon = feature.icon;
 
             return (
-              <button
-                type="button"
+              <div
                 key={feature.title}
-                className={`home-feature-card ${
-                  index === 0 ? "large" : ""
-                }`}
+                className={`home-feature-card ${index === 0 ? "large" : ""}`}
                 onClick={() => navigate(feature.route)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") navigate(feature.route);
+                }}
               >
-                {/* Image */}
-                <img
-                  className="home-feature-image"
-                  src={feature.image}
-                  alt={feature.title}
-                  loading={index === 0 ? "eager" : "lazy"}
-                />
+                {/* Photo Top Container */}
+                <div className="home-feature-media">
+                  <img
+                    className="home-feature-image"
+                    src={feature.image}
+                    alt={feature.title}
+                    loading={index === 0 ? "eager" : "lazy"}
+                  />
+                  <div className="home-feature-media-overlay" />
 
-                {/* Overlay */}
-                <div className="home-feature-overlay" />
+                  {/* Number & Badge on Photo */}
+                  <div className="home-feature-media-top">
+                    <span className="home-feature-number">{feature.number}</span>
+                    <span className="home-feature-badge-pill">{feature.badge}</span>
+                  </div>
 
-                {/* Top */}
-                <div className="home-feature-card-top">
-                  <span className="home-feature-number">
-                    {feature.number}
-                  </span>
-
-                  <span className="home-feature-arrow">
-                    <ArrowUpRight size={18} />
-                  </span>
+                  {/* Icon floating on photo corner */}
+                  <div className="home-feature-icon-badge">
+                    <Icon size={20} strokeWidth={2} />
+                  </div>
                 </div>
 
-                {/* Icon */}
-                <div className="home-feature-icon">
-                  <Icon size={21} strokeWidth={1.9} />
-                </div>
-
-                {/* Content */}
+                {/* Card Content Body */}
                 <div className="home-feature-content">
-                  <h3>{feature.title}</h3>
+                  <div className="home-feature-title-row">
+                    <h3>{feature.title}</h3>
+                    <span className="home-feature-arrow">
+                      <ArrowUpRight size={17} />
+                    </span>
+                  </div>
 
                   <p>{feature.description}</p>
 
@@ -232,7 +227,7 @@ const FeatureSection = () => {
                     <ArrowUpRight size={14} />
                   </span>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -241,14 +236,11 @@ const FeatureSection = () => {
         <div className="home-features-bottom">
           <span>
             {language === "hi"
-              ? "एक ही जगह से अपनी खेती को बेहतर समझें"
-              : "Understand your farm better from one place"}
+              ? "एक ही जगह से अपनी पूरी खेती का प्रबंधन करें"
+              : "Manage and optimize your entire farm from one place"}
           </span>
 
-          <button
-            type="button"
-            onClick={() => navigate("/dashboard")}
-          >
+          <button type="button" onClick={() => navigate("/dashboard")}>
             {text.viewAll}
             <ArrowUpRight size={17} />
           </button>

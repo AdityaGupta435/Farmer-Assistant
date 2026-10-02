@@ -140,7 +140,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 380px;
+  max-width: 390px;
   padding: 22px 18px 24px;
   background: #ffffff;
   border: 2px solid #eadece;
@@ -242,29 +242,58 @@
   font-weight: 600;
 }
 
-/* Advice Mini Card */
+/* Advice Mini Card with Real Crop Photo */
 
 .home-product-advice-card {
-  padding: 16px;
+  padding: 14px;
   border-radius: 18px;
   background: #faf6f0;
   border: 1px solid #ebdccb;
   margin-bottom: 14px;
 }
 
+.home-product-crop-media {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid #eedecb;
+}
+
+.phone-crop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.crop-photo-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  background: rgba(35, 24, 18, 0.75);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+}
+
 .home-product-advice-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .home-product-advice-icon {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fdeee7;
   color: #c2522e;
   flex-shrink: 0;
@@ -277,21 +306,15 @@
   display: block;
 }
 
-.home-product-advice-title small {
-  color: #8c786a;
-  font-size: 10px;
-  font-weight: 600;
-}
-
 .home-product-advice-card p {
   margin: 0;
   color: #635448;
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: 11.5px;
+  line-height: 1.5;
   font-weight: 500;
 }
 
-/* Mini Grid */
+/* Mini Grid with Photo Thumbnails */
 
 .home-product-mini-grid {
   display: grid;
@@ -300,20 +323,35 @@
   margin-bottom: 18px;
 }
 
-.home-product-mini-grid > div {
-  padding: 12px;
+.mini-photo-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 8px 10px;
   background: #ffffff;
   border: 1px solid #e8ded0;
   border-radius: 14px;
+}
+
+.mini-grid-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #eedecb;
+}
+
+.mini-photo-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   color: #231812;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
-.home-product-mini-grid svg {
+.mini-photo-info svg {
   color: #c2522e;
 }
 
@@ -354,16 +392,15 @@
 }
 
 .home-product-feature {
-  padding: 20px 24px;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   background: #fcfaf6;
   border: 1.5px solid #ebdccb;
   border-radius: 20px;
   cursor: pointer;
   transition: all 220ms ease;
-  position: relative;
 }
 
 .home-product-feature:hover {
@@ -379,21 +416,22 @@
   box-shadow: 0 8px 24px rgba(194, 82, 46, 0.08);
 }
 
-.home-product-feature-number {
-  color: #c2522e;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  opacity: 0.75;
+.home-feature-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid #ebdccb;
 }
 
 .home-product-feature-icon {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fdeee7;
   color: #c2522e;
   border: 1px solid rgba(194, 82, 46, 0.18);
@@ -404,24 +442,27 @@
   transform: scale(1.08);
 }
 
-.home-product-feature h3 {
-  margin: 0 0 4px;
+.home-product-feature-text {
+  flex: 1;
+}
+
+.home-product-feature-text h3 {
+  margin: 0 0 3px;
   color: #231812;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-.home-product-feature p {
+.home-product-feature-text p {
   margin: 0;
   color: #6d5d51;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
   font-weight: 500;
 }
 
 .home-product-feature-arrow {
-  margin-left: auto;
   color: #b5a496;
   transition: transform 180ms ease, color 180ms ease;
   flex-shrink: 0;

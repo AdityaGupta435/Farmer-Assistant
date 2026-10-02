@@ -87,6 +87,15 @@ const TrustSection = () => {
           </span>
 
           <p>{text.intro}</p>
+
+          <div className="trust-farmer-badge">
+            <div className="trust-avatars">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&h=80&q=80" alt="Farmer" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&h=80&q=80" alt="Farmer" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=80&h=80&q=80" alt="Farmer" loading="lazy" />
+            </div>
+            <span>{language === "hi" ? "10,000+ किसान समुदाय" : "10,000+ Farmer Community"}</span>
+          </div>
         </div>
 
         <div className="home-trust-grid">

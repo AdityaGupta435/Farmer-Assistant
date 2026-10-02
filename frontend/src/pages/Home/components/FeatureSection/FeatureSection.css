@@ -1,7 +1,6 @@
 /* =========================================================
    FEATURE SECTION — Ultra-Premium Warm & Light Theme
-   Exclusively light, warm cream, wheat & terracotta palette.
-   Zero dark backgrounds, zero dark themes.
+   High-definition agricultural photography cards.
    ========================================================= */
 
 .home-features-section {
@@ -73,7 +72,7 @@
 }
 
 /* =========================================================
-   LAYOUT & CARDS (Bento Grid)
+   FEATURE CARDS GRID
    ========================================================= */
 
 .home-feature-layout {
@@ -84,32 +83,25 @@
 
 .home-feature-card {
   position: relative;
-  min-height: 400px;
-  padding: 30px;
   overflow: hidden;
-
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-
   border: 1.5px solid #ebdccb;
-  border-radius: 26px;
+  border-radius: 24px;
   background: #ffffff;
-
   cursor: pointer;
-  text-align: left;
-
   box-shadow:
-    0 12px 32px rgba(68, 44, 25, 0.05),
+    0 12px 30px rgba(68, 44, 25, 0.05),
     0 2px 8px rgba(68, 44, 25, 0.02);
-
   transition:
     transform 280ms ease,
     border-color 280ms ease,
     box-shadow 280ms ease;
+  outline: none;
 }
 
-.home-feature-card:hover {
+.home-feature-card:hover,
+.home-feature-card:focus-visible {
   transform: translateY(-4px);
   border-color: #c2522e;
   box-shadow:
@@ -121,72 +113,139 @@
   grid-column: span 2;
 }
 
-/* Image with Warm Luminous Wash */
+/* Photo Media Container */
+
+.home-feature-media {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #f4ece0;
+}
+
+.home-feature-card.large .home-feature-media {
+  height: 250px;
+}
 
 .home-feature-image {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
+  filter: saturate(1.1) brightness(1.02);
   transition: transform 600ms ease;
-  z-index: 0;
-  opacity: 0.35;
-  filter: saturate(1.1) brightness(1.05);
+  display: block;
 }
 
 .home-feature-card:hover .home-feature-image {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
-/* 100% Light Sunlit Gradient Overlay */
-
-.home-feature-overlay {
+.home-feature-media-overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(255, 253, 249, 0.5) 0%,
-    rgba(253, 248, 240, 0.85) 45%,
-    rgba(251, 245, 235, 0.98) 100%
+    rgba(35, 24, 18, 0.02) 0%,
+    rgba(35, 24, 18, 0.35) 100%
   );
   pointer-events: none;
 }
 
-/* Card Top Elements */
+/* Floating Badges on Photo */
 
-.home-feature-card-top {
-  position: relative;
-  z-index: 2;
+.home-feature-media-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  z-index: 2;
 }
 
 .home-feature-number {
   padding: 4px 10px;
-  background: #ffffff;
-  border: 1px solid #ebdccb;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 214, 196, 0.8);
   border-radius: 999px;
   color: #c2522e;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.05em;
-  box-shadow: 0 2px 6px rgba(68, 44, 25, 0.06);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.home-feature-badge-pill {
+  padding: 4px 10px;
+  background: rgba(35, 24, 18, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.home-feature-icon-badge {
+  position: absolute;
+  bottom: -20px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #ebdccb;
+  color: #c2522e;
+  box-shadow: 0 4px 14px rgba(68, 44, 25, 0.1);
+  z-index: 3;
+  transition: transform 220ms ease;
+}
+
+.home-feature-card:hover .home-feature-icon-badge {
+  transform: scale(1.08);
+  background: #fdeee7;
+}
+
+/* Card Content Body */
+
+.home-feature-content {
+  padding: 30px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #ffffff;
+}
+
+.home-feature-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.home-feature-content h3 {
+  margin: 0;
+  color: #231812;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
 .home-feature-arrow {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #ffffff;
+  background: #fcf8f2;
   border: 1px solid #ebdccb;
-  color: #6d5b4e;
-  box-shadow: 0 2px 6px rgba(68, 44, 25, 0.06);
-  transition: all 220ms ease;
+  color: #8c786a;
+  transition: all 180ms ease;
 }
 
 .home-feature-card:hover .home-feature-arrow {
@@ -196,50 +255,13 @@
   transform: translate(2px, -2px);
 }
 
-/* Feature Icon */
-
-.home-feature-icon {
-  position: relative;
-  z-index: 2;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1.5px solid #ead9c6;
-  color: #c2522e;
-  box-shadow: 0 4px 12px rgba(68, 44, 25, 0.06);
-  margin: 40px 0 16px;
-  transition: transform 220ms ease;
-}
-
-.home-feature-card:hover .home-feature-icon {
-  transform: scale(1.08);
-}
-
-/* Content Area */
-
-.home-feature-content {
-  position: relative;
-  z-index: 2;
-}
-
-.home-feature-content h3 {
-  margin: 0 0 8px;
-  color: #231812;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
 .home-feature-content p {
   margin: 0 0 16px;
   color: #5c4e43;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.65;
   font-weight: 500;
-  max-width: 480px;
+  flex: 1;
 }
 
 .home-feature-explore {
@@ -250,6 +272,7 @@
   font-size: 13px;
   font-weight: 700;
   transition: gap 180ms ease;
+  width: fit-content;
 }
 
 .home-feature-card:hover .home-feature-explore {
@@ -324,6 +347,10 @@
 
   .home-feature-card.large {
     grid-column: span 1;
+  }
+
+  .home-feature-card.large .home-feature-media {
+    height: 200px;
   }
 
   .home-features-bottom {

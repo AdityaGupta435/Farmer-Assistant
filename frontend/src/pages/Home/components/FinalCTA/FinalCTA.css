@@ -1,7 +1,6 @@
 /* =========================================================
    FINAL CTA SECTION — Ultra-Premium Warm & Light Theme
    Exclusively light, warm cream, wheat & terracotta palette.
-   Zero dark backgrounds, zero dark themes.
    ========================================================= */
 
 .final-cta-section {
@@ -22,11 +21,11 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1fr 0.8fr;
+  grid-template-columns: 1fr 0.85fr;
   align-items: center;
-  gap: 80px;
+  gap: 70px;
 
-  padding: 70px 80px;
+  padding: 60px 70px;
   overflow: hidden;
 
   border-radius: 36px;
@@ -187,60 +186,47 @@
 
 .final-cta-visual {
   position: relative;
-  height: 380px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.final-cta-circle {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.final-circle-one {
-  width: 320px;
-  height: 320px;
-  border: 1.5px dashed rgba(194, 82, 46, 0.22);
-}
-
-.final-circle-two {
-  width: 240px;
-  height: 240px;
-  border: 1.5px solid rgba(226, 185, 128, 0.35);
-  background: radial-gradient(circle, rgba(253, 245, 235, 0.8) 0%, rgba(247, 230, 208, 0.4) 100%);
-}
-
-.final-cta-main-icon {
+.final-cta-photo-frame {
   position: relative;
-  z-index: 2;
-  width: 90px;
-  height: 90px;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  max-width: 440px;
+  height: 380px;
   border-radius: 28px;
-  background: #ffffff;
+  overflow: hidden;
   border: 2px solid #ead5bd;
-  color: #c2522e;
-  box-shadow: 0 14px 34px rgba(68, 44, 25, 0.08);
+  box-shadow:
+    0 24px 60px rgba(68, 44, 25, 0.12),
+    0 4px 16px rgba(68, 44, 25, 0.04);
 }
 
-.final-cta-leaf {
+.final-cta-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.1) brightness(1.03);
+  transition: transform 600ms ease;
+}
+
+.final-cta-photo-frame:hover .final-cta-photo {
+  transform: scale(1.04);
+}
+
+.final-cta-photo-overlay {
   position: absolute;
-  z-index: 1;
-  color: #c2522e;
-  opacity: 0.7;
-}
-
-.final-leaf-one {
-  top: 40px;
-  right: 50px;
-}
-
-.final-leaf-two {
-  bottom: 50px;
-  left: 60px;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.05) 0%,
+    rgba(247, 230, 208, 0.35) 60%,
+    rgba(240, 218, 190, 0.7) 100%
+  );
+  pointer-events: none;
 }
 
 /* Floating Badges */
@@ -251,14 +237,21 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  background: #ffffff;
+  padding: 9px 16px;
+  background: rgba(255, 253, 249, 0.94);
   border: 1.5px solid #ebdccb;
   border-radius: 999px;
   color: #231812;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
-  box-shadow: 0 10px 26px rgba(68, 44, 25, 0.08);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(68, 44, 25, 0.12);
+  animation: floatCTA 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatCTA {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-4px); }
 }
 
 .final-cta-floating svg {
@@ -266,18 +259,19 @@
 }
 
 .final-floating-one {
-  top: 60px;
+  top: 24px;
   left: 20px;
 }
 
 .final-floating-two {
-  bottom: 60px;
+  bottom: 24px;
   right: 20px;
 }
 
 .final-cta-badge {
   position: absolute;
-  bottom: 15px;
+  top: 24px;
+  right: 20px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -290,13 +284,11 @@
   font-weight: 800;
   letter-spacing: 0.05em;
   z-index: 3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.final-cta-badge span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c2522e;
+.final-cta-badge svg {
+  color: #c2522e;
 }
 
 /* Responsive */
@@ -304,23 +296,23 @@
 @media (max-width: 1080px) {
   .final-cta-container {
     grid-template-columns: 1fr;
-    padding: 50px 40px;
+    padding: 50px 36px;
     gap: 40px;
   }
 
-  .final-cta-visual {
+  .final-cta-photo-frame {
     height: 300px;
   }
 }
 
 @media (max-width: 600px) {
   .final-cta-container {
-    padding: 40px 24px;
+    padding: 36px 20px;
     border-radius: 28px;
   }
 
   .final-cta-content h2 {
-    font-size: clamp(38px, 10vw, 50px);
+    font-size: clamp(36px, 10vw, 48px);
   }
 
   .final-cta-points {
@@ -332,5 +324,9 @@
   .final-cta-primary {
     width: 100%;
     justify-content: center;
+  }
+
+  .final-cta-photo-frame {
+    height: 240px;
   }
 }

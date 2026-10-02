@@ -1,7 +1,6 @@
 import {
   ArrowUpRight,
   Check,
-  Cloud,
   CloudOff,
   Database,
   Download,
@@ -39,16 +38,16 @@ const OfflineSection = () => {
 
           pwa: "ऐप जैसा अनुभव",
           pwaText:
-            "PWA के कारण किसान इसे अपने मोबाइल पर ऐप की तरह इस्तेमाल कर सकते हैं।",
+            "PWA के कारण किसान इसे अपने मोबाइल पर ऐप की तरह इंस्टॉल कर इस्तेमाल कर सकते हैं।",
 
           download: "ऐप इंस्टॉल करें",
           secure: "आपका डेटा आपके नियंत्रण में",
           ready: "OFFLINE READY",
 
           features: [
-            "महत्वपूर्ण जानकारी ऑफलाइन",
-            "तेज़ और कम डेटा उपयोग",
-            "कमज़ोर नेटवर्क के लिए बनाया गया",
+            "महत्वपूर्ण जानकारी ऑफलाइन उपलब्ध",
+            "तेज़ और शून्य इंटरनेट डेटा खर्च",
+            "दूरदराज़ और कमजोर नेटवर्क वाले खेतों के लिए",
           ],
         }
       : {
@@ -56,7 +55,7 @@ const OfflineSection = () => {
           title: "When internet goes,",
           accent: "your work doesn't.",
           description:
-            "Kisan Sahayak is designed so important information and selected features remain available even with weak or no internet connectivity.",
+            "Kisan Sahayak is designed so important information and selected features remain available even with weak or zero internet connectivity.",
 
           online: "Online",
           offline: "Offline",
@@ -72,27 +71,24 @@ const OfflineSection = () => {
 
           pwa: "App-like experience",
           pwaText:
-            "With PWA support, farmers can use the assistant like an app on their phone.",
+            "With PWA support, farmers can install and use the assistant like an app on their phone.",
 
           download: "Install the app",
           secure: "Your data stays under your control",
           ready: "OFFLINE READY",
 
           features: [
-            "Important information offline",
-            "Fast with lower data usage",
-            "Designed for weak connectivity",
+            "Critical farming advice works offline",
+            "Fast with zero data consumption",
+            "Tailored for remote and weak-signal farmland",
           ],
         };
 
   return (
     <section className="offline-section" id="home-offline">
       <div className="offline-container">
-
         {/* HEADER */}
-
         <div className="offline-header">
-
           <div>
             <div className="offline-eyebrow">
               <span />
@@ -106,19 +102,29 @@ const OfflineSection = () => {
           </div>
 
           <p>{text.description}</p>
-
         </div>
 
         {/* MAIN VISUAL */}
-
         <div className="offline-main">
-
           <div className="offline-visual">
-
             <div className="offline-visual-glow" />
 
-            <div className="offline-device">
+            {/* Remote field photography card */}
+            <div className="offline-photo-card">
+              <img
+                src="https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=700&q=80"
+                alt="Farmer in rural field using phone"
+                className="offline-farmer-photo"
+                loading="lazy"
+              />
+              <div className="offline-photo-overlay" />
+              <div className="offline-photo-tag">
+                <span>🌾 दूरदराज़ खेतों में भी सक्रिय</span>
+              </div>
+            </div>
 
+            {/* Layered Device Mockup */}
+            <div className="offline-device">
               <div className="offline-device-top">
                 <span />
                 <span />
@@ -126,9 +132,7 @@ const OfflineSection = () => {
               </div>
 
               <div className="offline-device-screen">
-
                 <div className="offline-status">
-
                   <div className="offline-status-icon">
                     <CloudOff size={18} />
                   </div>
@@ -137,13 +141,11 @@ const OfflineSection = () => {
                     <strong>{text.offline}</strong>
                     <span>{text.ready}</span>
                   </div>
-
                 </div>
 
                 <div className="offline-screen-divider" />
 
                 <div className="offline-data-row">
-
                   <div className="offline-data-icon">
                     <Leaf size={17} />
                   </div>
@@ -154,11 +156,9 @@ const OfflineSection = () => {
                   </div>
 
                   <Check size={16} />
-
                 </div>
 
                 <div className="offline-data-row">
-
                   <div className="offline-data-icon">
                     <RefreshCw size={17} />
                   </div>
@@ -169,11 +169,9 @@ const OfflineSection = () => {
                   </div>
 
                   <Check size={16} />
-
                 </div>
 
                 <div className="offline-network">
-
                   <div className="offline-network-line">
                     <div className="offline-network-dot" />
                     <span />
@@ -184,29 +182,23 @@ const OfflineSection = () => {
                     <span>{text.offline}</span>
                     <span>{text.online}</span>
                   </div>
-
                 </div>
-
               </div>
-
             </div>
 
             <div className="offline-floating offline-floating-left">
-              <CloudOff size={17} />
+              <CloudOff size={16} />
               <span>{text.offline}</span>
             </div>
 
             <div className="offline-floating offline-floating-right">
-              <Wifi size={17} />
+              <Wifi size={16} />
               <span>{text.online}</span>
             </div>
-
           </div>
 
           {/* CONTENT */}
-
           <div className="offline-content">
-
             <div className="offline-content-top">
               <div className="offline-content-icon">
                 <Database size={21} />
@@ -220,7 +212,6 @@ const OfflineSection = () => {
             <p>{text.pwaText}</p>
 
             <div className="offline-feature-list">
-
               {text.features.map((feature) => (
                 <div className="offline-feature" key={feature}>
                   <span>
@@ -229,7 +220,6 @@ const OfflineSection = () => {
                   {feature}
                 </div>
               ))}
-
             </div>
 
             <a href="/login" className="offline-cta">
@@ -237,11 +227,8 @@ const OfflineSection = () => {
               {text.download}
               <ArrowUpRight size={16} />
             </a>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

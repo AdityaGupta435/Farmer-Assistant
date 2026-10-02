@@ -115,8 +115,9 @@ const AssistantSection = () => {
 
           <div className="assistant-image">
             <img
-              src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1500&q=90"
-              alt="Farmer working in agricultural field"
+              src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1200&q=85"
+              alt="Farmer inspecting healthy crops in sunlit field"
+              loading="lazy"
             />
 
             <div className="assistant-image-gradient" />

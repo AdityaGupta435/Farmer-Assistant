@@ -46,6 +46,39 @@
   letter-spacing: -0.02em;
 }
 
+.trust-farmer-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.trust-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.trust-avatars img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+  margin-left: -6px;
+  box-shadow: 0 1px 4px rgba(68, 44, 25, 0.15);
+}
+
+.trust-avatars img:first-child {
+  margin-left: 0;
+}
+
+.trust-farmer-badge span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #c2522e;
+  letter-spacing: -0.01em;
+}
+
 /* Grid */
 
 .home-trust-grid {

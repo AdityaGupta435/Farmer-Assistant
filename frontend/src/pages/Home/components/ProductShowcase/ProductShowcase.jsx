@@ -78,21 +78,29 @@ const ProductShowcase = () => {
       icon: Sprout,
       title: text.crop,
       description: text.cropText,
+      thumbnail:
+        "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=160&h=160&q=80",
     },
     {
       icon: CloudSun,
       title: text.weather,
       description: text.weatherText,
+      thumbnail:
+        "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=160&h=160&q=80",
     },
     {
       icon: ScanSearch,
       title: text.disease,
       description: text.diseaseText,
+      thumbnail:
+        "https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=160&h=160&q=80",
     },
     {
       icon: Droplets,
       title: text.irrigation,
       description: text.irrigationText,
+      thumbnail:
+        "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=160&h=160&q=80",
     },
   ];
 
@@ -115,10 +123,10 @@ const ProductShowcase = () => {
             <p>{text.description}</p>
           </div>
 
-          <button type="button" className="home-product-link">
+          <a href="/login" className="home-product-link">
             <span>{text.open}</span>
             <ArrowUpRight size={17} />
-          </button>
+          </a>
         </div>
 
         {/* Showcase */}
@@ -138,7 +146,6 @@ const ProductShowcase = () => {
                   <small>
                     {language === "hi" ? "नमस्ते किसान" : "Hello farmer"}
                   </small>
-
                   <strong>{text.preview}</strong>
                 </div>
 
@@ -147,47 +154,70 @@ const ProductShowcase = () => {
                 </div>
               </div>
 
+              {/* Weather Mini Card */}
               <div className="home-product-weather-card">
                 <div>
                   <span>
                     <CloudSun size={17} />
                     {language === "hi" ? "आज का मौसम" : "Today's weather"}
                   </span>
-
                   <strong>28°</strong>
                 </div>
-
                 <small>
-                  {language === "hi"
-                    ? "आंशिक बादल"
-                    : "Partly cloudy"}
+                  {language === "hi" ? "आंशिक बादल • 45% नमी" : "Partly cloudy • 45% Humidity"}
                 </small>
               </div>
 
+              {/* Advice Card with Real Crop Photo */}
               <div className="home-product-advice-card">
+                <div className="home-product-crop-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=500&q=80"
+                    alt="Healthy soybean crop"
+                    className="phone-crop-img"
+                    loading="lazy"
+                  />
+                  <span className="crop-photo-tag">
+                    {text.cropName} • {text.season}
+                  </span>
+                </div>
+
                 <div className="home-product-advice-title">
                   <span className="home-product-advice-icon">
                     <Sprout size={15} />
                   </span>
-
                   <div>
                     <strong>{text.advice}</strong>
-                    <small>{text.cropName} · {text.season}</small>
                   </div>
                 </div>
 
                 <p>{text.adviceText}</p>
               </div>
 
+              {/* Mini Features Grid with Photos */}
               <div className="home-product-mini-grid">
-                <div>
-                  <Droplets size={15} />
-                  <span>{text.irrigation}</span>
+                <div className="mini-photo-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&w=150&h=150&q=80"
+                    alt="Irrigation"
+                    className="mini-grid-thumb"
+                  />
+                  <div className="mini-photo-info">
+                    <Droplets size={13} />
+                    <span>{text.irrigation}</span>
+                  </div>
                 </div>
 
-                <div>
-                  <ScanSearch size={15} />
-                  <span>{text.disease}</span>
+                <div className="mini-photo-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=150&h=150&q=80"
+                    alt="Disease scan"
+                    className="mini-grid-thumb"
+                  />
+                  <div className="mini-photo-info">
+                    <ScanSearch size={13} />
+                    <span>{text.disease}</span>
+                  </div>
                 </div>
               </div>
 
@@ -195,11 +225,9 @@ const ProductShowcase = () => {
                 <span className="active">
                   <Sprout size={14} />
                 </span>
-
                 <span>
                   <CloudSun size={14} />
                 </span>
-
                 <span>
                   <ScanSearch size={14} />
                 </span>
@@ -207,7 +235,7 @@ const ProductShowcase = () => {
             </div>
           </div>
 
-          {/* Feature list */}
+          {/* Feature list with photographic thumbnails */}
           <div className="home-product-features">
             {features.map((feature, index) => {
               const Icon = feature.icon;
@@ -219,15 +247,18 @@ const ProductShowcase = () => {
                   }`}
                   key={feature.title}
                 >
-                  <span className="home-product-feature-number">
-                    0{index + 1}
-                  </span>
+                  <img
+                    src={feature.thumbnail}
+                    alt={feature.title}
+                    className="home-feature-thumb"
+                    loading="lazy"
+                  />
 
                   <div className="home-product-feature-icon">
-                    <Icon size={21} strokeWidth={1.8} />
+                    <Icon size={20} strokeWidth={1.9} />
                   </div>
 
-                  <div>
+                  <div className="home-product-feature-text">
                     <h3>{feature.title}</h3>
                     <p>{feature.description}</p>
                   </div>
