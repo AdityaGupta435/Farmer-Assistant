@@ -228,23 +228,19 @@ function DiseaseDetection() {
 
     try {
       const formData = new FormData();
-
       formData.append("image", selectedImage);
 
-      const response = await fetch(
-        "http://localhost:5000/api/diseases/predict",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+      const BASE_URL = import.meta.env.DEV ? "http://localhost:5000" : "";
+      const response = await fetch(`${BASE_URL}/api/diseases/predict`, {
+        method: "POST",
+        body: formData,
+      });
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
         throw new Error(
-          data.message ||
-            "Disease prediction failed."
+          data.message || "Disease prediction failed."
         );
       }
 

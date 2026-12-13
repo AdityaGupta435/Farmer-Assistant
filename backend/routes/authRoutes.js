@@ -2,7 +2,8 @@ const express = require("express");
 
 const {
     registerUser,
-    loginUser
+    loginUser,
+    changePassword,
 } = require("../controllers/authController");
 
 const {
@@ -42,5 +43,7 @@ router.get(
 
     }
 );
+
+router.put("/change-password", protect, changePassword);
 
 module.exports = router;

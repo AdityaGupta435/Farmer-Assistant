@@ -1,4 +1,5 @@
 const dns = require("dns");
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -15,7 +16,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -63,16 +64,28 @@ app.use("/api/chatbot", chatbotRoutes);
 
 
 
-// Test route
-app.get("/", (req, res) => {
-    res.json({
-        success: true,
-        message: "Offline Farmer Assistant API is running"
-    });
+// Health check route
+app.get("/api/health", (req, res) => {
+  res.json({
+    success: true,
+    message: "Offline Farmer Assistant API is running",
+  });
+});
+
+// Serve React Frontend Build (Production)
+const frontendDistPath = path.join(__dirname, "../frontend/dist");
+app.use(express.static(frontendDistPath));
+
+// SPA fallback (Express 4 aur 5 dono mein safely chalega)
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api")) {
+    return next();
+  }
+  res.sendFile(path.join(frontendDistPath, "index.html"));
 });
 
 connectDB();
 
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });

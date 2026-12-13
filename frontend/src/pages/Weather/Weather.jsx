@@ -1,44 +1,103 @@
-import { CloudSun, Wind, Droplets, Thermometer, Eye, RefreshCw } from "lucide-react";
+import { useEffect, useState, useCallback } from "react";
+import { Wind, Droplets, Thermometer, CloudRain, RefreshCw } from "lucide-react";
 
 import AppLayout from "../../components/layout/AppLayout";
 import { useLanguage } from "../../context/LanguageContext";
+import { getAuthSession } from "../../services/storage/authStorage";
+import useDashboardData from "../../hooks/useDashboardData";
+import { getFarmerWeather } from "../../services/api/api";
 import "../stub-page.css";
 
-/* =====================================================
-   MOCK WEATHER CARDS DATA
-===================================================== */
-
-const FORECAST_DAYS = [
-  { day: "Mon",  dayHi: "सोम",  icon: "☀️", high: 34, low: 22 },
-  { day: "Tue",  dayHi: "मंगल", icon: "🌤️", high: 32, low: 21 },
-  { day: "Wed",  dayHi: "बुध",  icon: "⛅", high: 30, low: 20 },
-  { day: "Thu",  dayHi: "गुरु", icon: "🌧️", high: 27, low: 19 },
-  { day: "Fri",  dayHi: "शुक्र", icon: "🌦️", high: 29, low: 20 },
-];
-
-
-/* =====================================================
-   WEATHER PAGE
-===================================================== */
+const DAY_NAMES = {
+  en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  hi: ["रवि", "सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि"],
+};
 
 function Weather() {
   const { language } = useLanguage();
   const isHindi = language === "hi";
+  const authSession = getAuthSession();
+  const farmerId = authSession?.user?.id;
 
-  const pageTitle = isHindi ? "मौसम सलाह" : "Weather Advisory";
+  const { selectedFarm } = useDashboardData({ farmerId, language });
+
+  const [weatherData, setWeatherData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const lat = selectedFarm?.location?.latitude ?? 21.1458;
+  const lon = selectedFarm?.location?.longitude ?? 79.0882;
+
+  const locationLabel = selectedFarm?.location
+    ? [selectedFarm.location.village, selectedFarm.location.district, selectedFarm.location.state]
+        .filter(Boolean)
+        .join(", ")
+    : isHindi
+      ? "नागपुर, महाराष्ट्र"
+      : "Nagpur, Maharashtra";
+
+  const fetchLiveWeather = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await getFarmerWeather(lat, lon, {
+        language,
+        soilType: selectedFarm?.soilType,
+        waterSource: selectedFarm?.waterSource,
+      });
+      setWeatherData(res);
+    } catch (err) {
+      console.error("Live weather error:", err);
+      setError(
+        isHindi
+          ? "लाइव मौसम डेटा लोड नहीं हो सका। कृपया दोबारा प्रयास करें।"
+          : "Unable to load live weather data. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [lat, lon, language, selectedFarm?.soilType, selectedFarm?.waterSource, isHindi]);
+
+  useEffect(() => {
+    fetchLiveWeather();
+  }, [fetchLiveWeather]);
+
+  const current = weatherData?.weather || {};
+  const forecast = weatherData?.forecast || [];
+  const advisories = weatherData?.advisory?.advisories || [];
+
+  const getDayLabel = (dateStr) => {
+    const d = new Date(dateStr);
+    const idx = d.getDay();
+    return isHindi ? DAY_NAMES.hi[idx] : DAY_NAMES.en[idx];
+  };
 
   return (
-    <AppLayout pageTitle={pageTitle}>
+    <AppLayout pageTitle={isHindi ? "मौसम सलाह" : "Weather Advisory"}>
       <div className="stub-page-wrapper">
-
         <div className="stub-page-header">
           <h2>{isHindi ? "मौसम सलाह" : "Weather Advisory"}</h2>
           <p>
             {isHindi
-              ? "अपने खेत के लिए स्थानीय मौसम और कृषि सलाह देखें"
-              : "View local weather and farming advisory for your field"}
+              ? "अपने खेत के लिए लाइव मौसम और कृषि सलाह देखें"
+              : "View live weather and farming advisory for your field"}
           </p>
         </div>
+
+        {error && (
+          <div
+            style={{
+              padding: "var(--space-4)",
+              marginBottom: "var(--space-4)",
+              borderRadius: "var(--radius-lg)",
+              background: "#fef2f2",
+              color: "#b91c1c",
+              border: "1px solid #fecaca",
+            }}
+          >
+            {error}
+          </div>
+        )}
 
         {/* Current weather card */}
         <div
@@ -51,40 +110,29 @@ function Weather() {
             boxShadow: "var(--shadow-lg)",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
-            }}
-          >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div>
-              <div
-                style={{
-                  fontSize: "var(--text-sm)",
-                  opacity: 0.85,
-                  marginBottom: "var(--space-1)",
-                }}
-              >
-                📍 {isHindi ? "नागपुर, महाराष्ट्र" : "Nagpur, Maharashtra"}
+              <div style={{ fontSize: "var(--text-sm)", opacity: 0.85, marginBottom: "var(--space-1)" }}>
+                📍 {locationLabel}
               </div>
-              <div
-                style={{
-                  fontSize: "3.5rem",
-                  fontWeight: "var(--font-bold)",
-                  lineHeight: 1,
-                }}
-              >
-                32°C
+              <div style={{ fontSize: "3.5rem", fontWeight: "var(--font-bold)", lineHeight: 1 }}>
+                {loading
+                  ? "..."
+                  : current.temperature != null
+                    ? `${Math.round(current.temperature)}°C`
+                    : "—"}
               </div>
               <div style={{ fontSize: "var(--text-lg)", opacity: 0.9, marginTop: "var(--space-2)" }}>
-                {isHindi ? "आंशिक बादल" : "Partly Cloudy"}
+                {loading
+                  ? isHindi ? "लोड हो रहा है..." : "Loading..."
+                  : isHindi
+                    ? current.descriptionHi || "मौसम"
+                    : current.description || "Weather"}
               </div>
             </div>
-            <div style={{ fontSize: "5rem", lineHeight: 1 }}>🌤️</div>
+            <div style={{ fontSize: "4.5rem", lineHeight: 1 }}>{current.icon || "🌤️"}</div>
           </div>
 
-          {/* Stats row */}
           <div
             style={{
               display: "grid",
@@ -96,10 +144,30 @@ function Weather() {
             }}
           >
             {[
-              { icon: Droplets,    value: "62%",     labelHi: "आर्द्रता",   labelEn: "Humidity" },
-              { icon: Wind,        value: "14 km/h", labelHi: "हवा",       labelEn: "Wind" },
-              { icon: Eye,         value: "10 km",   labelHi: "दृश्यता",    labelEn: "Visibility" },
-              { icon: Thermometer, value: "38°C",    labelHi: "महसूस होता", labelEn: "Feels Like" },
+              {
+                icon: Droplets,
+                value: current.humidity != null ? `${current.humidity}%` : "—",
+                labelHi: "आर्द्रता",
+                labelEn: "Humidity",
+              },
+              {
+                icon: Wind,
+                value: current.windSpeed != null ? `${current.windSpeed} km/h` : "—",
+                labelHi: "हवा",
+                labelEn: "Wind",
+              },
+              {
+                icon: CloudRain,
+                value: current.rain != null ? `${current.rain} mm` : "0 mm",
+                labelHi: "बारिश",
+                labelEn: "Rain",
+              },
+              {
+                icon: Thermometer,
+                value: current.feelsLike != null ? `${Math.round(current.feelsLike)}°C` : "—",
+                labelHi: "महसूस होता",
+                labelEn: "Feels Like",
+              },
             ].map((stat) => (
               <div key={stat.labelEn} style={{ textAlign: "center" }}>
                 <stat.icon size={18} style={{ margin: "0 auto var(--space-1)" }} />
@@ -114,7 +182,7 @@ function Weather() {
           </div>
         </div>
 
-        {/* 5-day forecast */}
+        {/* 5-day live forecast */}
         <div className="stub-form-card">
           <div
             style={{
@@ -128,18 +196,23 @@ function Weather() {
               {isHindi ? "5 दिन का पूर्वानुमान" : "5-Day Forecast"}
             </strong>
             <button
+              type="button"
               className="btn btn-secondary btn-sm"
               style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}
-              disabled
+              onClick={fetchLiveWeather}
+              disabled={loading}
             >
               <RefreshCw size={14} />
-              {isHindi ? "अपडेट करें" : "Update"}
+              {loading
+                ? isHindi ? "अपडेट हो रहा..." : "Updating..."
+                : isHindi ? "अपडेट करें" : "Update"}
             </button>
           </div>
+
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "var(--space-3)" }}>
-            {FORECAST_DAYS.map((day) => (
+            {forecast.map((day) => (
               <div
-                key={day.day}
+                key={day.date}
                 style={{
                   textAlign: "center",
                   background: "var(--bg-surface-alt)",
@@ -149,21 +222,21 @@ function Weather() {
                 }}
               >
                 <div style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)", fontWeight: "var(--font-semibold)" }}>
-                  {isHindi ? day.dayHi : day.day}
+                  {getDayLabel(day.date)}
                 </div>
                 <div style={{ fontSize: "1.75rem", margin: "var(--space-2) 0" }}>{day.icon}</div>
                 <div style={{ fontSize: "var(--text-sm)", fontWeight: "var(--font-bold)", color: "var(--text-primary)" }}>
-                  {day.high}°
+                  {day.high != null ? `${day.high}°` : "—"}
                 </div>
                 <div style={{ fontSize: "var(--text-xs)", color: "var(--text-muted)" }}>
-                  {day.low}°
+                  {day.low != null ? `${day.low}°` : "—"}
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Advisory card */}
+        {/* Live farming advisories */}
         <div
           style={{
             background: "var(--color-success-50)",
@@ -172,43 +245,25 @@ function Weather() {
             padding: "var(--space-6)",
           }}
         >
-          <div
-            style={{
-              fontWeight: "var(--font-bold)",
-              color: "var(--color-success-700)",
-              marginBottom: "var(--space-3)",
-            }}
-          >
+          <div style={{ fontWeight: "var(--font-bold)", color: "var(--color-success-700)", marginBottom: "var(--space-3)" }}>
             🌱 {isHindi ? "कृषि सलाह" : "Farming Advisory"}
           </div>
-          <p style={{ fontSize: "var(--text-sm)", color: "var(--color-success-700)", lineHeight: "var(--leading-relaxed)" }}>
-            {isHindi
-              ? "अगले 2 दिनों में बारिश की संभावना है। सिंचाई रोकें और कीटनाशक छिड़काव टालें। बुधवार को मौसम साफ रहेगा — उर्वरक डालने का अच्छा समय होगा।"
-              : "Rain is expected in the next 2 days. Avoid irrigation and pesticide spraying. Wednesday will be clear — a good time to apply fertilizers."}
-          </p>
-        </div>
 
-        {/* Coming soon note */}
-        <div
-          style={{
-            marginTop: "var(--space-6)",
-            padding: "var(--space-4) var(--space-6)",
-            background: "var(--color-warning-50)",
-            border: "1px solid rgba(245,158,11,0.25)",
-            borderRadius: "var(--radius-lg)",
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-3)",
-            fontSize: "var(--text-sm)",
-            color: "var(--color-warning-600)",
-          }}
-        >
-          <CloudSun size={18} />
-          {isHindi
-            ? "लाइव मौसम डेटा जल्द उपलब्ध होगा। अभी यह प्रीव्यू दिखाया गया है।"
-            : "Live weather data coming soon. This is a preview layout."}
+          {advisories.length > 0 ? (
+            <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
+              {advisories.map((adv, idx) => (
+                <div key={idx} style={{ fontSize: "var(--text-sm)", color: "var(--color-success-700)", lineHeight: "var(--leading-relaxed)" }}>
+                  <strong>{adv.icon} {adv.title}: </strong>
+                  {adv.message}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p style={{ fontSize: "var(--text-sm)", color: "var(--color-success-700)" }}>
+              {isHindi ? "मौसम सामान्य है। नियमित खेती कार्य जारी रखें।" : "Weather is normal. Continue regular farming activities."}
+            </p>
+          )}
         </div>
-
       </div>
     </AppLayout>
   );

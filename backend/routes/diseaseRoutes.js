@@ -127,65 +127,63 @@ router.post("/predict", upload.single("image"), async (req, res) => {
     if (!mlResult || !mlResult.success || !mlResult.prediction) {
       return res.status(500).json({
         success: false,
-        message: "Disease prediction failed",
+        message: mlResult?.message || "Disease prediction failed",
       });
     }
 
     const prediction = mlResult.prediction;
+    const crop = (prediction.crop || "").trim();
+    const diseaseName = (prediction.display_name || "").trim();
 
-    /*
-      ML format:
-      02_Tomato_Late_Blight
-
-      Database format:
-      crop: Tomato
-      diseaseName: Late Blight
-    */
-
-    let mlDisease = prediction.disease || "";
-
-    // Remove class number: 02_
-    mlDisease = mlDisease.replace(/^\d+_/, "");
-
-    // Convert underscores to spaces
-    mlDisease = mlDisease.replace(/_/g, " ");
-
-    // Extract crop
-    const parts = mlDisease.split(" ");
-
-    const crop = parts[0];
-
-    // Remaining text = disease name
-    const diseaseName = parts.slice(1).join(" ").trim();
-
-    // Find matching knowledge-base record
-    const knowledge = await Disease.findOne({
-      crop: {
-        $regex: `^${crop}$`,
-        $options: "i",
-      },
-      diseaseName: {
-        $regex: `^${diseaseName}$`,
-        $options: "i",
-      },
+    // 1. Pehle MongoDB knowledge-base mein check karein
+    let knowledge = await Disease.findOne({
+      crop: { $regex: `^${crop}$`, $options: "i" },
+      diseaseName: { $regex: `^${diseaseName}$`, $options: "i" },
       isActive: true,
     });
 
+    // 2. Agar DB mein record na mile, toh remedies.json se fallback map karein
+    if (!knowledge && mlResult.remedy) {
+      const r = mlResult.remedy;
+      const severityMap = {
+        none: "low",
+        low: "low",
+        medium: "medium",
+        high: "high",
+        critical: "critical",
+      };
+
+      knowledge = {
+        crop: r.crop || crop,
+        diseaseName: (r.disease || diseaseName).trim(),
+        localName: r.hi || "",
+        description: r.symptoms || "",
+        symptoms: r.symptoms ? [r.symptoms] : [],
+        severity: severityMap[(r.severity || "medium").toLowerCase()] || "medium",
+        causes: [],
+        treatment: [r.organic_remedy, r.chemical_remedy].filter(Boolean),
+        organicControl: r.organic_remedy ? [r.organic_remedy] : [],
+        chemicalControl: r.chemical_remedy ? [r.chemical_remedy] : [],
+        prevention: r.prevention ? [r.prevention] : [],
+        hi: r.hi || "",
+        mr: r.mr || "",
+        isHealthy: Boolean(r.is_healthy),
+      };
+    }
+
     return res.status(200).json({
       success: true,
-
       prediction: {
         disease: prediction.disease,
+        crop,
         displayName: diseaseName,
         confidence: prediction.confidence,
         confidenceLevel: prediction.confidence_level,
         safetyMessage: prediction.safety_message,
         topPredictions: prediction.top_predictions,
       },
-
       knowledge: knowledge || null,
     });
-
   } catch (error) {
     console.error("Disease prediction error:", error);
 
@@ -194,20 +192,17 @@ router.post("/predict", upload.single("image"), async (req, res) => {
       message: "Disease prediction failed",
       error: error.message,
     });
-
   } finally {
-    // Delete uploaded temporary image
+    // Fixed: fs.promises.unlink use karein taaki temp file actually delete ho
     if (imagePath) {
       try {
-        await fs.unlink(imagePath);
+        await fs.promises.unlink(imagePath);
       } catch (error) {
         console.error("Failed to delete temporary image:", error.message);
       }
     }
   }
 });
-
-
 // ============================================================
 // GET DISEASE BY ID
 // ============================================================

@@ -94,7 +94,7 @@ function Sidebar({ user, isHindi, onLogout }) {
     <aside className="sidebar" aria-label="Main navigation">
 
       {/* Brand */}
-      <NavLink to="/dashboard" className="sidebar-brand">
+      <NavLink to="/" className="sidebar-brand">
         <div className="sidebar-brand-icon">🌾</div>
         <span className="sidebar-brand-name">
           {isHindi ? "किसान सहायक" : "Kisan Sahayak"}

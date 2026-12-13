@@ -7,7 +7,7 @@ const { processChatMessage } = require("../services/farmerChatbotService");
 const sendMessage = async (req, res) => {
   try {
     const { message, language } = req.body;
-    const userId = req.user ? req.user._id : null;
+    const userId = req.user ? (req.user.userId || req.user._id) : null;
 
     if (!message || !message.trim()) {
       return res.status(400).json({

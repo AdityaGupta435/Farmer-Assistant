@@ -1,4 +1,5 @@
 import { useNavigate, Link } from "react-router-dom";
+import { translateDbValue } from "../../utils/dbTranslator";
 import {
   MapPin,
   Sprout,
@@ -94,12 +95,14 @@ function DashWeatherCard({ weather, loading, error, farm, isHindi }) {
 
   if (!weather) return null;
 
-  const current = weather?.data?.current || weather?.current;
+ const current = weather?.weather || weather?.data?.current || weather?.current;
   const temp = current?.temperature ?? current?.temp;
   const humidity = current?.humidity;
   const wind = current?.windSpeed ?? current?.wind_speed;
-  const desc = current?.description ?? current?.condition;
-
+  const desc = isHindi
+    ? (current?.descriptionHi || current?.description || current?.condition)
+    : (current?.description ?? current?.condition);
+    
   const location = farm?.location
     ? [farm.location.village, farm.location.district, farm.location.state]
         .filter(Boolean).join(", ")
@@ -233,15 +236,15 @@ function DashFarms({ farms, farmCrops, selectedFarm, setSelectedFarm, isHindi })
                 </span>
               )}
               {farm.soilType && (
-                <span className="dash-farm-tag">
-                  🌍 {farm.soilType}
-                </span>
-              )}
-              {farm.waterSource && (
-                <span className="dash-farm-tag">
-                  💧 {farm.waterSource}
-                </span>
-              )}
+  <span className="dash-farm-tag">
+    🌍 {translateDbValue(farm.soilType, isHindi ? "hi" : "en")}
+  </span>
+)}
+{farm.waterSource && (
+  <span className="dash-farm-tag">
+    💧 {translateDbValue(farm.waterSource, isHindi ? "hi" : "en")}
+  </span>
+)}
               {crops.length > 0 && (
                 <span className="dash-farm-tag">
                   🌱 {crops.length} {isHindi ? "फसल" : "crops"}
@@ -260,8 +263,14 @@ function DashFarms({ farms, farmCrops, selectedFarm, setSelectedFarm, isHindi })
    CROP RECOMMENDATIONS SUBCOMPONENT
 ===================================================== */
 
-function DashCropRecs({ recommendations, loading, error, isHindi, getRecommendationMessage, getRecommendationReasonLabel }) {
-
+function DashCropRecs({
+  recommendations,
+  loading,
+  error,
+  isHindi,
+  getRecommendationMessage,
+  getRecommendationReasonLabel,
+}) {
   if (loading) {
     return (
       <div className="dash-rec-grid">
@@ -293,26 +302,38 @@ function DashCropRecs({ recommendations, loading, error, isHindi, getRecommendat
   return (
     <div className="dash-rec-grid">
       {recommendations.slice(0, 6).map((rec, i) => {
-        const name = isHindi ? (rec.hindiName || rec.name) : rec.name;
-        const reason = rec?.reason
-  ? getRecommendationReasonLabel
-    ? getRecommendationReasonLabel(rec.reason, isHindi ? "hi" : "en")
-    : rec.reason
-  : "";
+        const crop = rec?.crop || rec;
+        const name =
+          (isHindi && crop?.localNames?.[0]) ||
+          crop?.name ||
+          (isHindi ? "अज्ञात फसल" : "Unknown Crop");
+        const category = crop?.category;
+
+        const firstReason = rec?.reasons?.[0];
+        const reasonText = firstReason
+          ? isHindi && getRecommendationReasonLabel
+            ? getRecommendationReasonLabel(firstReason, "hi")
+            : firstReason.message
+          : getRecommendationMessage
+            ? getRecommendationMessage(rec?.score, isHindi ? "hi" : "en")
+            : "";
 
         return (
-          <div key={i} className="dash-rec-card">
+          <div key={crop?._id || i} className="dash-rec-card">
             <div className="dash-rec-card-header">
               <div className="dash-rec-icon">🌱</div>
               <div>
                 <div className="dash-rec-name">{name}</div>
-                {rec.category && (
-                  <div className="dash-rec-category">{rec.category}</div>
+                {category && (
+                  <div className="dash-rec-category">
+                    {category}
+                    {rec?.score != null ? ` • ${rec.score}` : ""}
+                  </div>
                 )}
               </div>
             </div>
-            {reason && (
-              <div className="dash-rec-reason">{reason}</div>
+            {reasonText && (
+              <div className="dash-rec-reason">{reasonText}</div>
             )}
           </div>
         );
@@ -320,7 +341,6 @@ function DashCropRecs({ recommendations, loading, error, isHindi, getRecommendat
     </div>
   );
 }
-
 
 /* =====================================================
    DASHBOARD — MAIN COMPONENT

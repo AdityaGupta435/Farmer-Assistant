@@ -1,0 +1,12 @@
+node_modules/
+.env
+backend/.env
+frontend/.env
+frontend/dist/
+__pycache__/
+*.pyc
+venv/
+.venv/
+project.zip
+frontend/src/pages/src/
+*.keras
