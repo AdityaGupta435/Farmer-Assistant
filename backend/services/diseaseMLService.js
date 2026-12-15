@@ -1,17 +1,31 @@
-const { spawn } = require("child_process");
+const fs = require("fs");
 const path = require("path");
+const { spawn } = require("child_process");
 
 const ML_ROOT = path.resolve(
   __dirname,
   "../../ml/disease_detection"
 );
 
-const PYTHON_PATH = path.join(
+const winVenvPython = path.join(
   ML_ROOT,
   ".venv",
   "Scripts",
   "python.exe"
 );
+
+const linuxVenvPython = path.join(
+  ML_ROOT,
+  ".venv",
+  "bin",
+  "python"
+);
+
+const PYTHON_PATH = fs.existsSync(winVenvPython)
+  ? winVenvPython
+  : fs.existsSync(linuxVenvPython)
+  ? linuxVenvPython
+  : "python3";
 
 const PREDICT_SCRIPT = path.join(
   ML_ROOT,
@@ -59,7 +73,6 @@ const predictDisease = (imagePath) => {
               `ML process exited with code ${code}`
           )
         );
-
         return;
       }
 
@@ -67,7 +80,6 @@ const predictDisease = (imagePath) => {
         const result = JSON.parse(
           output.trim()
         );
-
         resolve(result);
       } catch (error) {
         reject(
